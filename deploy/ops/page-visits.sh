@@ -30,7 +30,8 @@ import sys, os, json, gzip, re, ipaddress, datetime, collections, html
 PAGES = [('/bomba/', 'Bomba: the water system and the pumps', 'Bomba'),
          ('/sistema/', 'Sistema: water pressure by house', 'Sistema'),
          ('/asada/esterones/', 'ASADA Esterones mockup', 'Mockup'),
-         ('/nuestra-agua/', 'Nuestra agua: how the water gets to the house', 'Agua')]
+         ('/nuestra-agua/', 'Nuestra agua: how the water gets to the house', 'Agua'),
+         ('/arranque/', 'Arranque: restarting the water after a shutdown', 'Arranque')]
 # Link previews and crawlers name themselves; an in-app browser (Facebook, Instagram, X) is a person.
 BOT = re.compile(r'bot|crawl|spider|preview|facebookexternalhit|^whatsapp/|curl|wget|python|go-http|okhttp|java/|'
                  r'headless|scan|monitor|feed|fetch|axios|node-|libwww|visit-log-check|^$', re.I)
@@ -155,6 +156,7 @@ table{{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;fon
 th,td{{padding:.4rem .35rem;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}}
 th:first-child,td:first-child{{text-align:left}}
 th{{font-size:.85rem;color:var(--mut);font-weight:600}}
+@media (max-width:30rem){{table{{font-size:.88rem}}th{{font-size:.72rem}}th,td{{padding:.4rem .15rem}}}}
 td.z{{color:var(--mut)}}
 </style>
 </head>
