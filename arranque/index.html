@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volver a arrancar el agua</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: one picture for neighbours and the water board, read on a phone
+   IDEA the town tank on top and every empty house tank below it, all asking for water at once
+   PICTURE the town tank draining into 35 house tanks: all at once it collapses, one sector at a time it holds
+   COLOUR water blue leads, green = full, red = no water, amber = waiting
+   TYPE Atkinson Hyperlegible 700 + 400, large
+   LAYOUT one column: title, two buttons, the picture, live counters, the sums, the steps */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1420);--ink:light-dark(#14202b,#eef3f8);--mut:light-dark(#4d5b68,#a9b6c2);--line:light-dark(#d5dfe8,#24384c);--blue:#0b57b8;--water:light-dark(#1f7ae0,#3d94f5);--wlt:light-dark(#9fd0ff,#1d5aa0);--sky:light-dark(#dff1ff,#10233d);--air:light-dark(#fffaf0,#1a202b);--pump:light-dark(#f47230,#ef7a3c);--warn:light-dark(#d1281a,#ff8a7d);--amber:light-dark(#b86e00,#ffc93c);--ok:light-dark(#22863f,#58c878);--card:light-dark(#f3f8fd,#111f30);
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--blue);color:#fff;padding:20px max(5vw,16px) 22px}
+.in{max-width:560px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:clamp(28px,8vw,40px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;font-size:19px;color:#e3eeff}
+h2{font-size:24px;line-height:1.15;margin:28px 0 10px}
+button{font:700 16px "Atkinson Hyperlegible",sans-serif;min-height:52px;padding:6px 12px;border-radius:10px;cursor:pointer}
+.lang{display:flex;gap:4px;flex:none}
+.lang button{border:1px solid #ffffff90;background:transparent;color:#fff;min-width:52px;min-height:48px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--blue)}
+button:focus-visible{outline:3px solid #ffc93c;outline-offset:2px}
+main{padding:18px max(5vw,16px) 8px}
+.md{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:12px}
+.md button{border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.md button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.pic{border-radius:16px;overflow:hidden;background:var(--sky);border:1px solid var(--line)}
+.pic svg{display:block;width:100%;height:auto}
+svg text{font:700 14px "Atkinson Hyperlegible",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--sky);stroke-width:4px;stroke-linejoin:round}
+svg .m{font-weight:400;fill:var(--mut)}svg .big{font-size:24px}
+#stat{font-weight:700;font-size:19px;min-height:3em;margin:12px 0 0;text-wrap:balance}
+.kp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:6px}
+.kp>div{background:var(--card);border-radius:14px;padding:12px}
+.kp span{display:block;font-size:15px;color:var(--mut)}
+.kp b{font-size:30px;line-height:1.1;white-space:nowrap}
+.sum{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sum li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:8px}
+.sum b{font-size:22px;white-space:nowrap}
+.sum li.t b{color:var(--warn)}
+ol{margin:0;padding-left:1.4em}
+ol li{margin-bottom:10px}
+--ca:light-dark(#d9591b,#e06a2c);--cb:light-dark(#1f7ae0,#3987e5)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:16px;margin:0 0 8px}
+.lg i{display:inline-block;width:20px;height:4px;border-radius:2px;vertical-align:middle;margin-right:7px}
+.fig{position:relative;height:250px}.fig.sm{height:170px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font:400 13px "Atkinson Hyperlegible",sans-serif;fill:var(--mut);stroke:var(--bg)}
+.fig svg .b{font-weight:700;fill:var(--ink)}
+.ct{margin:14px 0 2px;font-weight:700;font-size:16px}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;line-height:1.4;display:none;white-space:nowrap;box-shadow:0 2px 8px #0003;z-index:2}
+.tip i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+footer{padding:20px max(5vw,16px) 36px;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="in">
+ <div class="top"><h1 data-t="h1"></h1><div class="lang" role="group" aria-label="Idioma"><button id="es" aria-pressed="true">ES</button><button id="en" aria-pressed="false">EN</button></div></div>
+ <p data-t="sub"></p>
+</div></header>
+<main><div class="in">
+ <div class="md" id="md" role="group"></div>
+ <div class="pic"><svg id="s" viewBox="0 0 360 318" role="img"></svg></div>
+ <p id="stat"></p>
+ <div class="kp"><div><span data-t="k1"></span><b id="kt"></b></div><div><span data-t="k2"></span><b id="kh"></b></div></div>
+ <h2 data-t="chh"></h2>
+ <p id="chp"></p>
+ <div class="lg"><span><i style="background:var(--cb)"></i><span id="lsel"></span></span><span><i style="background:var(--mut);opacity:.5"></i><span data-t="lb"></span></span></div>
+ <p class="ct" data-t="c1"></p><div class="fig" id="f1"><svg id="g1" role="img"></svg><div class="tip" id="tip"></div></div>
+ <p class="ct" data-t="c2"></p><div class="fig sm"><svg id="g2" role="img"></svg></div>
+ <h2 data-t="sumh"></h2><ul class="sum" id="sum"></ul>
+ <h2 data-t="stph"></h2><ol id="stp"></ol>
+</div></main>
+<footer><div class="in" data-t="foot"></div></footer>
+<script>
+{
+const T={
+es:{h1:"Volver a arrancar el agua",sub:"Después de un corte, los tanques de las casas, los inodoros y las tuberías están vacíos. Todos piden agua al mismo tiempo, y la bomba no puede con todos a la vez.",
+ md:["Todo abierto","Llaves a la mitad","Llaves apenas abiertas","Por sectores"],slow:"Todas las casas llenan a la vez, despacio. El tanque del pueblo casi no baja.",tank:"Tanque del pueblo",pump:"Bomba: 9.700 L por hora",high:"Casas altas",low:"Casas bajas",hour:"Hora",day:"Día",
+ k1:"Tanque del pueblo, lo más bajo",k2:"Casas con el tanque lleno",of:" de 35",
+ u:["Se abre todo al mismo tiempo.","Las casas bajas se llenan primero. El tanque del pueblo baja rápido.",h=>`Tanque vacío en ${h} horas. Las casas altas siguen sin agua, y entra aire a la tubería.`],
+ c:[n=>`Sector ${n} de 5 abierto. Las demás casas esperan.`,"Sector cerrado. Se espera a que el tanque se recupere.",p=>`Todas las casas tienen agua. El tanque del pueblo nunca bajó de ${p}%.`],
+ chh:"De una vez, el pueblo pide 4 veces lo que sube la bomba",chm:[(e,h)=>`Todo abierto: el tanque del pueblo se vacía en ${e} horas y queda vacío unas ${h} horas, sin presión, sin reserva y con aire en la tubería.`,(e,h)=>`Con las llaves a la mitad pasa lo mismo, solo más tarde: el tanque se vacía en ${e} horas y queda vacío unas ${h} horas.`,(dd,m)=>`Con las llaves apenas abiertas, las 35 casas llenan a la vez en unos ${dd} días, y el tanque del pueblo nunca baja de ${m}%.`,(dd,m)=>`Por sectores, todas las casas llenan en unos ${dd} días, y el tanque del pueblo nunca baja de ${m}%.`],lb:"Las otras formas",c1:"Agua que sale del tanque (miles de litros por hora)",c2:"Nivel del tanque del pueblo",pl:"Bomba",hr:"Hora",kl:" mil L/h",
+ sumh:"Las cuentas",sum:[["35 casas con tanque de 5.000 litros, vacíos","175.000 L"],["Lo máximo que sube la bomba en un día","233.000 L"],["Lo que el pueblo gasta en un día normal","160.000 L"],["Lo que sobra cada día para llenar tanques","73.000 L"],["Tiempo para llenar todos los tanques","más de 2 días"]],
+ stph:"Arranque con control",stp:["Cerrar la salida y dejar que el tanque del pueblo se llene. Vacío, tarda unas 10 horas.","Abrir un sector a la vez, empezando por las casas más altas.","Esperar a que el tanque del pueblo se recupere antes de abrir el siguiente sector.","En las casas más altas, abrir un tubo para que salga el aire.","En cada casa, abrir apenas la llave del tanque, como un chorrito de 1 a 2 litros por minuto. A la mitad no alcanza. No regar ni lavar hasta que todo el pueblo tenga agua."],
+ foot:"Supuestos: 35 casas con tanque de 5.000 litros; cada tanque recibe hasta 25 litros por minuto con buena presión; la bomba sube 9.700 litros por hora (de la curva del fabricante, no medido); consumo normal de 160.000 litros al día; tanque del pueblo de 100.000 litros, lleno al empezar. Llave a la mitad: se supone la mitad del caudal, que es ser generosos, porque una llave a la mitad deja pasar casi lo mismo. Llave apenas abierta: 1,5 litros por minuto. Los sectores son un ejemplo. Dibujo sin escala."},
+en:{h1:"Restarting the water",sub:"After a shutdown, the house tanks, the toilets and the pipes are all empty. They all ask for water at the same time, and the pump cannot serve them all at once.",
+ md:["All open","Valves half open","Valves barely open","By sectors"],slow:"Every house fills at the same time, slowly. The town tank hardly drops.",tank:"Town tank",pump:"Pump: 9,700 L an hour",high:"High houses",low:"Low houses",hour:"Hour",day:"Day",
+ k1:"Town tank, lowest point",k2:"Houses with a full tank",of:" of 35",
+ u:["Everything is opened at the same time.","The low houses fill first. The town tank drops fast.",h=>`Tank empty in ${h} hours. The high houses still have no water, and air gets into the pipes.`],
+ c:[n=>`Sector ${n} of 5 open. The other houses wait.`,"Sector closed. Waiting for the town tank to recover.",p=>`Every house has water. The town tank never went below ${p}%.`],
+ chh:"All at once, the town asks for 4 times what the pump lifts",chm:[(e,h)=>`All open: the town tank is empty in ${e} hours and stays empty for about ${h} hours, with no pressure, no reserve, and air in the pipes.`,(e,h)=>`With the valves half open the same thing happens, only later: the tank is empty in ${e} hours and stays empty for about ${h} hours.`,(dd,m)=>`With the valves barely open, all 35 houses fill at the same time in about ${dd} days, and the town tank never goes below ${m}%.`,(dd,m)=>`By sectors, every house fills in about ${dd} days, and the town tank never goes below ${m}%.`],lb:"The other ways",c1:"Water leaving the tank (thousand liters an hour)",c2:"Town tank level",pl:"Pump",hr:"Hour",kl:"k L/h",
+ sumh:"The sums",sum:[["35 houses with 5,000 liter tanks, empty","175,000 L"],["The most the pump can lift in a day","233,000 L"],["What the town uses on a normal day","160,000 L"],["What is left each day to fill tanks","73,000 L"],["Time to fill every house tank","over 2 days"]],
+ stph:"A controlled restart",stp:["Close the outlet and let the town tank fill. From empty, that takes about 10 hours.","Open one sector at a time, starting with the highest houses.","Wait for the town tank to recover before opening the next sector.","In the highest houses, open a tap to let the air out.","In each house, open the tank valve just a crack, a trickle of 1 to 2 liters a minute. Half open is not enough. No watering or washing until the whole town has water."],
+ foot:"Assumptions: 35 houses with 5,000 liter tanks; each tank takes up to 25 liters a minute at good pressure; the pump lifts 9,700 liters an hour (from the manufacturer's curve, not measured); normal use of 160,000 liters a day; town tank of 100,000 liters, full at the start. Valve half open: assumed to give half the flow, which is generous, since a half-open valve passes nearly as much as a fully open one. Valve barely open: 1.5 liters a minute. The sectors are an example. Drawing not to scale."}};
+const N=35,ROWS=5,CAP=5,TANK=100,Q=9.7,BASE=160/24,VAL=1.5,F=[0.15,0.4,0.65,0.85,1],DT=0.05;
+function sim(mode,hmax){
+ const fr=[];let Tk=TANK,H=Array(N).fill(0),row=0,wait=false,emptyAt=0,minT=TANK;const HMAX=hmax||[12,16,62,90][mode],val=[1.5,0.75,0.09,1.5][mode],FF=mode==2?[1,1,1,1,1]:F;
+ for(let k=0;k*DT<=HMAX;k++){
+  const t=k*DT;let starve=[],o=0;
+  if(mode!=3){
+   if(Tk>0){let out=BASE;for(let i=0;i<N;i++){if(H[i]<CAP){const w=val*FF[Math.floor(i/7)];H[i]=Math.min(CAP,H[i]+w*DT);out+=w;}}Tk=Math.min(TANK,Math.max(0,Tk+(Q-out)*DT));o=out;if(Tk<=0&&!emptyAt)emptyAt=t;}
+   else{let av=(Q-BASE)*DT;for(let i=N-1;i>=0&&av>0;i--){if(H[i]<CAP){const g=Math.min(av,val*DT,CAP-H[i]);H[i]+=g;av-=g;}}o=Q-av/DT;Tk+=av;for(let r=0;r<ROWS;r++){if(H.slice(r*7,r*7+7).some(h=>h<CAP-0.01)&&r<3)starve.push(r);}}
+  }else{
+   let out=BASE;
+   if(row<ROWS){const cells=[...Array(7)].map((_,j)=>row*7+j);if(cells.every(i=>H[i]>=CAP-1e-6)){row++;wait=true;}
+    if(wait&&Tk>=95)wait=false;
+    if(row<ROWS&&!wait)for(const i of [...Array(7)].map((_,j)=>row*7+j)){if(H[i]<CAP){H[i]=Math.min(CAP,H[i]+VAL*DT);out+=VAL;}}}
+   Tk=Math.min(TANK,Math.max(0,Tk+(Q-out)*DT));o=out;
+  }
+  minT=Math.min(minT,Tk);
+  const all=H.every(h=>h>=CAP-0.01);if(k%5==0)fr.push({t,Tk,o,H:H.slice(),row,wait,starve,emptyAt,minT,all,done:mode==3&&row>=ROWS});
+  if(!hmax&&k%5==0&&((mode==3&&row>=ROWS&&Tk>=95)||(mode==2&&all)))break;
+ }
+ return fr;
+}
+let L=location.hash==='#en'?'en':'es',M=0,FR=[],t0=performance.now();
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const dec=n=>(Math.round(n*10)/10).toLocaleString(L=='es'?'es-CR':'en-US');
+function build(){
+ const d=T[L];let o=`<text id="tm" x="12" y="24"></text><text class="m" x="348" y="24" text-anchor="end">${d.pump}</text>
+ <path d="M300,32 V46 H222" fill="none" stroke="var(--water)" stroke-width="4"/><line id="inn" x1="222" x2="222" y1="46" stroke="var(--water)" stroke-width="3" stroke-dasharray="6 3"/>
+ <rect x="120" y="40" width="120" height="66" fill="var(--air)" stroke="var(--ink)" stroke-width="2.5"/><rect id="tw" x="121.5" width="117" fill="var(--wlt)"/>
+ <text id="tp" class="big" x="180" y="82" text-anchor="middle" style="stroke:transparent"></text><text x="112" y="64" text-anchor="end">${d.tank.split(' ')[0]}</text><text x="112" y="82" text-anchor="end">${d.tank.split(' ').slice(1).join(' ')}</text>
+ <line x1="180" x2="180" y1="106" y2="134" stroke="var(--ink)" stroke-width="8" opacity=".35"/><line id="mp" x1="180" x2="180" y1="106" y2="134" stroke="var(--water)" stroke-width="5" stroke-dasharray="6 4"/>
+ <circle id="vv" cx="180" cy="120" r="9" stroke="var(--ink)" stroke-width="2"/>
+ <text class="m" x="12" y="148">${d.high}</text><text class="m" x="12" y="310">${d.low}</text>`;
+ for(let r=0;r<ROWS;r++){o+=`<rect id="rw${r}" x="44" y="${152+r*30}" width="272" height="28" rx="6" fill="none" stroke-width="2.5"/>`;
+  for(let c=0;c<7;c++){const i=r*7+c,x=52+c*37,y=156+r*30;o+=`<rect x="${x}" y="${y}" width="30" height="20" rx="3" fill="var(--air)"/><rect id="hf${i}" x="${x}" width="30" rx="2" fill="var(--water)"/><rect id="hb${i}" x="${x}" y="${y}" width="30" height="20" rx="3" fill="none" stroke-width="2"/>`;}}
+ $('s').innerHTML=o;
+}
+function frame(tt){
+ const d=T[L],n=FR.length,span=n+(M>=2?24:40),k=rm?n-1:Math.min(n-1,Math.floor(tt*(M>=2?14:6))%span),f=FR[k];
+ const y=104.5-f.Tk/TANK*63;$('tw').setAttribute('y',y);$('tw').setAttribute('height',104.5-y);$('tp').textContent=Math.round(f.Tk)+'%';$('tp').style.fill=f.Tk<15?'var(--warn)':'';
+ $('inn').setAttribute('y2',f.Tk<TANK-0.01?y:46);$('inn').setAttribute('stroke-dashoffset',(-tt*40).toFixed(0));
+ const flowing=M==3?(!f.wait&&!f.done):f.Tk>0;$('mp').style.opacity=flowing?1:0.25;$('mp').setAttribute('stroke-dashoffset',(-tt*(M>=2?30:80)).toFixed(0));$('vv').setAttribute('fill',M==3&&f.wait?'var(--amber)':'var(--ok)');
+ let full=0;for(let i=0;i<N;i++){const r=Math.floor(i/7),h=f.H[i]/CAP*20,yy=156+r*30;$('hf'+i).setAttribute('y',yy+20-h);$('hf'+i).setAttribute('height',h);const isF=f.H[i]>=CAP-0.01;if(isF)full++;
+  $('hb'+i).setAttribute('stroke',isF?'var(--ok)':f.starve.includes(r)?'var(--warn)':'var(--ink)');}
+ for(let r=0;r<ROWS;r++)$('rw'+r).setAttribute('stroke',M==3&&!f.done&&!f.wait&&f.row==r?'var(--amber)':'none');
+ const hr=Math.floor(f.t);$('tm').textContent=M>=2?`${d.day} ${Math.floor(hr/24)+1} · ${d.hour.toLowerCase()} ${hr%24}`:`${d.hour} ${hr}`;
+ $('kt').textContent=Math.round(f.minT)+'%';$('kt').style.color=f.minT<15?'var(--warn)':f.minT<50?'var(--amber)':'var(--ok)';$('kh').innerHTML=full+`<small style="font-size:15px;font-weight:400;color:var(--mut)">${d.of}</small>`;
+ $('stat').textContent=M==3?(f.done?d.c[2](Math.round(f.minT)):f.wait?d.c[1]:d.c[0](f.row+1)):(f.emptyAt?d.u[2](dec(f.emptyAt)):f.all?d.c[2](Math.round(f.minT)):f.t<0.4?d.u[0]:M==2?d.slow:d.u[1]);
+ $('stat').style.color=f.emptyAt?'var(--warn)':(f.done||f.all)?'var(--ok)':'';
+}
+function render(){
+ const d=T[L];document.documentElement.lang=L;document.title=d.h1;
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=d[e.dataset.t]);
+ $('es').setAttribute('aria-pressed',L=='es');$('en').setAttribute('aria-pressed',L=='en');
+ const md=$('md');md.textContent='';d.md.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',i==M);b.addEventListener('click',()=>{M=i;t0=performance.now();render();});md.appendChild(b);});
+ const su=$('sum');su.textContent='';d.sum.forEach((r,i)=>{const li=document.createElement('li');if(i==4)li.className='t';li.innerHTML='<span></span><b></b>';li.firstChild.textContent=r[0];li.lastChild.textContent=r[1];su.appendChild(li);});
+ const st=$('stp');st.textContent='';d.stp.forEach(x=>{const li=document.createElement('li');li.textContent=x;st.appendChild(li);});
+ FR=sim(M);build();frame(0);
+ SR=[0,1,2,3].map(m=>sim(m,XM));const sr=SR[M],he=sr.filter(f=>f.Tk<1).length*0.25,ea=(sr.find(f=>f.emptyAt)||{}).emptyAt||0,fa=(sr.find(f=>f.all)||{t:XM}).t,mn=Math.round(Math.min(...sr.map(f=>f.Tk)));$('chp').textContent=M<2?d.chm[M](dec(ea),Math.round(he)):d.chm[M](dec(fa/24),mn);$('lsel').textContent=d.md[M];chart();
+}
+
+const XM=60;let SR=[],hov=null;
+function chart(){
+ const d=T[L];if(!SR.length)return;
+ const draw=(el,key,ym,ticks,fmt,ref)=>{const W=el.clientWidth,H=el.clientHeight;if(!W)return;const ml=42,mr=10,mt=12,mb=28,X=t=>ml+t/XM*(W-ml-mr),Y=v=>H-mb-v/ym*(H-mt-mb);
+  let o='';for(const v of ticks)o+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${ml-6}" y="${Y(v)+4}" text-anchor="end">${fmt(v)}</text>`;
+  for(let t=0;t<=XM;t+=12)o+=`<text x="${X(t)}" y="${H-8}" text-anchor="${t==0?'start':t==XM?'end':'middle'}">${t} h</text>`;
+  if(ref)o+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(Q)}" y2="${Y(Q)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 4"/><text class="b" x="${W-mr}" y="${Y(Q)-7}" text-anchor="end">${d.pl}</text>`;
+  const line=(fr,st)=>`<polyline points="${fr.map(f=>X(f.t).toFixed(1)+','+Y(f[key]).toFixed(1)).join(' ')}" fill="none" ${st} stroke-linejoin="round"/>`;
+  SR.forEach((fr,i)=>{if(i!=M)o+=line(fr,'stroke="var(--mut)" stroke-width="1.5" opacity=".45"');});o+=line(SR[M],'stroke="var(--cb)" stroke-width="3"');
+  if(hov!==null){const i=Math.round(hov/0.25),f=SR[M][Math.min(i,SR[M].length-1)];o+=`<line x1="${X(hov)}" x2="${X(hov)}" y1="${mt}" y2="${H-mb}" stroke="var(--mut)"/><circle cx="${X(hov)}" cy="${Y(f[key])}" r="5" fill="var(--cb)" stroke="var(--bg)" stroke-width="2"/>`;
+   if(ref){const tp=$('tip');tp.style.display='block';tp.innerHTML=`<b>${d.hr} ${dec(hov)}</b>`+SR.map((fr,n)=>{const g=fr[Math.min(i,fr.length-1)];return `<br><i style="background:${n==M?'var(--cb)':'var(--mut)'};opacity:${n==M?1:.5}"></i>${n==M?'<b>':''}${d.md[n]}: ${dec(g.o)}${d.kl} · ${Math.round(g.Tk)}%${n==M?'</b>':''}`}).join('');tp.style.left=Math.max(0,Math.min(W-250,X(hov)+10))+'px';tp.style.top='6px';}}
+  else if(ref)$('tip').style.display='none';
+  el.innerHTML=o;el._g={ml,mr,W};};
+ draw($('g1'),'o',40,[0,10,20,30,40],v=>v,true);draw($('g2'),'Tk',100,[0,50,100],v=>v+'%',false);
+}
+for(const id of ['g1','g2']){const el=$(id);el.addEventListener('pointermove',e=>{const g=el._g;if(!g)return;const x=e.clientX-el.getBoundingClientRect().left;hov=Math.max(0,Math.min(XM,(x-g.ml)/(g.W-g.ml-g.mr)*XM));hov=Math.round(hov*4)/4;chart();});el.addEventListener('pointerleave',()=>{hov=null;chart();});}
+const cro=new ResizeObserver(()=>chart());cro.observe($('f1'));
+function loop(){frame((performance.now()-t0)/1000);requestAnimationFrame(loop);}
+const setL=l=>{L=l;try{location.hash=l;}catch(e){}render();};
+$('es').addEventListener('click',()=>setL('es'));$('en').addEventListener('click',()=>setL('en'));
+addEventListener('hashchange',()=>{const l=location.hash==='#en'?'en':'es';if(l!=L){L=l;render();}});
+render();if(!rm)loop();
+}
+</script>
+</body>
+</html>
