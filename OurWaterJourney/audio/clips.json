@@ -1,0 +1,698 @@
+[
+  {
+    "id": "01-intro",
+    "language": "es",
+    "file": "es/01-intro.mp3",
+    "duration": 12.36
+  },
+  {
+    "id": "02-pozo-hoy",
+    "language": "es",
+    "file": "es/02-pozo-hoy.mp3",
+    "duration": 19.21
+  },
+  {
+    "id": "03-pozo-descanso",
+    "language": "es",
+    "file": "es/03-pozo-descanso.mp3",
+    "duration": 17.85
+  },
+  {
+    "id": "04-bomba-hoy",
+    "language": "es",
+    "file": "es/04-bomba-hoy.mp3",
+    "duration": 24.23
+  },
+  {
+    "id": "05-bomba-correcta",
+    "language": "es",
+    "file": "es/05-bomba-correcta.mp3",
+    "duration": 17.57
+  },
+  {
+    "id": "06-cable",
+    "language": "es",
+    "file": "es/06-cable.mp3",
+    "duration": 4.72
+  },
+  {
+    "id": "07-rayo-hoy",
+    "language": "es",
+    "file": "es/07-rayo-hoy.mp3",
+    "duration": 10.28
+  },
+  {
+    "id": "08-supresor",
+    "language": "es",
+    "file": "es/08-supresor.mp3",
+    "duration": 7.77
+  },
+  {
+    "id": "09-rele",
+    "language": "es",
+    "file": "es/09-rele.mp3",
+    "duration": 20.32
+  },
+  {
+    "id": "10-check-hoy",
+    "language": "es",
+    "file": "es/10-check-hoy.mp3",
+    "duration": 16.09
+  },
+  {
+    "id": "11-check-nueva",
+    "language": "es",
+    "file": "es/11-check-nueva.mp3",
+    "duration": 10.24
+  },
+  {
+    "id": "12-presion",
+    "language": "es",
+    "file": "es/12-presion.mp3",
+    "duration": 13.29
+  },
+  {
+    "id": "13-medidor-pozo",
+    "language": "es",
+    "file": "es/13-medidor-pozo.mp3",
+    "duration": 6.93
+  },
+  {
+    "id": "13b-valvula-por-ahora",
+    "language": "es",
+    "file": "es/13b-valvula-por-ahora.mp3",
+    "duration": 23.04
+  },
+  {
+    "id": "14-impulsion",
+    "language": "es",
+    "file": "es/14-impulsion.mp3",
+    "duration": 12.63
+  },
+  {
+    "id": "15-tanque-hoy",
+    "language": "es",
+    "file": "es/15-tanque-hoy.mp3",
+    "duration": 13.78
+  },
+  {
+    "id": "16-nivel",
+    "language": "es",
+    "file": "es/16-nivel.mp3",
+    "duration": 15.49
+  },
+  {
+    "id": "17-medidor-tanque",
+    "language": "es",
+    "file": "es/17-medidor-tanque.mp3",
+    "duration": 15.1
+  },
+  {
+    "id": "18-tanque-auxiliar",
+    "language": "es",
+    "file": "es/18-tanque-auxiliar.mp3",
+    "duration": 13.54
+  },
+  {
+    "id": "19-red-hoy",
+    "language": "es",
+    "file": "es/19-red-hoy.mp3",
+    "duration": 9.67
+  },
+  {
+    "id": "20-valvulas",
+    "language": "es",
+    "file": "es/20-valvulas.mp3",
+    "duration": 21.41
+  },
+  {
+    "id": "21-casas-hoy",
+    "language": "es",
+    "file": "es/21-casas-hoy.mp3",
+    "duration": 14.57
+  },
+  {
+    "id": "22-limitador",
+    "language": "es",
+    "file": "es/22-limitador.mp3",
+    "duration": 12.13
+  },
+  {
+    "id": "23-vaso",
+    "language": "es",
+    "file": "es/23-vaso.mp3",
+    "duration": 3.1
+  },
+  {
+    "id": "24-plan",
+    "language": "es",
+    "file": "es/24-plan.mp3",
+    "duration": 19.39
+  },
+  {
+    "id": "25-rapido",
+    "language": "es",
+    "file": "es/25-rapido.mp3",
+    "duration": 11.98
+  },
+  {
+    "id": "26-despacio",
+    "language": "es",
+    "file": "es/26-despacio.mp3",
+    "duration": 12.84
+  },
+  {
+    "id": "27-descanso",
+    "language": "es",
+    "file": "es/27-descanso.mp3",
+    "duration": 12.4
+  },
+  {
+    "id": "28-nosotros",
+    "language": "es",
+    "file": "es/28-nosotros.mp3",
+    "duration": 23.85
+  },
+  {
+    "id": "01-intro",
+    "language": "en",
+    "file": "en/01-intro.mp3",
+    "duration": 11.97
+  },
+  {
+    "id": "02-pozo-hoy",
+    "language": "en",
+    "file": "en/02-pozo-hoy.mp3",
+    "duration": 20.71
+  },
+  {
+    "id": "03-pozo-descanso",
+    "language": "en",
+    "file": "en/03-pozo-descanso.mp3",
+    "duration": 18.71
+  },
+  {
+    "id": "04-bomba-hoy",
+    "language": "en",
+    "file": "en/04-bomba-hoy.mp3",
+    "duration": 25.02
+  },
+  {
+    "id": "05-bomba-correcta",
+    "language": "en",
+    "file": "en/05-bomba-correcta.mp3",
+    "duration": 17.51
+  },
+  {
+    "id": "06-cable",
+    "language": "en",
+    "file": "en/06-cable.mp3",
+    "duration": 6.53
+  },
+  {
+    "id": "07-rayo-hoy",
+    "language": "en",
+    "file": "en/07-rayo-hoy.mp3",
+    "duration": 10.22
+  },
+  {
+    "id": "08-supresor",
+    "language": "en",
+    "file": "en/08-supresor.mp3",
+    "duration": 8.94
+  },
+  {
+    "id": "09-rele",
+    "language": "en",
+    "file": "en/09-rele.mp3",
+    "duration": 19.37
+  },
+  {
+    "id": "10-check-hoy",
+    "language": "en",
+    "file": "en/10-check-hoy.mp3",
+    "duration": 17.05
+  },
+  {
+    "id": "11-check-nueva",
+    "language": "en",
+    "file": "en/11-check-nueva.mp3",
+    "duration": 9.28
+  },
+  {
+    "id": "12-presion",
+    "language": "en",
+    "file": "en/12-presion.mp3",
+    "duration": 13.83
+  },
+  {
+    "id": "13-medidor-pozo",
+    "language": "en",
+    "file": "en/13-medidor-pozo.mp3",
+    "duration": 8.87
+  },
+  {
+    "id": "13b-valvula-por-ahora",
+    "language": "en",
+    "file": "en/13b-valvula-por-ahora.mp3",
+    "duration": 27.13
+  },
+  {
+    "id": "14-impulsion",
+    "language": "en",
+    "file": "en/14-impulsion.mp3",
+    "duration": 12.16
+  },
+  {
+    "id": "15-tanque-hoy",
+    "language": "en",
+    "file": "en/15-tanque-hoy.mp3",
+    "duration": 14.56
+  },
+  {
+    "id": "16-nivel",
+    "language": "en",
+    "file": "en/16-nivel.mp3",
+    "duration": 13.22
+  },
+  {
+    "id": "17-medidor-tanque",
+    "language": "en",
+    "file": "en/17-medidor-tanque.mp3",
+    "duration": 14.44
+  },
+  {
+    "id": "18-tanque-auxiliar",
+    "language": "en",
+    "file": "en/18-tanque-auxiliar.mp3",
+    "duration": 13.18
+  },
+  {
+    "id": "19-red-hoy",
+    "language": "en",
+    "file": "en/19-red-hoy.mp3",
+    "duration": 12.07
+  },
+  {
+    "id": "20-valvulas",
+    "language": "en",
+    "file": "en/20-valvulas.mp3",
+    "duration": 23.46
+  },
+  {
+    "id": "21-casas-hoy",
+    "language": "en",
+    "file": "en/21-casas-hoy.mp3",
+    "duration": 15.08
+  },
+  {
+    "id": "22-limitador",
+    "language": "en",
+    "file": "en/22-limitador.mp3",
+    "duration": 11.95
+  },
+  {
+    "id": "23-vaso",
+    "language": "en",
+    "file": "en/23-vaso.mp3",
+    "duration": 3.45
+  },
+  {
+    "id": "24-plan",
+    "language": "en",
+    "file": "en/24-plan.mp3",
+    "duration": 19.13
+  },
+  {
+    "id": "25-rapido",
+    "language": "en",
+    "file": "en/25-rapido.mp3",
+    "duration": 12.03
+  },
+  {
+    "id": "26-despacio",
+    "language": "en",
+    "file": "en/26-despacio.mp3",
+    "duration": 12.04
+  },
+  {
+    "id": "27-descanso",
+    "language": "en",
+    "file": "en/27-descanso.mp3",
+    "duration": 10.86
+  },
+  {
+    "id": "28-nosotros",
+    "language": "en",
+    "file": "en/28-nosotros.mp3",
+    "duration": 25.42
+  },
+  {
+    "id": "01-intro",
+    "language": "de",
+    "file": "de/01-intro.mp3",
+    "duration": 11.35
+  },
+  {
+    "id": "02-pozo-hoy",
+    "language": "de",
+    "file": "de/02-pozo-hoy.mp3",
+    "duration": 20.58
+  },
+  {
+    "id": "03-pozo-descanso",
+    "language": "de",
+    "file": "de/03-pozo-descanso.mp3",
+    "duration": 18.06
+  },
+  {
+    "id": "04-bomba-hoy",
+    "language": "de",
+    "file": "de/04-bomba-hoy.mp3",
+    "duration": 24.74
+  },
+  {
+    "id": "05-bomba-correcta",
+    "language": "de",
+    "file": "de/05-bomba-correcta.mp3",
+    "duration": 18.3
+  },
+  {
+    "id": "06-cable",
+    "language": "de",
+    "file": "de/06-cable.mp3",
+    "duration": 7.17
+  },
+  {
+    "id": "07-rayo-hoy",
+    "language": "de",
+    "file": "de/07-rayo-hoy.mp3",
+    "duration": 10.83
+  },
+  {
+    "id": "08-supresor",
+    "language": "de",
+    "file": "de/08-supresor.mp3",
+    "duration": 9.21
+  },
+  {
+    "id": "09-rele",
+    "language": "de",
+    "file": "de/09-rele.mp3",
+    "duration": 20.03
+  },
+  {
+    "id": "10-check-hoy",
+    "language": "de",
+    "file": "de/10-check-hoy.mp3",
+    "duration": 15.78
+  },
+  {
+    "id": "11-check-nueva",
+    "language": "de",
+    "file": "de/11-check-nueva.mp3",
+    "duration": 10.17
+  },
+  {
+    "id": "12-presion",
+    "language": "de",
+    "file": "de/12-presion.mp3",
+    "duration": 15.61
+  },
+  {
+    "id": "13-medidor-pozo",
+    "language": "de",
+    "file": "de/13-medidor-pozo.mp3",
+    "duration": 8.44
+  },
+  {
+    "id": "13b-valvula-por-ahora",
+    "language": "de",
+    "file": "de/13b-valvula-por-ahora.mp3",
+    "duration": 23.92
+  },
+  {
+    "id": "14-impulsion",
+    "language": "de",
+    "file": "de/14-impulsion.mp3",
+    "duration": 13.22
+  },
+  {
+    "id": "15-tanque-hoy",
+    "language": "de",
+    "file": "de/15-tanque-hoy.mp3",
+    "duration": 14.87
+  },
+  {
+    "id": "16-nivel",
+    "language": "de",
+    "file": "de/16-nivel.mp3",
+    "duration": 15.16
+  },
+  {
+    "id": "17-medidor-tanque",
+    "language": "de",
+    "file": "de/17-medidor-tanque.mp3",
+    "duration": 16.6
+  },
+  {
+    "id": "18-tanque-auxiliar",
+    "language": "de",
+    "file": "de/18-tanque-auxiliar.mp3",
+    "duration": 13.91
+  },
+  {
+    "id": "19-red-hoy",
+    "language": "de",
+    "file": "de/19-red-hoy.mp3",
+    "duration": 10.76
+  },
+  {
+    "id": "20-valvulas",
+    "language": "de",
+    "file": "de/20-valvulas.mp3",
+    "duration": 23.47
+  },
+  {
+    "id": "21-casas-hoy",
+    "language": "de",
+    "file": "de/21-casas-hoy.mp3",
+    "duration": 13.68
+  },
+  {
+    "id": "22-limitador",
+    "language": "de",
+    "file": "de/22-limitador.mp3",
+    "duration": 12.03
+  },
+  {
+    "id": "23-vaso",
+    "language": "de",
+    "file": "de/23-vaso.mp3",
+    "duration": 2.94
+  },
+  {
+    "id": "24-plan",
+    "language": "de",
+    "file": "de/24-plan.mp3",
+    "duration": 19.51
+  },
+  {
+    "id": "25-rapido",
+    "language": "de",
+    "file": "de/25-rapido.mp3",
+    "duration": 12.07
+  },
+  {
+    "id": "26-despacio",
+    "language": "de",
+    "file": "de/26-despacio.mp3",
+    "duration": 11.92
+  },
+  {
+    "id": "27-descanso",
+    "language": "de",
+    "file": "de/27-descanso.mp3",
+    "duration": 11.26
+  },
+  {
+    "id": "28-nosotros",
+    "language": "de",
+    "file": "de/28-nosotros.mp3",
+    "duration": 25.94
+  },
+  {
+    "id": "01-intro",
+    "language": "fr",
+    "file": "fr/01-intro.mp3",
+    "duration": 10.54
+  },
+  {
+    "id": "02-pozo-hoy",
+    "language": "fr",
+    "file": "fr/02-pozo-hoy.mp3",
+    "duration": 20.95
+  },
+  {
+    "id": "03-pozo-descanso",
+    "language": "fr",
+    "file": "fr/03-pozo-descanso.mp3",
+    "duration": 23.62
+  },
+  {
+    "id": "04-bomba-hoy",
+    "language": "fr",
+    "file": "fr/04-bomba-hoy.mp3",
+    "duration": 20.78
+  },
+  {
+    "id": "05-bomba-correcta",
+    "language": "fr",
+    "file": "fr/05-bomba-correcta.mp3",
+    "duration": 19.98
+  },
+  {
+    "id": "06-cable",
+    "language": "fr",
+    "file": "fr/06-cable.mp3",
+    "duration": 5.18
+  },
+  {
+    "id": "07-rayo-hoy",
+    "language": "fr",
+    "file": "fr/07-rayo-hoy.mp3",
+    "duration": 10.14
+  },
+  {
+    "id": "08-supresor",
+    "language": "fr",
+    "file": "fr/08-supresor.mp3",
+    "duration": 7.85
+  },
+  {
+    "id": "09-rele",
+    "language": "fr",
+    "file": "fr/09-rele.mp3",
+    "duration": 18.94
+  },
+  {
+    "id": "10-check-hoy",
+    "language": "fr",
+    "file": "fr/10-check-hoy.mp3",
+    "duration": 17.2
+  },
+  {
+    "id": "11-check-nueva",
+    "language": "fr",
+    "file": "fr/11-check-nueva.mp3",
+    "duration": 8.9
+  },
+  {
+    "id": "12-presion",
+    "language": "fr",
+    "file": "fr/12-presion.mp3",
+    "duration": 16.31
+  },
+  {
+    "id": "13-medidor-pozo",
+    "language": "fr",
+    "file": "fr/13-medidor-pozo.mp3",
+    "duration": 6.93
+  },
+  {
+    "id": "13b-valvula-por-ahora",
+    "language": "fr",
+    "file": "fr/13b-valvula-por-ahora.mp3",
+    "duration": 26.55
+  },
+  {
+    "id": "14-impulsion",
+    "language": "fr",
+    "file": "fr/14-impulsion.mp3",
+    "duration": 12.89
+  },
+  {
+    "id": "15-tanque-hoy",
+    "language": "fr",
+    "file": "fr/15-tanque-hoy.mp3",
+    "duration": 13.61
+  },
+  {
+    "id": "16-nivel",
+    "language": "fr",
+    "file": "fr/16-nivel.mp3",
+    "duration": 15.63
+  },
+  {
+    "id": "17-medidor-tanque",
+    "language": "fr",
+    "file": "fr/17-medidor-tanque.mp3",
+    "duration": 18.56
+  },
+  {
+    "id": "18-tanque-auxiliar",
+    "language": "fr",
+    "file": "fr/18-tanque-auxiliar.mp3",
+    "duration": 14.3
+  },
+  {
+    "id": "19-red-hoy",
+    "language": "fr",
+    "file": "fr/19-red-hoy.mp3",
+    "duration": 11.73
+  },
+  {
+    "id": "20-valvulas",
+    "language": "fr",
+    "file": "fr/20-valvulas.mp3",
+    "duration": 21.49
+  },
+  {
+    "id": "21-casas-hoy",
+    "language": "fr",
+    "file": "fr/21-casas-hoy.mp3",
+    "duration": 14.44
+  },
+  {
+    "id": "22-limitador",
+    "language": "fr",
+    "file": "fr/22-limitador.mp3",
+    "duration": 14.39
+  },
+  {
+    "id": "23-vaso",
+    "language": "fr",
+    "file": "fr/23-vaso.mp3",
+    "duration": 2.99
+  },
+  {
+    "id": "24-plan",
+    "language": "fr",
+    "file": "fr/24-plan.mp3",
+    "duration": 21.13
+  },
+  {
+    "id": "25-rapido",
+    "language": "fr",
+    "file": "fr/25-rapido.mp3",
+    "duration": 12.98
+  },
+  {
+    "id": "26-despacio",
+    "language": "fr",
+    "file": "fr/26-despacio.mp3",
+    "duration": 11.91
+  },
+  {
+    "id": "27-descanso",
+    "language": "fr",
+    "file": "fr/27-descanso.mp3",
+    "duration": 10.32
+  },
+  {
+    "id": "28-nosotros",
+    "language": "fr",
+    "file": "fr/28-nosotros.mp3",
+    "duration": 26.87
+  }
+]
