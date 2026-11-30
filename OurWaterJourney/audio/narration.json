@@ -1,0 +1,263 @@
+[
+ {
+  "id": "01-intro",
+  "a": 1,
+  "b": 10,
+  "es": "Este es el camino que recorre nuestra agua en Esterones, desde el pozo hasta el tubo de la casa. En cada parada vamos a ver qué hace falta hoy, y qué tenemos que instalar.",
+  "en": "This is the path our water takes in Esterones, from the well to the tap. At each stop we will see what is missing today, and what we need to fit.",
+  "de": "Das ist der Weg, den unser Wasser in Esterones nimmt, vom Brunnen bis zum Wasserhahn. An jeder Station sehen wir, was heute fehlt und was wir einbauen müssen.",
+  "fr": "Voici le chemin que suit notre eau à Esterones, du puits jusqu'au robinet. À chaque étape, nous verrons ce qui manque aujourd'hui et ce qu'il faut installer."
+ },
+ {
+  "id": "02-pozo-hoy",
+  "a": 10.9,
+  "b": 19,
+  "es": "Cuando la bomba trabaja, el nivel del agua en el pozo baja. En reposo, el agua está a cuatro metros bajo el suelo. En la prueba de bombeo de 2025 bajó catorce metros, y se recuperó despacio. La línea del gráfico muestra cómo cae el nivel cuando la bomba no descansa.",
+  "en": "When the pump runs, the water level in the well goes down. At rest the water is four metres below the ground. In the 2025 pumping test it dropped fourteen metres, and it came back slowly. The line on the graph shows the level falling when the pump never rests.",
+  "de": "Wenn die Pumpe läuft, sinkt der Wasserspiegel im Brunnen. In Ruhe steht das Wasser vier Meter unter dem Boden. Beim Pumpversuch 2025 fiel es um vierzehn Meter und stieg nur langsam wieder an. Die Linie im Diagramm zeigt, wie der Spiegel fällt, wenn die Pumpe nie ruht.",
+  "fr": "Quand la pompe tourne, le niveau de l'eau dans le puits baisse. Au repos, l'eau se trouve à quatre mètres sous le sol. Lors de l'essai de pompage de 2025, elle a baissé de quatorze mètres et n'est remontée que lentement. La ligne du graphique montre le niveau qui chute quand la pompe ne se repose jamais."
+ },
+ {
+  "id": "03-pozo-descanso",
+  "a": 19.9,
+  "b": 33,
+  "es": "El pozo necesita descansar. La prueba recomienda bombear como máximo dieciséis horas al día, y descansar ocho. En el gráfico, el nivel baja durante las dieciséis horas y se recupera en el descanso. Con un sensor de nivel en el pozo podemos ver esto todos los días.",
+  "en": "The well needs rest. The test recommends pumping no more than sixteen hours a day, and resting eight. In the graph the level falls during the sixteen hours and comes back during the rest. A level sensor in the well lets us see this every day.",
+  "de": "Der Brunnen braucht Ruhe. Der Versuch empfiehlt, höchstens sechzehn Stunden am Tag zu pumpen und acht Stunden zu pausieren. Im Diagramm sinkt der Spiegel während der sechzehn Stunden und erholt sich in der Pause. Mit einem Pegelsensor im Brunnen sehen wir das jeden Tag.",
+  "fr": "Le puits a besoin de repos. L'essai recommande de pomper au maximum seize heures par jour et de se reposer huit heures. Sur le graphique, le niveau baisse pendant les seize heures et remonte pendant le repos. Avec un capteur de niveau dans le puits, nous pouvons le voir chaque jour."
+ },
+ {
+  "id": "04-bomba-hoy",
+  "a": 35.9,
+  "b": 47.4,
+  "es": "El motor es bueno. El cuerpo de la bomba no es el correcto para nuestro cerro. Está hecho para subir el agua mucho más alto, y aquí trabaja demasiado rápido, a cuarenta y cuatro galones por minuto, que es el tope de su rango. En el gráfico, el punto rojo está al final de la curva anaranjada. Los impulsores se levantan y rozan, y el motor sufre.",
+  "en": "The motor is a good one. The pump end is the wrong one for our hill. It was made to push water much higher, so here it runs too fast, at forty-four gallons a minute, which is the top of its range. In the graph, the red dot is at the very end of the orange curve. The impellers lift and rub, and the motor suffers.",
+  "de": "Der Motor ist gut. Das Pumpenteil ist das falsche für unseren Hügel. Es wurde gebaut, um Wasser viel höher zu drücken, und läuft hier deshalb zu schnell, mit vierundvierzig Gallonen pro Minute, der oberen Grenze seines Bereichs. Im Diagramm liegt der rote Punkt ganz am Ende der orangefarbenen Kurve. Die Laufräder heben sich und schleifen, und der Motor leidet.",
+  "fr": "Le moteur est bon. Le corps de pompe n'est pas le bon pour notre colline. Il est fait pour pousser l'eau bien plus haut, et ici il tourne trop vite, à quarante-quatre gallons par minute, la limite haute de sa plage. Sur le graphique, le point rouge est tout au bout de la courbe orange. Les roues se soulèvent et frottent, et le moteur souffre."
+ },
+ {
+  "id": "05-bomba-correcta",
+  "a": 48.4,
+  "b": 59.5,
+  "es": "La solución es un cuerpo de bomba de cincuenta y cinco galones por minuto, como el que teníamos antes. Usa el mismo motor. En el gráfico, la curva azul cruza lo que el sistema necesita justo en su punto de diseño. Además da como una quinta parte más de agua.",
+  "en": "The fix is a pump end made for fifty-five gallons a minute, like the one we had before. It uses the same motor. In the graph, the blue curve crosses what the system needs right at its design point. It also gives about a fifth more water.",
+  "de": "Die Lösung ist ein Pumpenteil für fünfundfünfzig Gallonen pro Minute, wie wir es vorher hatten. Es nutzt denselben Motor. Im Diagramm schneidet die blaue Kurve den Bedarf der Anlage genau in ihrem Auslegungspunkt. Außerdem liefert es etwa ein Fünftel mehr Wasser.",
+  "fr": "La solution est un corps de pompe de cinquante-cinq gallons par minute, comme celui que nous avions avant. Il utilise le même moteur. Sur le graphique, la courbe bleue croise ce que demande le réseau exactement à son point de fonctionnement prévu. Il donne aussi environ un cinquième d'eau en plus."
+ },
+ {
+  "id": "06-cable",
+  "a": 61,
+  "b": 70.5,
+  "es": "La corriente baja al pozo por este cable, al lado del tubo que sube el agua.",
+  "en": "The power comes down the well through this cable, next to the pipe that takes the water up.",
+  "de": "Der Strom kommt durch dieses Kabel in den Brunnen hinunter, neben dem Rohr, das das Wasser nach oben bringt.",
+  "fr": "Le courant descend dans le puits par ce câble, à côté du tuyau qui fait monter l'eau."
+ },
+ {
+  "id": "07-rayo-hoy",
+  "a": 73.4,
+  "b": 81.4,
+  "es": "Hoy nada protege al motor de la línea eléctrica. Cuando cae un rayo, o el voltaje sube de golpe, la descarga baja por el cable hasta el motor.",
+  "en": "Today nothing protects the motor from the power line. When lightning strikes, or the voltage jumps, the surge runs down the cable to the motor.",
+  "de": "Heute schützt nichts den Motor vor der Stromleitung. Wenn ein Blitz einschlägt oder die Spannung plötzlich steigt, läuft der Stoß durch das Kabel bis zum Motor.",
+  "fr": "Aujourd'hui, rien ne protège le moteur de la ligne électrique. Quand la foudre tombe, ou que la tension monte d'un coup, la décharge descend par le câble jusqu'au moteur."
+ },
+ {
+  "id": "08-supresor",
+  "a": 82.4,
+  "b": 89.5,
+  "es": "Con un supresor de picos en el tablero, conectado a una varilla de tierra, la descarga se va a tierra y no llega al motor.",
+  "en": "With a surge protector at the panel, connected to a ground rod, the surge goes into the ground and does not reach the motor.",
+  "de": "Mit einem Überspannungsschutz am Schaltkasten, verbunden mit einem Erdungsstab, fließt der Stoß in die Erde und erreicht den Motor nicht.",
+  "fr": "Avec un parafoudre au tableau, relié à un piquet de terre, la décharge part dans le sol et n'atteint pas le moteur."
+ },
+ {
+  "id": "09-rele",
+  "a": 90.4,
+  "b": 99.5,
+  "es": "Un relé de protección mide la corriente, el voltaje y las horas que trabaja la bomba. El gráfico muestra los amperios del motor durante un día. Si pasan del límite, el relé apaga el motor antes de que se queme. También lo apaga si el voltaje está bajo o si el pozo se queda sin agua.",
+  "en": "A protection relay measures the current, the voltage and the hours the pump runs. The graph shows the motor's amps during one day. If they go over the limit, the relay stops the motor before it burns. It also stops it if the voltage is low or the well runs dry.",
+  "de": "Ein Schutzrelais misst den Strom, die Spannung und die Stunden, die die Pumpe läuft. Das Diagramm zeigt den Motorstrom während eines Tages. Steigt er über die Grenze, schaltet das Relais den Motor ab, bevor er durchbrennt. Es schaltet ihn auch ab, wenn die Spannung zu niedrig ist oder der Brunnen trockenläuft.",
+  "fr": "Un relais de protection mesure le courant, la tension et les heures de marche de la pompe. Le graphique montre les ampères du moteur pendant une journée. S'ils dépassent la limite, le relais arrête le moteur avant qu'il ne grille. Il l'arrête aussi si la tension est trop basse ou si le puits se vide."
+ },
+ {
+  "id": "10-check-hoy",
+  "a": 101.4,
+  "b": 111.4,
+  "es": "Esta es la válvula check. Su trabajo es sostener el agua en la tubería cuando la bomba se apaga. Si no sella, el agua que ya se había subido se devuelve al pozo. En el gráfico, la presión cae a cero después de que la bomba se apaga.",
+  "en": "This is the check valve. Its job is to hold the water in the pipe when the pump stops. If it does not seal, the water that was already lifted falls back into the well. In the graph, the pressure drops to zero after the pump stops.",
+  "de": "Das ist das Rückschlagventil. Es soll das Wasser im Rohr halten, wenn die Pumpe stoppt. Wenn es nicht dicht schließt, fällt das bereits gehobene Wasser in den Brunnen zurück. Im Diagramm fällt der Druck auf null, nachdem die Pumpe gestoppt hat.",
+  "fr": "Voici le clapet anti-retour. Son rôle est de retenir l'eau dans le tuyau quand la pompe s'arrête. S'il ne ferme pas bien, l'eau déjà montée retombe dans le puits. Sur le graphique, la pression tombe à zéro après l'arrêt de la pompe."
+ },
+ {
+  "id": "11-check-nueva",
+  "a": 112.4,
+  "b": 116.6,
+  "es": "Una válvula check nueva, de resorte, cierra de inmediato y sostiene la columna de agua. En el gráfico, la línea azul se mantiene arriba.",
+  "en": "A new spring check valve closes at once and holds the column of water. In the graph, the blue line stays up.",
+  "de": "Ein neues, federbelastetes Rückschlagventil schließt sofort und hält die Wassersäule. Im Diagramm bleibt die blaue Linie oben.",
+  "fr": "Un clapet neuf, à ressort, se ferme tout de suite et retient la colonne d'eau. Sur le graphique, la ligne bleue reste en haut."
+ },
+ {
+  "id": "12-presion",
+  "a": 117.4,
+  "b": 122.4,
+  "es": "Hoy hay un manómetro, pero nadie anota lo que marca. Un sensor al lado guarda la presión todo el día. Si la línea baja con la bomba apagada, hay una fuga o una válvula mala.",
+  "en": "There is a pressure gauge today, but nobody records it. A sensor beside it saves the pressure all day. If the line falls while the pump is off, there is a leak or a bad valve.",
+  "de": "Heute gibt es ein Manometer, aber niemand schreibt die Werte auf. Ein Sensor daneben speichert den Druck den ganzen Tag. Fällt die Linie bei ausgeschalteter Pumpe, gibt es ein Leck oder ein defektes Ventil.",
+  "fr": "Aujourd'hui il y a un manomètre, mais personne ne note ce qu'il indique. Un capteur à côté enregistre la pression toute la journée. Si la ligne baisse quand la pompe est arrêtée, il y a une fuite ou un clapet défectueux."
+ },
+ {
+  "id": "13-medidor-pozo",
+  "a": 123.4,
+  "b": 128,
+  "es": "En el pozo no hay medidor. Con este sabemos cuántos metros cúbicos sube la bomba cada día.",
+  "en": "There is no meter at the well. With this one we know how many cubic metres the pump sends up each day.",
+  "de": "Am Brunnen gibt es keinen Wasserzähler. Mit diesem wissen wir, wie viele Kubikmeter die Pumpe jeden Tag nach oben schickt.",
+  "fr": "Il n'y a pas de compteur au puits. Avec celui-ci, nous savons combien de mètres cubes la pompe envoie chaque jour."
+ },
+ {
+  "id": "13b-valvula-por-ahora",
+  "a": 129.4,
+  "b": 133.4,
+  "es": "Mientras llega la bomba correcta, hay una medida temporal. Si se cierra un poco la válvula del cabezal, la bomba encuentra más resistencia y vuelve a trabajar dentro de su rango. En el gráfico, el punto se devuelve por la curva, de cuarenta y cuatro a cuarenta galones por minuto. Da un poco menos de agua, pero la bomba y el motor sufren menos.",
+  "en": "Until the right pump end arrives, there is a temporary measure. If the wellhead valve is closed a little, the pump meets more resistance and goes back to working inside its range. In the graph, the dot moves back along the curve, from forty-four to forty gallons a minute. It gives a little less water, but the pump and the motor suffer less.",
+  "de": "Bis das richtige Pumpenteil da ist, gibt es eine Übergangslösung. Wenn man das Ventil am Brunnenkopf ein wenig schließt, hat die Pumpe mehr Widerstand und arbeitet wieder in ihrem Bereich. Im Diagramm wandert der Punkt auf der Kurve zurück, von vierundvierzig auf vierzig Gallonen pro Minute. Sie liefert etwas weniger Wasser, aber Pumpe und Motor leiden weniger.",
+  "fr": "En attendant le bon corps de pompe, il existe une mesure provisoire. Si l'on ferme un peu la vanne en tête de puits, la pompe rencontre plus de résistance et revient dans sa plage de fonctionnement. Sur le graphique, le point recule le long de la courbe, de quarante-quatre à quarante gallons par minute. Elle donne un peu moins d'eau, mais la pompe et le moteur souffrent moins."
+ },
+ {
+  "id": "14-impulsion",
+  "a": 133.9,
+  "b": 140,
+  "es": "De aquí el agua sube por unos quinientos metros de tubería hasta el tanque, cincuenta y cinco metros más arriba. Una válvula de aire y una válvula de alivio protegen esa tubería.",
+  "en": "From here the water climbs about five hundred metres of pipe to the tank, fifty-five metres higher. An air valve and a relief valve protect that pipe.",
+  "de": "Von hier steigt das Wasser durch etwa fünfhundert Meter Rohr zum Tank, fünfundfünfzig Meter höher. Ein Entlüftungsventil und ein Überdruckventil schützen diese Leitung.",
+  "fr": "D'ici, l'eau monte par environ cinq cents mètres de tuyau jusqu'au réservoir, cinquante-cinq mètres plus haut. Une ventouse et une soupape de décharge protègent cette conduite."
+ },
+ {
+  "id": "15-tanque-hoy",
+  "a": 143.4,
+  "b": 147.4,
+  "es": "Este es el tanque, de unos cien mil litros. Hoy nadie puede ver el nivel sin subir al cerro. Si tiene una fuga o se rebalsa, nos damos cuenta cuando las casas más altas se quedan sin agua.",
+  "en": "This is the tank, about one hundred thousand litres. Today nobody can see its level without climbing the hill. If it leaks or overflows, we find out when the highest houses have no water.",
+  "de": "Das ist der Tank, mit etwa hunderttausend Litern. Heute kann niemand den Pegel sehen, ohne auf den Hügel zu steigen. Wenn er leckt oder überläuft, merken wir es erst, wenn die höchsten Häuser kein Wasser mehr haben.",
+  "fr": "Voici le réservoir, d'environ cent mille litres. Aujourd'hui, personne ne peut voir son niveau sans monter sur la colline. S'il fuit ou déborde, nous l'apprenons quand les maisons les plus hautes n'ont plus d'eau."
+ },
+ {
+  "id": "16-nivel",
+  "a": 148.4,
+  "b": 157.4,
+  "es": "Un sensor de nivel con un panel solar pequeño manda el nivel al teléfono del operador. El gráfico muestra el nivel durante dos días, con avisos al setenta, al cincuenta y al treinta por ciento.",
+  "en": "A level sensor with a small solar panel sends the level to the operator's phone. The graph shows the level over two days, with warnings at seventy, fifty and thirty per cent.",
+  "de": "Ein Pegelsensor mit einem kleinen Solarmodul schickt den Pegel auf das Telefon des Betreibers. Das Diagramm zeigt den Pegel über zwei Tage, mit Warnungen bei siebzig, fünfzig und dreißig Prozent.",
+  "fr": "Un capteur de niveau avec un petit panneau solaire envoie le niveau sur le téléphone de l'opérateur. Le graphique montre le niveau sur deux jours, avec des alertes à soixante-dix, cinquante et trente pour cent."
+ },
+ {
+  "id": "17-medidor-tanque",
+  "a": 158.4,
+  "b": 166.4,
+  "es": "Un segundo medidor en la salida del tanque cuenta lo que baja al pueblo. Comparando lo que se bombea, lo que sale del tanque y lo que se factura, sabemos cuánta agua se pierde. Hoy solo conocemos lo que se factura.",
+  "en": "A second meter at the tank outlet counts what goes to the town. Comparing what is pumped, what leaves the tank and what is billed, we know how much water is lost. Today we only know what is billed.",
+  "de": "Ein zweiter Zähler am Tankauslauf zählt, was ins Dorf fließt. Wenn wir vergleichen, was gepumpt wird, was den Tank verlässt und was abgerechnet wird, wissen wir, wie viel Wasser verloren geht. Heute kennen wir nur, was abgerechnet wird.",
+  "fr": "Un second compteur à la sortie du réservoir compte ce qui descend vers le village. En comparant ce qui est pompé, ce qui sort du réservoir et ce qui est facturé, nous savons combien d'eau se perd. Aujourd'hui, nous ne connaissons que ce qui est facturé."
+ },
+ {
+  "id": "18-tanque-auxiliar",
+  "a": 167.4,
+  "b": 176.4,
+  "es": "Un segundo tanque, más pequeño y un poco más alto, se llena primero y alimenta al tanque principal. Da más horas de reserva, y se puede lavar un tanque mientras el otro sigue trabajando.",
+  "en": "A second, smaller tank, set a little higher, fills first and feeds the main tank. It gives more hours of reserve, and one tank can be cleaned while the other keeps working.",
+  "de": "Ein zweiter, kleinerer Tank, etwas höher gelegen, füllt sich zuerst und speist den Haupttank. Er gibt mehr Stunden Reserve, und ein Tank kann gereinigt werden, während der andere weiterarbeitet.",
+  "fr": "Un second réservoir, plus petit et placé un peu plus haut, se remplit en premier et alimente le réservoir principal. Il donne plus d'heures de réserve, et l'on peut nettoyer un réservoir pendant que l'autre continue de fonctionner."
+ },
+ {
+  "id": "19-red-hoy",
+  "a": 178.4,
+  "b": 185.4,
+  "es": "Del tanque el agua baja por gravedad, siguiendo las calles. Creemos que cerca del treinta por ciento se pierde en el camino, y no sabemos dónde.",
+  "en": "From the tank the water goes down by gravity, along the roads. We think about thirty per cent is lost on the way, and we do not know where.",
+  "de": "Vom Tank fließt das Wasser durch die Schwerkraft hinunter, entlang der Straßen. Wir glauben, dass unterwegs etwa dreißig Prozent verloren gehen, und wir wissen nicht, wo.",
+  "fr": "Depuis le réservoir, l'eau descend par gravité, le long des routes. Nous pensons qu'environ trente pour cent se perdent en chemin, et nous ne savons pas où."
+ },
+ {
+  "id": "20-valvulas",
+  "a": 186.4,
+  "b": 200,
+  "es": "Con una válvula y un manómetro en cada tramo, al pie del camino del tanque, en la entrada a Buena Vista, al pie de Alto y en la entrada de la cueva, podemos cerrar un tramo de noche. En el gráfico, la línea azul se mantiene, y ese tramo está bien. La línea anaranjada baja, y ahí está la fuga.",
+  "en": "With a valve and a gauge at each section, at the foot of the tank road, at the Buena Vista entrance, at the foot of Alto and at the cueva entrance, we can close one section at night. In the graph, the blue line holds, so that section is tight. The orange line falls, so the leak is there.",
+  "de": "Mit einem Ventil und einem Manometer an jedem Abschnitt, am Fuß der Tankstraße, an der Einfahrt nach Buena Vista, am Fuß von Alto und an der Einfahrt zur Cueva, können wir nachts einen Abschnitt schließen. Im Diagramm bleibt die blaue Linie oben, dieser Abschnitt ist also dicht. Die orangefarbene Linie fällt, dort ist also das Leck.",
+  "fr": "Avec une vanne et un manomètre sur chaque tronçon, au pied du chemin du réservoir, à l'entrée de Buena Vista, au pied d'Alto et à l'entrée de la cueva, nous pouvons fermer un tronçon la nuit. Sur le graphique, la ligne bleue tient, donc ce tronçon est étanche. La ligne orange baisse, donc la fuite est là."
+ },
+ {
+  "id": "21-casas-hoy",
+  "a": 203.9,
+  "b": 208.6,
+  "es": "Muchas casas tienen su propio tanque. Después de un corte, todos se abren al mismo tiempo y piden cuatro veces lo que da la bomba. En el gráfico, el tanque del pueblo se vacía otra vez en tres horas y media.",
+  "en": "Many houses have their own tank. After a cut, all of them open at the same time and ask for four times what the pump gives. In the graph, the town tank is empty again in three and a half hours.",
+  "de": "Viele Häuser haben einen eigenen Tank. Nach einer Unterbrechung öffnen sich alle gleichzeitig und verlangen viermal so viel, wie die Pumpe liefert. Im Diagramm ist der Dorftank nach dreieinhalb Stunden wieder leer.",
+  "fr": "Beaucoup de maisons ont leur propre réservoir. Après une coupure, tous s'ouvrent en même temps et demandent quatre fois ce que donne la pompe. Sur le graphique, le réservoir du village est de nouveau vide en trois heures et demie."
+ },
+ {
+  "id": "22-limitador",
+  "a": 209.4,
+  "b": 215.6,
+  "es": "Con un limitador de caudal y una válvula de boya, cada tanque de casa se llena despacio. Todos se llenan, y el tanque del pueblo se mantiene lleno. Esa es la línea azul.",
+  "en": "With a flow limiter and a float valve, each house tank fills slowly. Every tank fills, and the town tank stays full. That is the blue line.",
+  "de": "Mit einem Durchflussbegrenzer und einem Schwimmerventil füllt sich jeder Haustank langsam. Alle Tanks werden voll, und der Dorftank bleibt gefüllt. Das ist die blaue Linie.",
+  "fr": "Avec un limiteur de débit et un robinet à flotteur, chaque réservoir de maison se remplit lentement. Tous se remplissent, et le réservoir du village reste plein. C'est la ligne bleue."
+ },
+ {
+  "id": "23-vaso",
+  "a": 217.2,
+  "b": 223,
+  "es": "Y al final del camino, un vaso de agua.",
+  "en": "And at the end of the path, a glass of water.",
+  "de": "Und am Ende des Weges ein Glas Wasser.",
+  "fr": "Et au bout du chemin, un verre d'eau."
+ },
+ {
+  "id": "24-plan",
+  "a": 232.4,
+  "b": 245,
+  "es": "Este es el plan, en orden. Primero, medir. Después, proteger el motor. Poner la bomba correcta. Medir el agua. Dividir la red en tramos. Y limitar los tanques de las casas. Un pozo, un tanque, un pueblo.",
+  "en": "This is the plan, in order. First, measure. Then protect the motor. Fit the right pump. Meter the water. Divide the network into sections. And limit the house tanks. One well, one tank, one town.",
+  "de": "Das ist der Plan, der Reihe nach. Zuerst messen. Dann den Motor schützen. Die richtige Pumpe einbauen. Das Wasser zählen. Das Netz in Abschnitte teilen. Und die Haustanks begrenzen. Ein Brunnen, ein Tank, ein Dorf.",
+  "fr": "Voici le plan, dans l'ordre. D'abord, mesurer. Ensuite, protéger le moteur. Installer la bonne pompe. Compter l'eau. Diviser le réseau en tronçons. Et limiter les réservoirs des maisons. Un puits, un réservoir, un village."
+ },
+ {
+  "id": "25-rapido",
+  "a": 246.9,
+  "b": 256.5,
+  "es": "Después de un corte, si todos abrimos el tanque al mismo tiempo, el tanque del pueblo se vacía antes de que el agua llegue a las casas más altas. La columna roja muestra cómo se vacía.",
+  "en": "After a cut, if we all open our tanks at the same time, the town tank empties before the water reaches the highest houses. The red column shows it emptying.",
+  "de": "Wenn nach einer Unterbrechung alle gleichzeitig ihren Tank öffnen, ist der Dorftank leer, bevor das Wasser die höchsten Häuser erreicht. Die rote Säule zeigt, wie er sich leert.",
+  "fr": "Après une coupure, si nous ouvrons tous notre réservoir en même temps, le réservoir du village se vide avant que l'eau n'arrive aux maisons les plus hautes. La colonne rouge montre comment il se vide."
+ },
+ {
+  "id": "26-despacio",
+  "a": 257.4,
+  "b": 267,
+  "es": "Si cada tanque se llena despacio, el tanque del pueblo se mantiene lleno y el agua llega a todas las casas, también a las más altas. El sistema arranca mucho mejor.",
+  "en": "If every tank fills slowly, the town tank stays full and the water reaches every house, the highest ones too. The system starts up much better.",
+  "de": "Wenn sich jeder Tank langsam füllt, bleibt der Dorftank voll, und das Wasser erreicht alle Häuser, auch die höchsten. Die Anlage läuft viel besser wieder an.",
+  "fr": "Si chaque réservoir se remplit lentement, le réservoir du village reste plein et l'eau arrive à toutes les maisons, même les plus hautes. Le réseau redémarre beaucoup mieux."
+ },
+ {
+  "id": "27-descanso",
+  "a": 267.9,
+  "b": 278,
+  "es": "Y el pozo necesita sus ocho horas de descanso todos los días. No puede trabajar día y noche. Si lo dejamos descansar, nos da agua todos los días.",
+  "en": "And the well needs its eight hours of rest every day. It cannot work day and night. If we let it rest, it gives us water every day.",
+  "de": "Und der Brunnen braucht jeden Tag seine acht Stunden Ruhe. Er kann nicht Tag und Nacht arbeiten. Wenn wir ihn ruhen lassen, gibt er uns jeden Tag Wasser.",
+  "fr": "Et le puits a besoin de ses huit heures de repos chaque jour. Il ne peut pas travailler jour et nuit. Si nous le laissons se reposer, il nous donne de l'eau tous les jours."
+ },
+ {
+  "id": "28-nosotros",
+  "a": 279.4,
+  "b": 296,
+  "es": "El agua alcanza para un día normal. Lo que más vacía el sistema es cómo la tomamos. Esto es lo que podemos hacer cada uno. Si ve una fuga, avise. Llene su tanque despacio. Si necesita mucha agua para un trabajo grande, tómela poco a poco y avise antes. Tenga unas botellas de agua guardadas. Y dejemos descansar el pozo.",
+  "en": "There is enough water for a normal day. What empties the system most is how we take it. This is what each of us can do. If you see a leak, report it. Fill your tank slowly. If you need a lot of water for a big job, take it slowly and say so first. Keep a few bottles of water put by. And let the well rest.",
+  "de": "Für einen normalen Tag reicht das Wasser. Was die Anlage am meisten leert, ist die Art, wie wir es entnehmen. Das kann jeder von uns tun. Wer ein Leck sieht, meldet es. Den eigenen Tank langsam füllen. Wer viel Wasser für ein großes Vorhaben braucht, nimmt es nach und nach und sagt vorher Bescheid. Ein paar Flaschen Wasser im Haus haben. Und den Brunnen ruhen lassen.",
+  "fr": "Il y a assez d'eau pour une journée normale. Ce qui vide le plus le réseau, c'est la façon dont nous la prenons. Voici ce que chacun peut faire. Si vous voyez une fuite, signalez-la. Remplissez votre réservoir lentement. Si vous avez besoin de beaucoup d'eau pour un gros travail, prenez-la petit à petit et prévenez avant. Gardez quelques bouteilles d'eau en réserve. Et laissons le puits se reposer."
+ }
+]
