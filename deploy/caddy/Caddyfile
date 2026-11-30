@@ -474,6 +474,15 @@ friendship.nave.pub {
 		}
 		file_server
 	}
+	# Amperfy, the app the join page names, opens the bare server URL before it tries a login and gives
+	# up on any status of 400 or above other than 401 (its BackendProxy.checkServerReachablity), so a 404
+	# here stopped every friend at "Login failed ... error code '404'". The exact path / therefore
+	# answers an empty-handed 200. It passes nothing to Navidrome; every other unknown path stays a 404.
+	@root path /
+	handle @root {
+		header X-Robots-Tag "noindex, nofollow"
+		respond "ok" 200
+	}
 	handle {
 		respond "not found" 404
 	}
