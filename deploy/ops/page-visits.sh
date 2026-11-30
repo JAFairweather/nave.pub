@@ -31,7 +31,8 @@ PAGES = [('/bomba/', 'Bomba: the water system and the pumps', 'Bomba'),
          ('/sistema/', 'Sistema: water pressure by house', 'Sistema'),
          ('/asada/esterones/', 'ASADA Esterones mockup', 'Mockup'),
          ('/nuestra-agua/', 'Nuestra agua: how the water gets to the house', 'Agua'),
-         ('/arranque/', 'Arranque: restarting the water after a shutdown', 'Arranque')]
+         ('/arranque/', 'Arranque: restarting the water after a shutdown', 'Arranque'),
+         ('/OurWaterJourney/', 'El camino del agua: the narrated film of the water system', 'Film')]
 # Link previews and crawlers name themselves; an in-app browser (Facebook, Instagram, X) is a person.
 BOT = re.compile(r'bot|crawl|spider|preview|facebookexternalhit|^whatsapp/|curl|wget|python|go-http|okhttp|java/|'
                  r'headless|scan|monitor|feed|fetch|axios|node-|libwww|visit-log-check|^$', re.I)

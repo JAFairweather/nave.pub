@@ -4,7 +4,8 @@
 #   bin/pagestats.test.sh            # the Caddyfile and the scripts in this checkout
 #   bin/pagestats.test.sh --live     # also https://nave.pub/pagestats/, and on the box the log and the job
 #
-# Five pages are logged (/bomba, /sistema, /asada/esterones, /nuestra-agua, /arranque) and nothing else on the hub. The log
+# Six pages are logged (/bomba, /sistema, /asada/esterones, /nuestra-agua, /arranque, /OurWaterJourney) and nothing else on
+# the hub; of /OurWaterJourney only the page itself, not its narration clips. The log
 # holds visitor addresses, so it stays on the box; /pagestats is public and shows counts only.
 set -u
 cd "$(dirname "$0")/.."
@@ -16,9 +17,9 @@ chk() { if eval "$2"; then ok "$1"; else bad "$1"; fi; }
 cf=deploy/caddy/Caddyfile
 hub=$(awk '/^nave\.pub \{/{p=1} p{print} p&&/^\}/{exit}' "$cf")
 has() { printf '%s\n' "$hub" | grep -qF -- "$1"; }
-list='/bomba /bomba/* /sistema /sistema/* /asada/esterones /asada/esterones/* /nuestra-agua /nuestra-agua/* /arranque /arranque/*'
+list='/bomba /bomba/* /sistema /sistema/* /asada/esterones /asada/esterones/* /nuestra-agua /nuestra-agua/* /arranque /arranque/* /OurWaterJourney /OurWaterJourney/'
 echo "Caddyfile: $cf"
-chk 'the log takes the five pages and skips every other path' 'has "@pages path $list" && has "@notpages not path $list" && has "log_skip @notpages"'
+chk 'the log takes the six pages and skips every other path' 'has "@pages path $list" && has "@notpages not path $list" && has "log_skip @notpages"'
 chk 'the log is in the caddy data volume, rolls daily and keeps rolled files 90 days' 'has "output file /data/visits/pages.log" && has "roll_at 00:00" && has "roll_keep 100" && has "roll_keep_for 2160h"'
 chk 'the log drops request headers, query strings, TLS detail and response headers' 'has "request>headers delete" && has "request>tls delete" && has "resp_headers delete" && has "request>uri regexp \"\\?.*\" \"\"" && has "referer regexp \"\\?.*\" \"\""'
 chk 'no other site block logs visits' '[ "$(grep -cE "^[[:space:]]*log( [a-z0-9_]+)? \{" "$cf")" = 2 ] && has "log {" && [ "$(grep -cE "^[[:space:]]*log_skip " "$cf")" = 1 ]'
@@ -32,8 +33,8 @@ chk '/pagestats is served from /data/pagestats only, with noindex and no-store' 
 chk '/pagestats lists no directory and hides dot files' '! printf "%s\n" "$ps" | grep -q browse && printf "%s\n" "$ps" | grep -qx "hide \.\*"'
 chk '/pagestats is not itself logged' '! printf "%s\n" "$hub" | grep -E "^[[:space:]]*@pages path " | grep -q pagestats'
 # The script that reads the log knows the same pages.
-want=$(printf '%s\n' $list | grep -v '\*$' | sed 's#$#/#' | sort | tr '\n' ' ')
-got=$(sed -n "/^PAGES = \[/,/\]\$/p" deploy/ops/page-visits.sh | grep -oE "\('/[a-z/-]+/'" | tr -d "('" | sort | tr '\n' ' ')
+want=$(printf '%s\n' $list | grep -v '[*/]$' | sed 's#$#/#' | sort | tr '\n' ' ')
+got=$(sed -n "/^PAGES = \[/,/\]\$/p" deploy/ops/page-visits.sh | grep -oE "\('/[A-Za-z/-]+/'" | tr -d "('" | sort | tr '\n' ' ')
 chk "page-visits.sh lists the same pages ($got)" '[ -n "$got" ] && [ "$got" = "$want" ]'
 
 echo "scripts: sample log"
@@ -54,6 +55,9 @@ B='Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Safari/604.1'
 	row $((now-86400*3)) 8.8.4.4 GET /sistema/ 200 "$B" ''                               # three days ago
 	row $((now-70))     8.8.4.4  GET /asada/esterones/admin/ 200 "$B" ''                 # a page under the mockup
 	row $((now-60))     8.8.4.4  GET /asada/esterones/assets/app.css 200 "$B" ''         # not an HTML page
+	row $((now-50))     8.8.4.4  GET /OurWaterJourney/ 200 "$B" ''                       # the film
+	row $((now-40))     8.8.4.4  GET /OurWaterJourney/audio/es/01-intro.mp3 206 "$B" ''  # a clip, were one ever logged: not a view
+	row $((now-30))     8.8.4.4  GET /ourwaterjourney/ 404 "$B" ''                       # the matcher ignores case, the file server does not
 	echo 'not json'
 } > "$t/vol/visits/pages.log"
 row $((now-86400*10)) 208.67.222.222 GET /bomba/ 200 "$B" '' | gzip > "$t/vol/visits/pages-2026-11-17T00-00-00.000-time.log.gz"
@@ -71,6 +75,7 @@ card() { awk -v h="nave.pub$1<" 'index($0,h){p=1} p{print} p&&/<\/section>/{exit
 chk 'page: /bomba has 4 views by people, 3 today, 3 in 7 days, 3 visitors, 1 preview' 'card /bomba/ | grep -q "<b>4</b>.*Today</dt><dd>3</dd>.*Last 7 days</dt><dd>3</dd>.*Visitors</dt><dd>3</dd>.*robots</dt><dd>1</dd>"'
 chk 'page: /sistema has 1 view, none today' 'card /sistema/ | grep -q "<b>1</b> <span>view by people so far.*Today</dt><dd>0</dd>.*Last 7 days</dt><dd>1</dd>"'
 chk 'page: the mockup counts its admin page and not its stylesheet' 'card /asada/esterones/ | grep -q "<b>1</b>"'
+chk 'page: the film has 1 view; a clip or a wrong-case address counts nothing' 'card /OurWaterJourney/ | grep -q "<b>1</b> <span>view by people so far.*Today</dt><dd>1</dd>"'
 chk 'page: no address, browser or referring page is in it' '! grep -qE "8\.8\.8\.8|1\.1\.1\.1|9\.9\.9\.9|8\.8\.4\.4|208\.67|10\.0\.0\.5|iPhone|WhatsApp/|referring\.example" "$out"'
 chk 'page: asks search engines to stay away, and loads nothing from another site' 'grep -q "<meta name=\"robots\" content=\"noindex, nofollow\">" "$out" && ! grep -qE "(src|href)=\"(https?:)?//" "$out"'
 chk 'job: deletes log files last written 91 days ago or longer, keeps the rest' '[ ! -e "$t/vol/visits/bomba.log" ] && [ ! -e "$t/vol/visits/pages-old-time.log.gz" ] && [ -s "$t/vol/visits/pages.log" ] && [ -e "$t/vol/visits/pages-2026-11-17T00-00-00.000-time.log.gz" ] && [ -e "$t/keep-check" ]'
@@ -116,7 +121,7 @@ if [ "${1:-}" = --live ]; then
 	code=$(curl -s -m 20 -o "$t/body" -D "$t/head" -w '%{http_code}' "$url/")
 	chk "/pagestats/ answers 200 (got $code)" '[ "$code" = 200 ]'
 	chk 'it is HTML, marked noindex and not cached' 'grep -qiE "^content-type: *text/html" "$t/head" && grep -qiE "^x-robots-tag: *noindex" "$t/head" && grep -qiE "^cache-control: *no-store" "$t/head"'
-	chk 'it lists the five pages' 'grep -q "nave.pub/bomba/<" "$t/body" && grep -q "nave.pub/sistema/<" "$t/body" && grep -q "nave.pub/asada/esterones/<" "$t/body" && grep -q "nave.pub/nuestra-agua/<" "$t/body" && grep -q "nave.pub/arranque/<" "$t/body"'
+	chk 'it lists the six pages' 'grep -q "nave.pub/bomba/<" "$t/body" && grep -q "nave.pub/sistema/<" "$t/body" && grep -q "nave.pub/asada/esterones/<" "$t/body" && grep -q "nave.pub/nuestra-agua/<" "$t/body" && grep -q "nave.pub/arranque/<" "$t/body" && grep -q "nave.pub/OurWaterJourney/<" "$t/body"'
 	redir=$(curl -s -m 20 -o /dev/null -w '%{http_code} %{redirect_url}' "$url")
 	chk "/pagestats redirects to the slash form ($redir)" '[ "$redir" = "308 $url/" ]'
 	chk 'nothing else in the volume is served' '[ "$(curl -s -m 20 -o /dev/null -w "%{http_code}" "$url/../caddy/")" != 200 ] && [ "$(curl -s -m 20 -o /dev/null -w "%{http_code}" --path-as-is "$url/../visits/pages.log")" != 200 ]'
@@ -126,10 +131,10 @@ if [ "${1:-}" = --live ]; then
 	vlog=$vol/visits/pages.log
 	if [ "$(id -u)" = 0 ] && [ -d /var/lib/docker/volumes ]; then
 		mark="visit-log-check-$$-$RANDOM"
-		for p in /bomba/ /sistema/ /asada/esterones/ /nuestra-agua/ /arranque/ / /pagestats/; do curl -s -m 20 -o /dev/null -A "$mark" "https://nave.pub$p?probe=1"; done
+		for p in /bomba/ /sistema/ /asada/esterones/ /nuestra-agua/ /arranque/ /OurWaterJourney/ /OurWaterJourney/audio/es/01-intro.mp3 / /pagestats/; do curl -s -m 20 -o /dev/null -A "$mark" "https://nave.pub$p?probe=1"; done
 		sleep 1
-		got=$(grep -F "$mark" "$vlog" 2>/dev/null | grep -oE '"uri":"[^"]*"' | sort | tr '\n' ' ')
-		chk "visit log has the five page requests, without query strings, and no other ($got)" '[ "$got" = "\"uri\":\"/arranque/\" \"uri\":\"/asada/esterones/\" \"uri\":\"/bomba/\" \"uri\":\"/nuestra-agua/\" \"uri\":\"/sistema/\" " ]'
+		got=$(grep -F "$mark" "$vlog" 2>/dev/null | grep -oE '"uri":"[^"]*"' | LC_ALL=C sort | tr '\n' ' ')
+		chk "visit log has the six page requests, without query strings, and no other ($got)" '[ "$got" = "\"uri\":\"/OurWaterJourney/\" \"uri\":\"/arranque/\" \"uri\":\"/asada/esterones/\" \"uri\":\"/bomba/\" \"uri\":\"/nuestra-agua/\" \"uri\":\"/sistema/\" " ]'
 		chk 'the job is in root'"'"'s crontab' 'crontab -l 2>/dev/null | grep -qF "pagestats-cron.sh run"'
 		chk 'the page was written in the last 10 minutes' '[ -n "$(find "$vol/pagestats/index.html" -mmin -10 2>/dev/null)" ]'
 	else

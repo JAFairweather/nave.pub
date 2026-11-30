@@ -9,8 +9,8 @@
 # de and fr, which the film asks for by relative path (audio/<lang>/<id>.mp3). Nothing is edited here: a
 # change is made there and copied again, and bin/OurWaterJourney.sha256 (one line per file) moves with
 # it. The root file_server serves it; there is no route for it in the Caddyfile. The capital letters are
-# part of the address: the file server matches case, so /ourwaterjourney is not this page. Its visits
-# are not logged.
+# part of the address: the file server matches case, so /ourwaterjourney is not this page. Visits to
+# the page are logged and counted on /pagestats (bin/pagestats.test.sh); requests for its clips are not.
 set -u
 cd "$(dirname "$0")/.."
 dir=OurWaterJourney
@@ -41,8 +41,10 @@ out=$(grep -oE 'https?://[^"'"'"' )<>]+' "$page" | grep -vE '^https://fonts\.goo
 if [ -z "$out" ]; then ok 'no outside address but Google Fonts and three.js 0.160.0'; else bad "no outside address but Google Fonts and three.js 0.160.0 (found: $out)"; fi
 out=$(grep -oE 'fetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource' "$page" | sort -u | tr '\n' ' ')
 if [ -z "$out" ]; then ok 'sends nothing anywhere'; else bad "sends nothing anywhere (found: $out)"; fi
-# Served by the root file_server alone: no route, header or log line names it.
-if grep -v '^[[:space:]]*#' deploy/caddy/Caddyfile | grep -qi 'OurWaterJourney'; then bad 'no Caddyfile line names /OurWaterJourney'; else ok 'no Caddyfile line names /OurWaterJourney'; fi
+# Served by the root file_server alone: no route or header names it. Only the visit log's two page lists do,
+# and they name the page address alone, so no request for a clip is logged.
+if grep -v '^[[:space:]]*#' deploy/caddy/Caddyfile | grep -vE '^[[:space:]]*@(pages|notpages) (not )?path ' | grep -qi 'OurWaterJourney'; then bad 'no Caddyfile route names /OurWaterJourney'; else ok 'no Caddyfile route names /OurWaterJourney'; fi
+if grep -v '^[[:space:]]*#' deploy/caddy/Caddyfile | grep -qiE 'OurWaterJourney/[^ ]'; then bad 'the visit log names the page only, not what is under it'; else ok 'the visit log names the page only, not what is under it'; fi
 
 if [ "${1:-}" = --live ]; then
 	url=https://nave.pub/OurWaterJourney
