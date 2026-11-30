@@ -47,8 +47,10 @@ nave.pub {
 	# The http://nave.pub block below is part of this: without it the redirect from plain HTTP would
 	# log every path. Read the log with deploy/ops/page-visits.sh, which keeps the same list of
 	# pages. bin/pagestats.test.sh checks these lines.
-	@pages path /bomba /bomba/* /sistema /sistema/* /asada/esterones /asada/esterones/* /nuestra-agua /nuestra-agua/* /arranque /arranque/*
-	@notpages not path /bomba /bomba/* /sistema /sistema/* /asada/esterones /asada/esterones/* /nuestra-agua /nuestra-agua/* /arranque /arranque/*
+	# /OurWaterJourney (asked for by the owner, 30 Nov 2026) is listed by its page address alone, with
+	# no /*: the film asks for up to 29 narration clips a viewing, and those requests are not logged.
+	@pages path /bomba /bomba/* /sistema /sistema/* /asada/esterones /asada/esterones/* /nuestra-agua /nuestra-agua/* /arranque /arranque/* /OurWaterJourney /OurWaterJourney/
+	@notpages not path /bomba /bomba/* /sistema /sistema/* /asada/esterones /asada/esterones/* /nuestra-agua /nuestra-agua/* /arranque /arranque/* /OurWaterJourney /OurWaterJourney/
 	log_skip @notpages
 	log_append @pages ua {header.User-Agent}
 	log_append @pages referer {header.Referer}
