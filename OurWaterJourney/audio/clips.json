@@ -54,6 +54,18 @@
     "duration": 20.32
   },
   {
+    "id": "09b-bajon",
+    "language": "es",
+    "file": "es/09b-bajon.mp3",
+    "duration": 24.66
+  },
+  {
+    "id": "09c-espera",
+    "language": "es",
+    "file": "es/09c-espera.mp3",
+    "duration": 20.45
+  },
+  {
     "id": "10-check-hoy",
     "language": "es",
     "file": "es/10-check-hoy.mp3",
@@ -226,6 +238,18 @@
     "language": "en",
     "file": "en/09-rele.mp3",
     "duration": 19.37
+  },
+  {
+    "id": "09b-bajon",
+    "language": "en",
+    "file": "en/09b-bajon.mp3",
+    "duration": 25.63
+  },
+  {
+    "id": "09c-espera",
+    "language": "en",
+    "file": "en/09c-espera.mp3",
+    "duration": 20.4
   },
   {
     "id": "10-check-hoy",
@@ -402,6 +426,18 @@
     "duration": 20.03
   },
   {
+    "id": "09b-bajon",
+    "language": "de",
+    "file": "de/09b-bajon.mp3",
+    "duration": 27.3
+  },
+  {
+    "id": "09c-espera",
+    "language": "de",
+    "file": "de/09c-espera.mp3",
+    "duration": 20.41
+  },
+  {
     "id": "10-check-hoy",
     "language": "de",
     "file": "de/10-check-hoy.mp3",
@@ -574,6 +610,18 @@
     "language": "fr",
     "file": "fr/09-rele.mp3",
     "duration": 18.94
+  },
+  {
+    "id": "09b-bajon",
+    "language": "fr",
+    "file": "fr/09b-bajon.mp3",
+    "duration": 24.63
+  },
+  {
+    "id": "09c-espera",
+    "language": "fr",
+    "file": "fr/09c-espera.mp3",
+    "duration": 20.01
   },
   {
     "id": "10-check-hoy",
