@@ -4,8 +4,8 @@
 #   bin/OurWaterJourney.test.sh            # the folder in this checkout
 #   bin/OurWaterJourney.test.sh --live     # also the served film at https://nave.pub/OurWaterJourney/
 #
-# The folder is an exact copy of the asada-tech repo, branch our-water-journey, commit b9b614e,
-# OurWaterJourney/: one HTML file (inline CSS and JS) and its narration, 29 MP3 clips in each of es, en,
+# The folder is an exact copy of the asada-tech repo, branch our-water-journey, commit 57ffbe5,
+# OurWaterJourney/: one HTML file (inline CSS and JS) and its narration, 31 MP3 clips in each of es, en,
 # de and fr, which the film asks for by relative path (audio/<lang>/<id>.mp3). Nothing is edited here: a
 # change is made there and copied again, and bin/OurWaterJourney.sha256 (one line per file) moves with
 # it. The root file_server serves it; there is no route for it in the Caddyfile. The capital letters are
@@ -30,10 +30,10 @@ if [ "$have" = "$want" ]; then ok 'the folder holds the listed files and nothing
 if [ -z "$(find "$dir" -type l)" ]; then ok 'no symbolic links'; else bad 'no symbolic links'; fi
 for l in es en de fr; do
 	n=$(find "$dir/audio/$l" -maxdepth 1 -type f -name '*.mp3' | wc -l)
-	if [ "$n" = 29 ]; then ok "audio/$l holds 29 MP3 files"; else bad "audio/$l holds 29 MP3 files (found $n)"; fi
+	if [ "$n" = 31 ]; then ok "audio/$l holds 31 MP3 files"; else bad "audio/$l holds 31 MP3 files (found $n)"; fi
 done
 if grep -qF '<title>El camino del agua</title>' "$page" && grep -qF 'id="go">Empezar' "$page"; then ok 'title and the start button'; else bad 'title and the start button'; fi
-if grep -qF "new Audio('audio/'+LANG+'/'+cue.id+'.mp3'" "$page"; then ok 'narration is asked for by relative path'; else bad 'narration is asked for by relative path'; fi
+if grep -qF "a.src='audio/'+L+'/'+cue.id+'.mp3'" "$page"; then ok 'narration is asked for by relative path'; else bad 'narration is asked for by relative path'; fi
 # three.js comes from one pinned version on jsDelivr, through the inline import map.
 if grep -qF '<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>' "$page"; then ok 'three.js 0.160.0 from jsDelivr through the import map'; else bad 'three.js 0.160.0 from jsDelivr through the import map'; fi
 # The only other sites named are Google Fonts and that jsDelivr path.
@@ -76,7 +76,7 @@ if [ "${1:-}" = --live ]; then
 	done <<-EOF
 	$want
 	EOF
-	if [ "$miss" = 0 ]; then ok 'all 116 clips answer 200'; else bad "all 116 clips answer 200 ($miss do not)"; fi
+	if [ "$miss" = 0 ]; then ok 'all 124 clips answer 200'; else bad "all 124 clips answer 200 ($miss do not)"; fi
 fi
 
 if [ "$fail" = 0 ]; then echo "OurWaterJourney: ok"; else echo "OurWaterJourney: FAILED"; exit 1; fi
