@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pump house live demo</title>
+<link rel="stylesheet" href="uPlot.min.css">
+<style>
+/* VOICE: the real Esterones pump dashboard, calm and factual, marked clearly as a simulation.
+   IDEA: a utility control-room screen: status first, raw trends, then daily totals.
+   PICTURE: the live pump-state chart, with a power-cut button that shows a failure happening.
+   COLOUR and TYPE: water blue for the pump, neutral greys, status green/amber/red only for state.
+   LAYOUT: status tiles, raw trends, daily totals, runs, every tag; one column, stacks on phones. */
+:root{color-scheme:light dark;
+ --page:light-dark(#f6f8f9,#0b0d0e);--surface:light-dark(#fff,#171a1c);--ink:light-dark(#151a1d,#edf0f2);--ink2:light-dark(#5d666c,#9aa3a9);
+ --grid:light-dark(#e6e9eb,#2c3134);--axis:light-dark(#c2c7ca,#474d51);--border:light-dark(rgba(11,11,11,.1),rgba(255,255,255,.1));
+ --s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s6:light-dark(#008a17,#0aac23);
+ --good:#0aac23;--warning:#fbb315;--critical:#dc3c3d;--muted:light-dark(#c2c7ca,#474d51);--demo:light-dark(#fff4d6,#3a2f10);--demoink:light-dark(#5c4300,#f5d98a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:16px max(3vw,14px) 48px}
+.demo{background:var(--demo);color:var(--demoink);padding:10px max(3vw,14px);font-size:14px;display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.demo b{font-weight:650}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:14px 0 16px}
+h1{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:18px;margin:30px 0 4px}h3{font-size:14px;font-weight:600;margin:0 0 6px}
+.sub,.note,footer{color:var(--ink2);font-size:14px;margin:4px 0 10px;max-width:75ch}
+.ctl{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink);cursor:pointer}
+button.on{background:var(--ink);color:var(--surface)}button:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+button.act{border-color:var(--critical);color:var(--critical)}button:disabled{opacity:.5;cursor:default}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px}
+.tile,.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.card{margin-bottom:10px;overflow:hidden}
+.tile .k{display:block;color:var(--ink2);font-size:13px}.tile .v{display:block;font-size:clamp(22px,2.6vw,28px);font-weight:650;margin:2px 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tile .s{display:block;color:var(--ink2);font-size:13px;min-height:1.3em}
+.badge{display:inline-flex;align-items:center;gap:8px}.dot{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}
+.dot.good{background:var(--good)}.dot.warning{background:var(--warning)}.dot.critical{background:var(--critical)}.dot.off{background:var(--muted)}
+.dot.good.pulse{animation:p 2s infinite}@keyframes p{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--good) 25%,transparent)}}
+@media (prefers-reduced-motion:reduce){.dot.pulse{animation:none}}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:10px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--grid);white-space:nowrap}th{color:var(--ink2);font-weight:500}
+td.num,th.num{text-align:right}tr.flash td{background:color-mix(in srgb,var(--warning) 28%,transparent)}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:999px;border:1px solid var(--border);color:var(--ink2);margin-left:6px;white-space:nowrap}
+.lane{font-size:13px;color:var(--ink2);margin:6px 0 0}
+summary{cursor:pointer;font-weight:600;font-size:14px;min-height:32px}
+.u-legend{font-size:12px;color:var(--ink2)}.u-legend .u-marker{border-radius:2px}
+</style>
+</head>
+<body>
+<div class="demo" role="note">
+  <span id="demo-text"></span>
+  <span class="ctl" role="group" aria-label="Language"><button id="l-en" class="on">English</button><button id="l-es">Español</button></span>
+</div>
+<div class="wrap">
+<header>
+  <div><h1 id="title"></h1><p class="sub" id="sub"></p></div>
+  <div class="ctl" role="group" aria-label="Time range">
+    <button data-h="24" class="on" id="r24"></button><button data-h="168" id="r168"></button><button data-h="336" id="r336"></button>
+    <button id="cut" class="act"></button>
+  </div>
+</header>
+
+<section class="tiles">
+  <div class="tile"><span class="k" data-t="tPump"></span><span class="v" id="t-pump">–</span><span class="s" id="t-pump-s"></span></div>
+  <div class="tile"><span class="k" data-t="tLink"></span><span class="v" id="t-link">–</span><span class="s" id="t-link-s"></span></div>
+  <div class="tile"><span class="k" data-t="tHours"></span><span class="v" id="t-hours">–</span><span class="s" id="t-hours-s"></span></div>
+  <div class="tile"><span class="k" data-t="tNight"></span><span class="v" id="t-night">–</span><span class="s" id="t-night-s"></span></div>
+  <div class="tile"><span class="k" data-t="tM3"></span><span class="v" id="t-m3">–</span><span class="s" id="t-m3-s"></span></div>
+  <div class="tile"><span class="k" data-t="tKwh"></span><span class="v" id="t-kwh">–</span><span class="s" id="t-kwh-s"></span></div>
+</section>
+
+<h2 data-t="hRaw"></h2><p class="note" data-t="nRaw"></p>
+<div class="card"><h3 data-t="cPump"></h3><div id="c-pump"></div></div>
+<div class="card"><h3 data-t="cDig"></h3><div id="c-digital"></div></div>
+<div class="card"><h3><span data-t="cAna"></span><span class="tag" data-t="planned"></span></h3><div id="c-analog"></div></div>
+
+<h2 data-t="hDaily"></h2><p class="note" data-t="nDaily"></p>
+<div class="grid2">
+  <div class="card"><h3 data-t="cHours"></h3><div id="c-hours"></div></div>
+  <div class="card"><h3 data-t="cNight"></h3><div id="c-night"></div></div>
+  <div class="card"><h3 data-t="cM3"></h3><div id="c-m3"></div></div>
+  <div class="card"><h3 data-t="cKwh"></h3><div id="c-kwh"></div></div>
+</div>
+<details class="card"><summary data-t="dTable"></summary><div class="scroll"><table id="tbl-daily"></table></div></details>
+
+<h2 data-t="hRuns"></h2><p class="note" data-t="nRuns"></p>
+<div class="card scroll"><table id="tbl-runs"></table></div>
+
+<h2 data-t="hTags"></h2><p class="note" data-t="nTags"></p>
+<div class="card scroll"><table id="tbl-tags"></table></div>
+<footer data-t="foot"></footer>
+</div>
+<script src="uPlot.iife.min.js"></script>
+<script>
+{
+const TZ = "America/Costa_Rica", FLOW = 12.6, BILLED = 112, BASE_KWH = 131, TANK = 135;
+const T = {
+ en: {demo:"<b>Simulated demo.</b> No controller is connected yet. This is the real dashboard running on invented data with realistic numbers: 12.6 m³/h pump (5 Dec fill test), 5–5.9 kW, 135 m³ tank, leaks of about 7 m³/h.",
+  title:"Esterones pump house", r24:"24 h", r168:"7 days", r336:"14 days", cut:"Simulate a power cut", cutting:"Power cut in progress…",
+  tPump:"Pump", tLink:"Data link", tHours:"Pump hours today", tNight:"Night running today", tM3:"Est. water pumped today", tKwh:"Energy today",
+  running:"Running", stopped:"Stopped", unknown:"Unknown", delay:"Restart delay", live:"Live", silent:"LOGO silent", since:"since", upd:"updated", ago:"ago",
+  silentS:"Pi online, controller not answering", delayS:"after power returned", covered:"of today so far covered", nightS:"midnight to 5 AM",
+  m3S:"billed average 112 m³/day", kwhS:"meter average 131 kWh/day",
+  hRaw:"Raw trends", nRaw:"Straight from the controller, before any interpretation. Pump state is the fraction of each interval the pump was on.",
+  cPump:"Pump state (output Q1)", cDig:"Controller inputs", cAna:"Motor power and wellhead pressure", planned:"with the planned sensors",
+  hDaily:"Daily totals", nDaily:"Water is pump hours × 12.6 m³/h. Energy is from the planned current clamp. The dashed lines are real 2026 figures: 112 m³/day billed (May–Oct) and 131 kWh/day on the ICE meter (May–Sep, old pump end).",
+  cHours:"Pump hours per day", cNight:"Pump hours between midnight and 5 AM (leak signal)", cM3:"Water pumped per day vs. billed", cKwh:"Energy per day vs. meter average",
+  dTable:"Daily table", hRuns:"Pump runs", nRuns:"Every start and stop. A run that ends in a data gap is a power cut or lost link.",
+  hTags:"Every tag, latest value", nTags:"On install day: switch something at the panel and watch which row lights up.",
+  date:"Date", cov:"Coverage", hrs:"Pump h", night:"Night h", starts:"Starts", m3:"Est. m³", kwh:"kWh", start:"Start", end:"End", dur:"Duration",
+  runningNow:"running", gap:"power cut / data gap", tagC:"Tag", meaning:"Meaning", value:"Value", unit:"Unit",
+  pumpOn:"Pump on", hoursL:"Pump hours", nightL:"Night hours", m3L:"Pumped (est.)", billedL:"Billed avg 112", kwhL:"Energy", meterL:"Meter avg 131",
+  kwL:"Motor power", psiL:"Wellhead pressure", on:"on", off:"off",
+  lab:{Q1:"Pump output",I1:"Tank-full float switch",I3:"Hand/Off/Auto in Auto",I5:"Motor overload trip",KW:"Motor power (current clamp)",PSI:"Wellhead pressure (transducer)",_ok:"Controller answered"},
+  foot:"Simulated in your browser: two weeks of history plus a live feed every 5 seconds. Times are Costa Rica time."},
+ es: {demo:"<b>Demostración simulada.</b> Todavía no hay un controlador conectado. Es el tablero real con datos inventados pero realistas: bomba de 12,6 m³/h (prueba de llenado del 5 dic), 5–5,9 kW, tanque de 135 m³, fugas de unos 7 m³/h.",
+  title:"Casa de bombas de Esterones", r24:"24 h", r168:"7 días", r336:"14 días", cut:"Simular un apagón", cutting:"Apagón en curso…",
+  tPump:"Bomba", tLink:"Enlace de datos", tHours:"Horas de bomba hoy", tNight:"Marcha nocturna hoy", tM3:"Agua bombeada hoy (est.)", tKwh:"Energía hoy",
+  running:"Encendida", stopped:"Apagada", unknown:"Desconocido", delay:"Espera de rearranque", live:"En vivo", silent:"LOGO sin respuesta", since:"desde", upd:"actualizado hace", ago:"",
+  silentS:"Pi en línea, el controlador no responde", delayS:"tras volver la luz", covered:"del día cubierto", nightS:"de medianoche a 5 a. m.",
+  m3S:"promedio facturado 112 m³/día", kwhS:"promedio del medidor 131 kWh/día",
+  hRaw:"Tendencias en bruto", nRaw:"Directo del controlador, sin interpretación. El estado de la bomba es la fracción de cada intervalo en que estuvo encendida.",
+  cPump:"Estado de la bomba (salida Q1)", cDig:"Entradas del controlador", cAna:"Potencia del motor y presión en el pozo", planned:"con los sensores previstos",
+  hDaily:"Totales diarios", nDaily:"El agua es horas de bomba × 12,6 m³/h. La energía viene de la pinza amperimétrica prevista. Las líneas punteadas son cifras reales de 2026: 112 m³/día facturados (may–oct) y 131 kWh/día en el medidor del ICE (may–sep, bomba anterior).",
+  cHours:"Horas de bomba por día", cNight:"Horas de bomba entre medianoche y 5 a. m. (señal de fugas)", cM3:"Agua bombeada por día vs. facturada", cKwh:"Energía por día vs. promedio del medidor",
+  dTable:"Tabla diaria", hRuns:"Arranques de la bomba", nRuns:"Cada arranque y parada. Si termina en un hueco de datos, fue un apagón o se perdió el enlace.",
+  hTags:"Todas las señales, último valor", nTags:"El día de la instalación: accione algo en el tablero y vea qué fila se ilumina.",
+  date:"Fecha", cov:"Cobertura", hrs:"Horas", night:"Noche h", starts:"Arranques", m3:"m³ est.", kwh:"kWh", start:"Inicio", end:"Fin", dur:"Duración",
+  runningNow:"en marcha", gap:"apagón / hueco de datos", tagC:"Señal", meaning:"Significado", value:"Valor", unit:"Unidad",
+  pumpOn:"Bomba encendida", hoursL:"Horas de bomba", nightL:"Horas nocturnas", m3L:"Bombeado (est.)", billedL:"Facturado prom. 112", kwhL:"Energía", meterL:"Medidor prom. 131",
+  kwL:"Potencia del motor", psiL:"Presión en el pozo", on:"enc.", off:"apag.",
+  lab:{Q1:"Salida de la bomba",I1:"Flotador de tanque lleno",I3:"Selector Manual/Apagado/Auto en Auto",I5:"Disparo por sobrecarga",KW:"Potencia del motor (pinza)",PSI:"Presión en el pozo (transductor)",_ok:"El controlador respondió"},
+  foot:"Simulado en su navegador: dos semanas de historial más datos en vivo cada 5 segundos. Hora de Costa Rica."}};
+let L = "en", HOURS = 24;
+const t = (k) => T[L][k];
+const UNITS = {KW:"kW", PSI:"psi"};
+
+// ------------------------------------------------------------ simulator (same rules as the real poller + server)
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const g = (h, c, w) => Math.exp(-0.5 * ((((h - c + 36) % 24) - 12) / w) ** 2);
+const S = { level: 72, pump: false, silentUntil: 0, delayUntil: 0, kw: 5.5, dayF: 1, day: -1 };
+const samples = [], minutes = new Map(), runs = [];
+let prev = null, last = null, lastSnap = 0, lastVals = null;
+const localHour = (ts) => ((ts / 3600 - 6) % 24 + 24) % 24;
+function dayKey(ts) { return new Date(ts * 1000).toLocaleDateString("en-CA", { timeZone: TZ }); }
+
+function step(ts) {
+  const h = localHour(ts), d = dayKey(ts);
+  if (d !== S.day) { S.day = d; S.dayF = 0.92 + rnd() * 0.16; }
+  const cons = 1.15 * S.dayF * (1 + 6.5 * g(h, 7, 1.6) + 4 * g(h, 12.5, 2) + 6 * g(h, 18.5, 1.8)); // billed use, m3/h
+  const leak = 7.0;
+  const silent = ts < S.silentUntil, delayed = ts < S.delayUntil;
+  if (silent || delayed) S.pump = false;
+  else if (S.level < 97) S.pump = true;
+  else if (S.level >= 99.5) S.pump = false;
+  S.kw += (5.45 + 0.35 * Math.sin(ts / 9000) - S.kw) * 0.05 + (rnd() - 0.5) * 0.04;
+  S.level = Math.max(0, Math.min(100, S.level + ((S.pump ? FLOW : 0) - cons - leak) * 5 / 3600 / TANK * 100));
+  if (silent) return { _ok: 0 };
+  return { Q1: +S.pump, I1: +(S.level >= 99.5), I3: 1, I5: 0, KW: S.pump ? +(S.kw.toFixed(2)) : 0,
+           PSI: +((S.pump ? 150 + (rnd() - 0.5) * 4 - (100 - S.level) * 0.05 : 92 + (rnd() - 0.5) * 2).toFixed(1)), _ok: 1 };
+}
+function credit(t0, t1, ok, on, kw) {
+  for (let x = t0; x < t1;) {
+    const m = Math.floor(x / 60), e = Math.min(t1, (m + 1) * 60), dd = e - x;
+    const r = minutes.get(m) || { ok: 0, on: 0, kwh: 0 };
+    if (ok) { r.ok += dd; if (on) { r.on += dd; r.kwh += kw * dd / 3600; } }
+    minutes.set(m, r); x = e;
+  }
+}
+function ingest(ts, v) {
+  samples.push({ ts, v });
+  const on = v._ok ? v.Q1 : null;
+  if (prev) {
+    const dt = ts - prev.ts;
+    if (dt <= 200) credit(prev.ts, ts, prev.v._ok, prev.on, prev.v.KW || 0);
+    const open = runs[runs.length - 1];
+    if (prev.on === 1 && on !== 1 && open && open.end == null) { open.end = ts; open.known = on === 0; }
+  }
+  if (on === 1 && (!prev || prev.on !== 1)) runs.push({ start: ts, end: null, known: true });
+  prev = { ts, v, on };
+  if (v._ok) lastVals = v;
+}
+function poll(ts) {
+  const v = step(ts);
+  const changed = !last || v._ok !== last._ok || ["Q1", "I1", "I3", "I5"].some((k) => v[k] !== last[k]);
+  if (changed || ts - lastSnap >= 60) { ingest(ts, v); lastSnap = ts; }
+  last = v;
+}
+function powerCut(ts, silentS, delayS) { S.silentUntil = ts + silentS; S.delayUntil = ts + silentS + delayS; }
+
+const NOW0 = Math.floor(Date.now() / 5000) * 5;
+const H0 = NOW0 - 14 * 86400;
+const cuts = [[H0 + 4.6 * 86400, 240, 1800], [H0 + 11.37 * 86400, 180, 1800]];
+for (let ts = H0; ts <= NOW0; ts += 5) {
+  for (const c of cuts) if (Math.abs(ts - c[0]) < 2.5) powerCut(ts, c[1], c[2]);
+  poll(ts);
+}
+let simT = NOW0;
+
+// ------------------------------------------------------------ queries
+function series(tag, start, end, pts) {
+  const b = Math.max(1, (end - start) / pts), out = new Map();
+  for (const s of samples) {
+    if (s.ts < start || s.ts > end || s.v[tag] == null) continue;
+    const k = Math.floor(s.ts / b) * b, r = out.get(k) || [0, 0];
+    r[0] += s.v[tag]; r[1]++; out.set(k, r);
+  }
+  return [...out].map(([k, r]) => [k, r[0] / r[1]]);
+}
+function daily(days) {
+  const out = [];
+  const today0 = Date.parse(dayKey(simT) + "T00:00:00-06:00") / 1000;
+  for (let i = days - 1; i >= 0; i--) {
+    const t0 = today0 - i * 86400, t1 = t0 + 86400;
+    let ok = 0, on = 0, kwh = 0, night = 0;
+    for (let m = t0 / 60; m < t1 / 60; m++) {
+      const r = minutes.get(m); if (!r) continue;
+      ok += r.ok; on += r.on; kwh += r.kwh; if (m * 60 < t0 + 5 * 3600) night += r.on;
+    }
+    const st = runs.filter((r) => r.start >= t0 && r.start < t1).length;
+    out.push({ date: dayKey(t0 + 43200), x: t0 + 43200, cov: Math.min(1, ok / Math.max(60, Math.min(t1, simT) - t0)),
+               run_h: on / 3600, night_h: night / 3600, starts: st, m3: on / 3600 * FLOW, kwh, has: ok > 0 });
+  }
+  return out;
+}
+
+// ------------------------------------------------------------ rendering
+const $ = (id) => document.getElementById(id);
+const probe = document.createElement("i"); probe.style.display = "none"; document.body.appendChild(probe);
+// Resolve a CSS variable (which may use light-dark()) to an rgb() string the canvas understands.
+const css = (v, a) => { probe.style.color = `var(${v})`; const c = getComputedStyle(probe).color;
+  return a == null ? c : c.replace(/^rgba?\(([^,]+),([^,]+),([^,)]+).*$/, `rgba($1,$2,$3,${a})`); };
+const loc = () => (L === "es" ? "es-CR" : "en-GB");
+const fmtT = (ts, wd) => new Date(ts * 1000).toLocaleString(loc(), { timeZone: TZ, hour: "2-digit", minute: "2-digit", ...(wd ? { day: "numeric", month: "short" } : {}) });
+const fmtD = (ts) => new Date(ts * 1000).toLocaleDateString(loc(), { timeZone: TZ, day: "numeric", month: "short" });
+const num = (v, d) => (+v).toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d });
+const dur = (h) => h < 1 ? `${Math.round(h * 60)} min` : `${num(h, 1)} h`;
+const ago = (s) => { const x = s < 90 ? `${Math.round(s)} s` : `${Math.round(s / 60)} min`; return L === "es" ? x : `${x} ${t("ago")}`; };
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let charts = [];
+const W = (el) => Math.max(260, (el.clientWidth || el.parentElement.clientWidth) - 2);
+
+function opts(el, h, yr, yl, xfmt) {
+  const ax = { stroke: css("--ink2"), grid: { stroke: css("--grid"), width: 1 }, ticks: { stroke: css("--axis"), width: 1 }, font: "11px system-ui" };
+  return { width: W(el), height: h, tzDate: (ts) => uPlot.tzDate(new Date(ts * 1000), TZ), cursor: { points: { size: 8 } },
+    scales: { x: { time: true }, y: yr ? { range: yr } : { auto: true } },
+    axes: [{ ...ax, ...(xfmt ? { values: (u, sp) => sp.map(fmtD) } : {}) }, { ...ax, label: yl || "", labelFont: "11px system-ui", size: 50 }],
+    series: [{ value: (u, v) => v == null ? "–" : (xfmt ? fmtD(v) : fmtT(v, HOURS > 24)) }] };
+}
+const mount = (el, o, d) => charts.push(new uPlot(o, d, el));
+const stepped = () => uPlot.paths.stepped({ align: 1 });
+const bars = () => uPlot.paths.bars({ size: [0.7, 36], radius: 0.15 });
+const cols = (a) => [a.map((r) => r[0]), a.map((r) => r[1])];
+
+function drawTrends() {
+  const end = simT, start = end - HOURS * 3600, pts = Math.min(1400, Math.round(W($("c-pump")) * 1.4));
+  let el = $("c-pump"); el.innerHTML = "";
+  let o = opts(el, 170, [0, 1.05], "");
+  o.axes[1].splits = () => [0, 1]; o.axes[1].values = (u, sp) => sp.map((v) => v === 1 ? t("on") : v === 0 ? t("off") : "");
+  o.series.push({ label: t("pumpOn"), stroke: css("--s1"), fill: css("--s1", 0.19), width: 2, paths: stepped(),
+    value: (u, v) => v == null ? "–" : v > 0.999 ? t("on") : v < 0.001 ? t("off") : `${Math.round(v * 100)} %` });
+  mount(el, o, cols(series("Q1", start, end, pts)));
+
+  el = $("c-digital"); el.innerHTML = "";
+  for (const k of ["I1", "I3", "I5"]) {
+    const box = document.createElement("div");
+    box.innerHTML = `<p class="lane">${k} · ${esc(t("lab")[k])}</p>`; el.appendChild(box);
+    o = opts(el, 100, [0, 1.15]); o.legend = { show: false };
+    o.axes[1].splits = () => [0, 1]; o.axes[1].values = (u, sp) => sp.map((v) => v === 0 ? "0" : v === 1 ? "1" : "");
+    o.series.push({ label: k, stroke: css("--s3"), fill: css("--s3", 0.19), width: 2, paths: stepped() });
+    mount(box, o, cols(series(k, start, end, pts)));
+  }
+  el = $("c-analog"); el.innerHTML = "";
+  for (const [k, lab, yr] of [["KW", "kwL", [0, 7]], ["PSI", "psiL", [0, 180]]]) {
+    const box = document.createElement("div");
+    box.innerHTML = `<p class="lane">${esc(t(lab))} (${UNITS[k]})</p>`; el.appendChild(box);
+    o = opts(el, 140, yr, UNITS[k]);
+    o.series.push({ label: t(lab), stroke: css("--s2"), width: 2, value: (u, v) => v == null ? "–" : `${num(v, 1)} ${UNITS[k]}` });
+    mount(box, o, cols(series(k, start, end, pts)));
+  }
+}
+
+function bar(el, d, key, label, unit, color, ref, refLabel, dec) {
+  el.innerHTML = "";
+  const o = opts(el, 210, [0, null], unit, true);
+  o.series.push({ label, stroke: color, fill: color, width: 0, paths: bars(), points: { show: false },
+    value: (u, v) => v == null ? "–" : `${num(v, dec)} ${unit}` });
+  const data = [d.map((r) => r.x), d.map((r) => r.has ? r[key] : null)];
+  if (ref) { o.series.push({ label: refLabel, stroke: css("--ink2"), width: 2, dash: [6, 4], points: { show: false }, value: () => `${ref} ${unit}` }); data.push(d.map(() => ref)); }
+  mount(el, o, data);
+}
+
+function drawDaily() {
+  const d = daily(Math.max(7, HOURS / 24));
+  bar($("c-hours"), d, "run_h", t("hoursL"), "h", css("--s1"), null, null, 1);
+  bar($("c-night"), d, "night_h", t("nightL"), "h", css("--s3"), null, null, 1);
+  bar($("c-m3"), d, "m3", t("m3L"), "m³", css("--s1"), BILLED, t("billedL"), 0);
+  bar($("c-kwh"), d, "kwh", t("kwhL"), "kWh", css("--s2"), BASE_KWH, t("meterL"), 0);
+  $("tbl-daily").innerHTML = `<tr><th>${t("date")}</th><th class="num">${t("cov")}</th><th class="num">${t("hrs")}</th><th class="num">${t("night")}</th><th class="num">${t("starts")}</th><th class="num">${t("m3")}</th><th class="num">${t("kwh")}</th></tr>` +
+    d.slice().reverse().map((r) => `<tr><td>${fmtD(r.x)}</td><td class="num">${Math.round(r.cov * 100)} %</td><td class="num">${num(r.run_h, 1)}</td><td class="num">${num(r.night_h, 1)}</td><td class="num">${r.starts}</td><td class="num">${num(r.m3, 0)}</td><td class="num">${num(r.kwh, 0)}</td></tr>`).join("");
+  const td = d[d.length - 1];
+  $("t-hours").textContent = num(td.run_h, 1) + " h"; $("t-hours-s").textContent = `${Math.round(td.cov * 100)} % ${t("covered")}`;
+  $("t-night").textContent = num(td.night_h, 1) + " h"; $("t-night-s").textContent = t("nightS");
+  $("t-m3").textContent = num(td.m3, 0) + " m³"; $("t-m3-s").textContent = t("m3S");
+  $("t-kwh").textContent = num(td.kwh, 0) + " kWh"; $("t-kwh-s").textContent = t("kwhS");
+}
+
+function drawRuns() {
+  const r = runs.filter((x) => x.start >= simT - Math.max(1, HOURS / 24) * 86400).reverse().slice(0, 150);
+  $("tbl-runs").innerHTML = `<tr><th>${t("start")}</th><th>${t("end")}</th><th class="num">${t("dur")}</th></tr>` + r.map((x) =>
+    `<tr><td>${fmtT(x.start, true)}</td><td>${x.end ? fmtT(x.end, true) + (x.known ? "" : ` <span class="tag">${t("gap")}</span>`) : `<span class="badge"><span class="dot good"></span>${t("runningNow")}</span>`}</td><td class="num">${dur(((x.end || simT) - x.start) / 3600)}</td></tr>`).join("");
+}
+
+let flashPrev = {};
+function drawStatus() {
+  const p = samples[samples.length - 1], silent = p.v._ok === 0, delayed = simT < S.delayUntil && !silent;
+  $("sub").textContent = `${L === "es" ? "Última muestra" : "Last sample"} ${fmtT(p.ts, true)}`;
+  const link = silent ? ["warning", t("silent"), t("silentS")] : ["good pulse", t("live"), `${t("upd")} ${ago(Math.max(1, Date.now() / 1000 - simT))}`];
+  $("t-link").innerHTML = `<span class="badge"><span class="dot ${link[0]}"></span>${link[1]}</span>`; $("t-link-s").textContent = link[2];
+  const open = runs[runs.length - 1], on = !silent && lastVals.Q1 === 1;
+  const since = on ? open.start : (runs.filter((r) => r.end).pop() || {}).end;
+  $("t-pump").innerHTML = silent ? `<span class="badge"><span class="dot off"></span>${t("unknown")}</span>`
+    : delayed ? `<span class="badge"><span class="dot warning"></span>${t("delay")}</span>`
+    : `<span class="badge"><span class="dot ${on ? "good" : "off"}"></span>${on ? t("running") : t("stopped")}</span>`;
+  $("t-pump-s").textContent = delayed ? `${t("delayS")} · ${dur((S.delayUntil - simT) / 3600)}` : since ? `${t("since")} ${fmtT(since, true)} (${dur((simT - since) / 3600)})` : "";
+  const v = lastVals, rows = ["Q1", "I1", "I3", "I5", "KW", "PSI", "_ok"];
+  $("tbl-tags").innerHTML = `<tr><th>${t("tagC")}</th><th>${t("meaning")}</th><th class="num">${t("value")}</th><th>${t("unit")}</th></tr>` + rows.map((k) => {
+    const val = k === "_ok" ? (silent ? 0 : 1) : v[k], ch = flashPrev[k] !== undefined && flashPrev[k] !== val; flashPrev[k] = val;
+    return `<tr class="${ch ? "flash" : ""}"><td>${k}</td><td>${esc(t("lab")[k])}${k === "KW" || k === "PSI" ? ` <span class="tag">${t("planned")}</span>` : ""}</td><td class="num">${k in UNITS ? num(val, 1) : val}</td><td>${UNITS[k] || ""}</td></tr>`;
+  }).join("");
+  $("cut").textContent = simT < S.delayUntil ? t("cutting") : t("cut"); $("cut").disabled = simT < S.delayUntil;
+}
+
+function texts() {
+  document.documentElement.lang = L;
+  $("demo-text").innerHTML = t("demo"); $("title").textContent = t("title");
+  for (const k of ["r24", "r168", "r336"]) $(k).textContent = t(k);
+  document.querySelectorAll("[data-t]").forEach((e) => (e.textContent = t(e.dataset.t)));
+}
+function full() { charts.forEach((c) => c.destroy()); charts = []; drawStatus(); drawTrends(); drawDaily(); drawRuns(); }
+
+document.querySelectorAll("[data-h]").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll("[data-h]").forEach((x) => x.classList.toggle("on", x === b)); HOURS = +b.dataset.h; full();
+}));
+for (const [id, lang] of [["l-en", "en"], ["l-es", "es"]]) $(id).addEventListener("click", () => {
+  L = lang; $("l-en").classList.toggle("on", L === "en"); $("l-es").classList.toggle("on", L === "es"); texts(); full();
+});
+// Demo power cut: controller silent 60 s, then a restart delay shortened to 3 min (the real one is ~30 min).
+$("cut").addEventListener("click", () => { powerCut(simT + 1, 60, 180); });
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(full, 250); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", full);
+new MutationObserver(full).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+texts(); full();
+let tick = 0;
+setInterval(() => {
+  const target = Math.floor(Date.now() / 5000) * 5;
+  while (simT < target) { simT += 5; poll(simT); }
+  drawStatus();
+  if (++tick % 6 === 0) { charts.forEach((c) => c.destroy()); charts = []; drawTrends(); drawDaily(); drawRuns(); }
+}, 5000);
+}
+</script>
+</body>
+</html>

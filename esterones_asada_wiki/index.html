@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Esterones Water Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm reference work for an engineer; every fact carries its source and how it was known.
+   IDEA: an encyclopedia of one small water system, with article pages, infoboxes and numbered sources.
+   PICTURE: the system's elevation profile, well to tank to the three branch lines, drawn to the measured heights.
+   COLOUR and TYPE: white paper, deep pipe-blue ink and links, warm sand for infoboxes, orange only for the open issue. Source Serif 4 heads, Source Sans 3 text.
+   LAYOUT: sticky left contents on wide screens, a wrapping row on phones; one article at a time, routed on the hash. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfcfd,#0d161d);--ink:light-dark(#15222c,#e3ebf0);--mute:light-dark(#5a6b77,#93a6b3);--line:light-dark(#d9e1e6,#25343f);--blue:light-dark(#0b5c8a,#6cbbe6);--deep:light-dark(#0a3c5a,#10293a);--sand:light-dark(#f4efe4,#18232b);--org:light-dark(#c2410c,#fb923c);--m:light-dark(#0f766e,#5eead4);--r:light-dark(#4f46a5,#a5b4fc);--e:light-dark(#a16207,#fcd34d);--x:light-dark(#b91c1c,#fca5a5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4vw,44px);margin-bottom:6px}h2{font-size:24px;margin:34px 0 10px;padding-bottom:5px;border-bottom:1px solid var(--line)}h3{font-size:18px;margin:22px 0 6px}
+header{background:var(--deep);color:#fff;padding:14px max(4vw,16px);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header .brand{font:700 20px "Source Serif 4",serif;color:#fff;text-decoration:none}
+header .brand small{display:block;font:400 13px "Source Sans 3",sans-serif;opacity:.8}
+header input{margin-left:auto;width:min(340px,100%);font:16px inherit;padding:10px 12px;border-radius:8px;border:0;background:#ffffff1f;color:#fff}
+header input::placeholder{color:#ffffffa8}header input:focus{outline:2px solid #6cbbe6;background:#ffffff2e}
+.wrap{display:grid;grid-template-columns:230px minmax(0,1fr);max-width:1280px;margin:0 auto}
+nav{padding:24px 14px 40px 20px;border-right:1px solid var(--line)}
+nav .in{position:sticky;top:14px}
+nav b{display:block;font-size:13px;color:var(--mute);margin:16px 0 4px}
+nav a{display:block;padding:6px 8px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:15px}
+nav a:hover{background:var(--sand)}nav a.on{background:var(--blue);color:var(--bg);font-weight:600}
+nav a.iss{color:var(--org);font-weight:700}nav a.iss.on{background:var(--org);color:#fff}
+main{padding:26px max(3vw,16px) 70px}
+article{display:none;max-width:980px}article.on{display:block}
+.lede{font-size:18px;color:var(--mute);max-width:70ch;margin:4px 0 18px}
+p,li{max-width:74ch}
+.ib{float:right;width:300px;margin:4px 0 16px 22px;background:var(--sand);border:1px solid var(--line);border-radius:8px;font-size:14.5px;overflow:hidden}
+.ib h4{margin:0;padding:9px 12px;background:var(--blue);color:var(--bg);font:600 15px "Source Sans 3",sans-serif}
+.ib table{width:100%;border-collapse:collapse}.ib th,.ib td{padding:6px 10px;border-top:1px solid var(--line);vertical-align:top;text-align:left}.ib th{width:42%;color:var(--mute);font-weight:600}
+.ib img{width:100%;display:block}
+table.t{border-collapse:collapse;width:100%;margin:10px 0 16px;font-size:15px}
+.t th,.t td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}.t th{background:var(--sand);font-weight:600}
+.t td.n,.t th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;font:600 11.5px/1 "Source Sans 3",sans-serif;padding:3px 6px;border-radius:4px;border:1px solid currentColor;vertical-align:2px;white-space:nowrap}
+.tag.m{color:var(--m)}.tag.r{color:var(--r)}.tag.e{color:var(--e)}.tag.x{color:var(--x)}
+.c{font-size:12px;vertical-align:super;line-height:0;text-decoration:none;cursor:pointer;white-space:nowrap}.c::before{content:"["}.c::after{content:"]"}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:8px 0 18px}
+figure{margin:12px 0 18px}figure img{max-width:100%;border-radius:6px;display:block;border:1px solid var(--line)}
+figcaption{font-size:14px;color:var(--mute);margin-top:5px;max-width:70ch}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.gal figure{margin:0}.gal img{aspect-ratio:4/3;object-fit:cover;width:100%;cursor:zoom-in}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.fig{position:relative;min-height:300px;margin:8px 0 4px;display:flow-root;overflow:hidden}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero{min-height:380px;background:var(--sand);border-radius:10px;border:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:16px 0}
+.card{border:1px solid var(--line);border-radius:8px;padding:12px 14px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.card:hover{border-color:var(--blue)}.card b{display:block;color:var(--blue);font-size:16px}.card span{font-size:14px;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.kpi{border-left:3px solid var(--blue);padding:4px 12px}.kpi b{display:block;font:700 26px "Source Serif 4",serif}.kpi span{font-size:14px;color:var(--mute)}
+.alert{border:1px solid var(--org);border-left:5px solid var(--org);border-radius:8px;padding:12px 16px;margin:14px 0;background:color-mix(in srgb,var(--org) 7%,transparent)}
+.note{font-size:14px;color:var(--mute)}
+ol.refs li{margin:6px 0;scroll-margin-top:20px}ol.refs li.hl{background:color-mix(in srgb,var(--e) 22%,transparent);border-radius:4px}
+#sr{display:none;margin:0 0 20px;border:1px solid var(--line);border-radius:8px;padding:10px 16px}#sr.on{display:block}
+#sr a{display:block;padding:6px 0;text-decoration:none}#sr small{display:block;color:var(--mute)}
+#lb{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}#lb.on{display:flex}#lb img{max-width:94vw;max-height:90vh}
+.fb{margin:10px 0 6px}.fb svg{width:100%;height:auto;display:block}.fbl{display:none}
+.fbl h4{margin:14px 0 4px;font:700 15px "Source Sans 3",sans-serif}.fbl div{display:flex;gap:8px;padding:4px 0}.fbl svg{flex:none;width:20px;height:20px}.fbl small{display:block;color:var(--mute)}
+@media(max-width:640px){.fb{display:none}.fbl{display:block}}
+.status{font-weight:700;white-space:nowrap}.s-done{color:var(--m)}.s-open{color:var(--org)}.s-part{color:var(--e)}
+@media(max-width:900px){.wrap{display:block}nav{border:0;padding:8px max(3vw,12px);border-bottom:1px solid var(--line)}nav .in{position:static;display:flex;flex-wrap:wrap;gap:4px}nav b{display:none}nav a{font-size:14px;padding:6px 9px;border:1px solid var(--line)}.ib{float:none;width:auto;margin:10px 0}}
+@media(max-width:600px){table.t{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-weight:600;white-space:normal}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.flow{stroke-dasharray:6 10;animation:fl 1.6s linear infinite}@keyframes fl{to{stroke-dashoffset:-32}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+<a class="brand" href="#home">Esterones Water System<small>A working encyclopedia of the ASADA Esterones well, pump, tank and network</small></a>
+<input id="q" type="search" placeholder="Search the wiki" aria-label="Search the wiki">
+</header>
+<div class="wrap">
+<nav><div class="in">
+<b>Start</b>
+<a href="#home">Overview</a>
+<a href="#issue-1" class="iss">Issue 1: Tank runs dry</a>
+<b>The system</b>
+<a href="#network">Site and network</a>
+<a href="#well">Well</a>
+<a href="#pump">Pump and motor</a>
+<a href="#controls">Pump house controls</a>
+<a href="#tank">Town tank</a>
+<b>Data</b>
+<a href="#energy">Electricity</a>
+<a href="#billing">Billed water</a>
+<a href="#balance">Water balance and losses</a>
+<b>Work</b>
+<a href="#projects">Projects and designs</a>
+<a href="#documents">Documents and handouts</a>
+<a href="#gallery">Photo gallery</a>
+<a href="#people">People and roles</a>
+<a href="#references">Sources and reading</a>
+</div></nav>
+<main>
+<div id="sr"></div>
+
+<!-- ============ HOME ============ -->
+<article id="home">
+<h1>The Esterones water system</h1>
+<p class="lede">One well beside the Super J&amp;J, one 5 HP submersible pump, a 500 m rising main up to a concrete tank on the hill, and gravity lines to about 239 connections in Esterones, Sámara, Guanacaste, Costa Rica. Run by the ASADA Esterones.</p>
+<div class="fig hero" id="hero"><svg aria-label="Elevation profile of the system"></svg></div>
+<p class="note">Elevations from public satellite terrain data at points James placed on 30 Nov 2026, except the tank, where a GPS reading gave 70 m above sea level <a class="c" data-r="S18">S18</a>. Not surveyed. Drawn with heights exaggerated.</p>
+<div class="alert"><b>Open issue.</b> Since the emergency pump swap around 24 Nov 2026 the town tank has been running low or dry and service has gone to shifts. Current best reading of the data: the pump is delivering about 12.6 m³/h and running nearly nonstop, and roughly two thirds of what it pumps is not reaching a bill. <a href="#issue-1">Read Issue 1, with the full timeline and troubleshooting log.</a></div>
+<h2>Key numbers</h2>
+<div class="legend"><span><span class="tag m">measured</span> read off an instrument or timed</span><span><span class="tag r">reported</span> someone's statement, not timed or verified</span><span><span class="tag e">estimated</span> calculated from other numbers</span><span><span class="tag x">doubtful</span> conflicts with other data</span></div>
+<div class="scroll"><table class="t stack"><thead><tr><th>Quantity</th><th class="n">Value</th><th>Status</th><th>Source</th></tr></thead><tbody>
+<tr><td>New pump delivery to tank (fill test, 5 Dec)</td><td class="n">12.6 m³/h (55 GPM)</td><td><span class="tag m">measured</span></td><td><a class="c" data-r="S15">S15</a></td></tr>
+<tr><td>New pump delivery to tank (pail test, 2 Dec)</td><td class="n">10.5 m³/h (46 GPM)</td><td><span class="tag m">measured</span></td><td><a class="c" data-r="S10">S10</a></td></tr>
+<tr><td>Pump house power while running, 5 Dec</td><td class="n">5.4 to 5.9 kW</td><td><span class="tag e">estimated</span> from meter photos</td><td><a class="c" data-r="S14">S14</a></td></tr>
+<tr><td>Electricity, May to Sep 2026 (old pump)</td><td class="n">131 kWh/day</td><td><span class="tag m">measured</span></td><td><a class="c" data-r="S1">S1</a></td></tr>
+<tr><td>Water billed, May to Oct 2026</td><td class="n">112 m³/day</td><td><span class="tag m">measured</span> (bills)</td><td><a class="c" data-r="S2">S2</a></td></tr>
+<tr><td>Town tank volume, full</td><td class="n">≈122 m³</td><td><span class="tag e">estimated</span> 9 × 6 m × 2.25 m</td><td><a class="c" data-r="S12">S12</a> <a class="c" data-r="S15">S15</a></td></tr>
+<tr><td>Well recommended yield</td><td class="n">4.1 L/s (14.8 m³/h), 8 h rest a day</td><td><span class="tag m">measured</span> test, July 2025</td><td><a class="c" data-r="S3">S3</a></td></tr>
+<tr><td>Water lost or unbilled</td><td class="n">≈190 to 250 m³/day</td><td><span class="tag e">estimated</span></td><td><a class="c" data-r="S21">S21</a></td></tr>
+<tr><td>Wellhead gauge "always about 150 psi"</td><td class="n">150 psi</td><td><span class="tag x">doubtful</span> likely stuck</td><td><a class="c" data-r="S10">S10</a> <a class="c" data-r="S20">S20</a></td></tr>
+</tbody></table></div>
+<h2>Articles</h2>
+<div class="cards">
+<a class="card" href="#network"><b>Site and network</b><span>Locations, heights, pipes, the three branch lines</span></a>
+<a class="card" href="#well"><b>Well</b><span>The July 2025 72-hour pumping test</span></a>
+<a class="card" href="#pump"><b>Pump and motor</b><span>Pearl 55G50 to 35G50, Franklin 5 HP, curves, check valves, failures</span></a>
+<a class="card" href="#controls"><b>Pump house controls</b><span>Siemens LOGO! 8, control box, brownout restarts, telemetry</span></a>
+<a class="card" href="#tank"><b>Town tank</b><span>Dimensions, capacity, the 5 Dec fill test</span></a>
+<a class="card" href="#energy"><b>Electricity</b><span>ICE meter readings and run hours</span></a>
+<a class="card" href="#billing"><b>Billed water</b><span>Monthly totals and René's review</span></a>
+<a class="card" href="#balance"><b>Water balance</b><span>Pumped against billed, and how the estimate moved</span></a>
+<a class="card" href="#projects"><b>Projects and designs</b><span>Meters, leak sensors, acoustic detector, solar</span></a>
+</div>
+<p class="note">Compiled 6 Dec 2026 from the project's chats, threads, files and photos. Household names and individual bills are left out on purpose. Times are Costa Rica local time unless marked.</p>
+</article>
+
+<!-- ============ ISSUE 1 ============ -->
+<article id="issue-1">
+<h1>Issue 1: The town tank runs dry</h1>
+<p class="lede">Opened around 24 Nov 2026, when the failed pump was replaced in an emergency. Status on 6 Dec: <b style="color:var(--org)">open</b>. The pump has been ruled out as the main cause; the search is now for where the water goes after it leaves the pump.</p>
+<div class="ib"><h4>Issue summary</h4><table>
+<tr><th>Started</th><td>≈24 Nov 2026 (pump end swap) <a class="c" data-r="S19">S19</a></td></tr>
+<tr><th>Symptom</th><td>Tank low or empty, high houses without water, service in shifts <a class="c" data-r="S8">S8</a> <a class="c" data-r="S23">S23</a></td></tr>
+<tr><th>Pump</th><td>Running ≈24 h/day, ≈12.6 m³/h to tank</td></tr>
+<tr><th>Leading cause</th><td>Leaks or unbilled use after the pump, ≈190–250 m³/day <span class="tag e">estimated</span></td></tr>
+<tr><th>Next tests</th><td>2–4 AM tank drop, tank leak test, sector step tests</td></tr>
+</table></div>
+<h2>Summary</h2>
+<p>The old pump end (Pearl 55G50) ran about 23 to 24 hours a day from May to October 2026 and the town still had water, though billing only accounted for about 112 m³ a day <a class="c" data-r="S1">S1</a> <a class="c" data-r="S2">S2</a>. When it failed, a Pearl 35G50 was bought on a Sunday with the town out of water and fitted to the same Franklin 5 HP motor <a class="c" data-r="S19">S19</a> <a class="c" data-r="S25">S25</a>. The 35G50 is a high-head design with a lower flow rating, and since then the pump has not kept up: the tank was down to 40 cm at noon on 5 Dec <a class="c" data-r="S15">S15</a>.</p>
+<p>Measurements from 2 to 5 Dec show the new pump does get its water to the tank (46 to 55 GPM) and runs essentially nonstop. So the water is being pumped. Demand plus losses must sit between what the new pump can supply (≈300 m³/day) and what the old pump supplied (≈330–380 m³/day, curve estimate), which puts losses at roughly two thirds of everything pumped <a class="c" data-r="S21">S21</a>. Losses predate the new pump: the May to October data already show them. Several problems surfaced at once; this is not one fault.</p>
+
+<h2 id="fishbone">Where we have looked</h2>
+<p>Each bone is a place the water could be lost or the supply could fall short. A green check means it has been tested and ruled out, or fixed.</p>
+<div class="legend" id="fbleg"></div>
+<div class="fb" id="fb"></div><div class="fbl" id="fbl"></div>
+<p class="note">Status as of 6 Dec 2026. Evidence for each item is in the tables below.</p>
+
+<h2>Timeline</h2>
+<div class="scroll"><table class="t stack"><thead><tr><th>Date</th><th>Event</th><th>Source</th></tr></thead><tbody>
+<tr><td>Jul 2025</td><td>72-hour pumping test of the well: 5.2 L/s held, 4.1 L/s recommended with 8 h rest a day.</td><td><a class="c" data-r="S3">S3</a></td></tr>
+<tr><td>2026, before May</td><td>Motors failing about every 3.5 months; the motor fails, not the pump end; a failed motor turns freely upright but stiff on its side. A Sterling pump was reportedly in use at some earlier point.</td><td><a class="c" data-r="S25">S25</a> <a class="c" data-r="S5">S5</a></td></tr>
+<tr><td>May–Oct 2026</td><td>Pearl 55G50 on Franklin 5 HP. Meter shows 127–135 kWh/day (nearly continuous running). Billing averages 112 m³/day.</td><td><a class="c" data-r="S1">S1</a> <a class="c" data-r="S2">S2</a></td></tr>
+<tr><td>≈24 Nov (Sun)</td><td>Emergency replacement with a Pearl 35G50 pump end, same motor. Town had been out of water.</td><td><a class="c" data-r="S19">S19</a> <a class="c" data-r="S25">S25</a></td></tr>
+<tr><td>26 Nov</td><td>Community debate on whether the new pump is the wrong size. Fill time "8–9 h for 100,000 L" given as an estimate, never timed. Rising main said to be 3", tank outlet 4", street lines 2" or less and often breaking.</td><td><a class="c" data-r="S6">S6</a></td></tr>
+<tr><td>26 Nov</td><td>James's fact-check message to the group (tank size, lift, pipe, check valve, fill times, old model, failures, run hours).</td><td><a class="c" data-r="S6">S6</a></td></tr>
+<tr><td>27 Nov</td><td>Frank: rising main 500 m, well 18 m deep, water at 3 m (lower in summer), altitude by GPS, old pump a Sterling.</td><td><a class="c" data-r="S5">S5</a></td></tr>
+<tr><td>28 Nov</td><td>René points out pump end and motor are separate parts; a pump end alone could be bought for the 5 HP motor.</td><td><a class="c" data-r="S26">S26</a></td></tr>
+<tr><td>30 Nov</td><td>Pumping test report and nameplate/panel photos shared. Old pump identified as Pearl 55G50. Tank GPS reading 70 m above sea level. A high house in Alto reports no water into its tank for over a week.</td><td><a class="c" data-r="S3">S3</a> <a class="c" data-r="S4">S4</a> <a class="c" data-r="S23">S23</a></td></tr>
+<tr><td>30 Nov</td><td>Visiting technician tours the site with Frank: corroded 1½" galvanized wellhead manifold, pipes and cable in the sun, hypochlorite stored in the sun, suspected air trap in the ½" pressure-sensing line, watched the pump fail to start on the "conteo por presión" logic.</td><td><a class="c" data-r="S7">S7</a></td></tr>
+<tr><td>1 Dec</td><td>ASADA president's voice notes: tank found dry at 7 AM; plan for a slow, controlled restart; a chlorine test failed; Barco Quebrado line extent clarified.</td><td><a class="c" data-r="S8">S8</a></td></tr>
+<tr><td>1 Dec</td><td>Finding: the controller resets on a brownout and starts a new 30-minute wait each time before the pump can run.</td><td><a class="c" data-r="S9">S9</a></td></tr>
+<tr><td>2 Dec</td><td>Protection devices for the pump relay being installed. Wellhead check valve replaced (old disc loose and crooked; new bronze 2" swing). A second check valve exists at or below the pump.</td><td><a class="c" data-r="S10">S10</a></td></tr>
+<tr><td>2 Dec</td><td>Readings at site: 66 GPM free discharge at wellhead; gauge ≈150 psi ("always about 150"); 5 gal pail at tank in 6.5 s (46 GPM); 31.34 L in 6.7 s (discarded, inconsistent).</td><td><a class="c" data-r="S10">S10</a></td></tr>
+<tr><td>2 Dec</td><td>Electric meter sheet (May–Sep) and billing register (May–Oct) put side by side: billed ≈0.85 m³ per kWh.</td><td><a class="c" data-r="S1">S1</a> <a class="c" data-r="S2">S2</a></td></tr>
+<tr><td>3 Dec</td><td>Arad Octave ultrasonic bulk meter in hand, probably DN80; planned for the tank outlet.</td><td><a class="c" data-r="S11">S11</a></td></tr>
+<tr><td>4 Dec</td><td>A good-sized leak found pooling in a ditch in front of a house, repair under way. A constant spray noted at one fitting on ASADA pipework. Parts being ordered for an installation on Mon 7 Dec.</td><td><a class="c" data-r="S13">S13</a></td></tr>
+<tr><td>4 Dec</td><td>Village handouts sent: why the tank runs dry; please fill your tank slowly. Tank drawing shared (9 × 6 m).</td><td><a class="c" data-r="S12">S12</a></td></tr>
+<tr><td>5 Dec</td><td>Daily meter photos start: 9:54 AM 102,081 kWh. Fill test 12 PM–4 PM: 40 → 133 cm with outlet shut (12.6 m³/h). 5:20 PM 102,125; 10 PM 102,150: pump ran nonstop.</td><td><a class="c" data-r="S14">S14</a> <a class="c" data-r="S15">S15</a></td></tr>
+<tr><td>5 Dec</td><td>Run-hours analysis: the 150 psi gauge and 66 GPM figures judged unreliable; best estimate ≈67 m head. Telemetry software v0.1 built.</td><td><a class="c" data-r="S20">S20</a></td></tr>
+<tr><td>6 Dec</td><td>Loss sizing from service history: ≈190–250 m³/day lost. ASADA infographic: 20 connections flagged; big leak suspected on the deep line between the cave entrance and the Barrigona bridge. James's hypothesis sheet.</td><td><a class="c" data-r="S21">S21</a> <a class="c" data-r="S16">S16</a> <a class="c" data-r="S17">S17</a></td></tr>
+</tbody></table></div>
+
+<h2 id="hypotheses">Hypotheses</h2>
+<p>From James's sheet <a class="c" data-r="S17">S17</a>, with where the evidence stood on 6 Dec.</p>
+<div class="scroll"><table class="t stack"><thead><tr><th>Hypothesis</th><th>Evidence so far</th><th>Status</th></tr></thead><tbody>
+<tr><td>User demand is too high</td><td>Billed use ≈112 m³/day, under one tankful. Interruptions compress demand into shorter windows, and house tanks refilling after an outage pull hard.</td><td class="status s-part">contributing</td></tr>
+<tr><td>Well cannot supply enough</td><td>Test held 5.2 L/s for 72 h; pump draws ≈3.5 L/s. Fill rate was steady over 4 h. Long-run and dry-season level unknown.</td><td class="status s-open">open, unlikely</td></tr>
+<tr><td>Tank itself leaks</td><td>Not tested. Needs inlet and outlet closed overnight.</td><td class="status s-open">open</td></tr>
+<tr><td>Leaks in lines before the meters</td><td>Loss sizing says ≈8–10 m³/h continuous. One large leak found 4 Dec. Deep line near the cave entrance suspected.</td><td class="status s-open">leading</td></tr>
+<tr><td>Leaks between meters and houses, or unbilled use</td><td>20 connections flagged by René; 40 connections read zero every month; meters may under-read.</td><td class="status s-open">open</td></tr>
+<tr><td>Pump lacks capacity (motor power)</td><td>Fill test 12.6 m³/h ≈300 m³/day if nonstop, far above billed.</td><td class="status s-done">ruled out as main cause</td></tr>
+<tr><td>Outages or inconsistent running</td><td>Meter shows ≈5.4–5.9 kW all day and evening on 5 Dec. Brownout resets with a 30-minute wait exist and can cost hours on bad nights.</td><td class="status s-part">minor, watch</td></tr>
+<tr><td>Failed check valve draining the line</td><td>Old disc was loose and crooked, likely choking flow. Line holds only ≈2.3 m³, so drain-back is small. Replaced 2 Dec.</td><td class="status s-done">fixed</td></tr>
+</tbody></table></div>
+
+<h2 id="troubleshooting">Troubleshooting log</h2>
+<h3>Steps taken</h3>
+<div class="scroll"><table class="t stack"><thead><tr><th>Date</th><th>Step</th><th>Result</th><th>Source</th></tr></thead><tbody>
+<tr><td>26–27 Nov</td><td>Fact check of tank, lift, pipe and pump with the community</td><td>Pipe 500 m, well 18 m (but test recorded levels to 23.5 m), water at 3 m; fill times never timed</td><td><a class="c" data-r="S5">S5</a> <a class="c" data-r="S6">S6</a></td></tr>
+<tr><td>30 Nov</td><td>Nameplate and panel photos</td><td>Old 55G50 and new 35G50 identified; Franklin 5 HP 1-ph motor; Siemens LOGO! in panel</td><td><a class="c" data-r="S4">S4</a></td></tr>
+<tr><td>30 Nov</td><td>Site visit by technician with Frank</td><td>Manifold, sun exposure and sensing-line problems listed</td><td><a class="c" data-r="S7">S7</a></td></tr>
+<tr><td>2 Dec</td><td>Pump relay protection installed</td><td>Meant to stop the relay resetting; effect not yet measured</td><td><a class="c" data-r="S10">S10</a></td></tr>
+<tr><td>2 Dec</td><td>Wellhead check valve replaced</td><td>Old disc loose, partly blocking flow; new 2" bronze swing check in</td><td><a class="c" data-r="S10">S10</a></td></tr>
+<tr><td>2 Dec</td><td>Flow at wellhead and tank inlet</td><td>66 GPM free discharge (not representative); 46 GPM at tank</td><td><a class="c" data-r="S10">S10</a></td></tr>
+<tr><td>2 Dec</td><td>Electricity against billing</td><td>Old pump ran ≈23–24 h/day; billed ≈0.85 m³/kWh against ≈2–2.4 expected</td><td><a class="c" data-r="S1">S1</a> <a class="c" data-r="S2">S2</a></td></tr>
+<tr><td>4 Dec</td><td>Leak search on the street lines</td><td>One large leak found and being repaired; spraying fitting noted</td><td><a class="c" data-r="S13">S13</a></td></tr>
+<tr><td>4 Dec</td><td>Village asked to fill house tanks slowly (inlet ¼ open)</td><td>Handout sent; effect not measured</td><td><a class="c" data-r="S12">S12</a></td></tr>
+<tr><td>5 Dec</td><td>Tank fill test, outlet shut, 4 h</td><td>+93 cm = 50 m³ = 12.6 m³/h. Pump is not the problem.</td><td><a class="c" data-r="S15">S15</a></td></tr>
+<tr><td>5 Dec</td><td>Daily electric meter photos</td><td>Pump ran continuously 10 AM to 10 PM at ≈5.4–5.9 kW</td><td><a class="c" data-r="S14">S14</a></td></tr>
+<tr><td>3–6 Dec</td><td>Billing review of all 239 connections (René)</td><td>20 flagged: 6 possible active leak, 3 meter check, 11 single spike (often a pool)</td><td><a class="c" data-r="S16">S16</a></td></tr>
+</tbody></table></div>
+<h3>Steps remaining</h3>
+<div class="scroll"><table class="t stack"><thead><tr><th>Step</th><th>Why</th><th>How</th><th>Status</th></tr></thead><tbody>
+<tr><td>Night tank-drop test</td><td>Confirms size of continuous leakage</td><td>Pump off, outlet open, read tank level at 2 and 4 AM. 15–20 cm/h drop ≈ 8–10 m³/h lost.</td><td class="status s-open">to do</td></tr>
+<tr><td>Tank leak test</td><td>Rules the tank in or out</td><td>Close inlet and outlet, mark level, read again hours later</td><td class="status s-open">to do</td></tr>
+<tr><td>Sector step tests</td><td>Finds which branch leaks</td><td>At night, close all sectors, then open one at a time for 30 min and note tank drop (or Octave flow)</td><td class="status s-open">to do</td></tr>
+<tr><td>Deep line test, cave entrance to Barrigona bridge</td><td>ASADA suspects the big leak there</td><td>Isolate and pressure-hold or meter the section; then replace with an accessible new line</td><td class="status s-open">ASADA plan</td></tr>
+<tr><td>Call the 20 flagged connections</td><td>Private leaks and meter faults</td><td>Close all taps, watch the meter; check pools</td><td class="status s-open">ASADA plan</td></tr>
+<tr><td>Check the 40 always-zero connections</td><td>Stuck or missing meters are unbilled water</td><td>Visit and inspect</td><td class="status s-open">to do</td></tr>
+<tr><td>Install 2 bulk meters</td><td>Turns guessing into data</td><td>Octave after the pump and at the tank outlet; full pipe, 0.5–0.7 bar back pressure, low point</td><td class="status s-part">meter bought</td></tr>
+<tr><td>Map every meter and valve</td><td>Needed for sectoring and modelling</td><td>Walk the lines with GPS</td><td class="status s-open">ASADA plan</td></tr>
+<tr><td>Meter disk timing</td><td>Pins pump power to ±2%</td><td>Time 10 disk turns pump on: kW = 129.6 ÷ s (≈25 s expected); one turn pump off: kW = 12.96 ÷ s</td><td class="status s-open">to do</td></tr>
+<tr><td>Keep daily meter photos, same time</td><td>Gives daily run hours</td><td>hours ≈ (kWh − 1) ÷ 5.1</td><td class="status s-part">started 5 Dec</td></tr>
+<tr><td>Inside tank dimensions</td><td>Fill rate depends on true floor area</td><td>Measure inside length and width (are 9 × 6 m inside or outside?)</td><td class="status s-open">to do</td></tr>
+<tr><td>Check wellhead gauge</td><td>"Always 150 psi" suggests a stuck gauge</td><td>Compare with a new gauge, pump on and off; expect ≈75–85 psi running</td><td class="status s-open">to do</td></tr>
+<tr><td>Amps and volts on the motor</td><td>Where the motor sits against its limits</td><td>Clamp meter on each lead at the control box; volts 207–253 V acceptable; 27.5 A max</td><td class="status s-open">to do</td></tr>
+<tr><td>Well drawdown on long runs</td><td>Rules the well in or out for the dry season</td><td>Measure pumping water level after many hours</td><td class="status s-open">to do</td></tr>
+<tr><td>Rising main check</td><td>A leak between well and tank would hide in the totals</td><td>Compare flow at wellhead and tank inlet, or pressure-hold the line with tank inlet closed</td><td class="status s-open">to do</td></tr>
+<tr><td>Pump telemetry online</td><td>Run times, starts and night running, every day</td><td>LTE router + Raspberry Pi poller; needs LOGO program, password and I/O list from the programmer</td><td class="status s-part">software ready; router not yet sourced</td></tr>
+<tr><td>Shorten brownout restart delay, add ride-through</td><td>Each dip costs up to 30 min of pumping</td><td>3–5 min delay in LOGO program; 24 V buffer/DC UPS; voltage monitor relay</td><td class="status s-open">to do</td></tr>
+<tr><td>ICE bills Oct–Dec with printed readings</td><td>Separates old-pump from new-pump energy</td><td>Ask the treasurer</td><td class="status s-open">to do</td></tr>
+<tr><td>Inspect failed motors</td><td>Find why motors last ≈3.5 months</td><td>Megger and winding tests, fill fluid, scale; warranty claims</td><td class="status s-open">to do</td></tr>
+</tbody></table></div>
+<figure><img src="img/asada-infographic.jpg" alt="ASADA infographic ¿Dónde se va el agua?" loading="lazy" style="max-width:520px"><figcaption>The ASADA's own infographic, "¿Dónde se va el agua?", from René's billing review (3 Dec) <a class="c" data-r="S16">S16</a>. It gives the tank as 100 m³; the measured dimensions give about 122 m³.</figcaption></figure>
+</article>
+
+<!-- ============ NETWORK ============ -->
+<article id="network">
+<h1>Site and network</h1>
+<p class="lede">The well sits in low ground beside the Super J&amp;J at about 15 m above sea level. Water climbs 500 m of 3" pipe to the tank on the hill behind the hardware store, then runs by gravity down a 4" outlet to three branch lines.</p>
+<div class="ib"><h4>Network at a glance</h4><table>
+<tr><th>Connections</th><td>239 on the register; ≈152 use water in a month <a class="c" data-r="S2">S2</a></td></tr>
+<tr><th>Rising main</th><td>3" PVC, ≈500 m <span class="tag r">reported</span> <a class="c" data-r="S5">S5</a> <a class="c" data-r="S6">S6</a></td></tr>
+<tr><th>Tank outlet</th><td>4", down a slope <span class="tag r">reported</span> <a class="c" data-r="S6">S6</a></td></tr>
+<tr><th>Street lines</th><td>2" or less, shallow, break often <a class="c" data-r="S6">S6</a></td></tr>
+<tr><th>Lift well→tank</th><td>≈47–55 m <span class="tag e">estimated</span> <a class="c" data-r="S18">S18</a></td></tr>
+<tr><th>Tank site</th><td>No mains power, no Wi-Fi <a class="c" data-r="S19">S19</a></td></tr>
+</table></div>
+<h2>Branch lines</h2>
+<ul>
+<li><b>Barco Quebrado</b>: down from the tank, then a long flat run west toward Barrigona beach. It ends past the cemetery and the pizza place, no further than the second entrance <a class="c" data-r="S8">S8</a>.</li>
+<li><b>Town to Alto de Esterones</b>: straight down from the tank, flat through the downtown strip and community hall, then up into Alto de Esterones, the highest part of town, just below tank level. The highest Alto houses have the least pressure and lose water first when the tank level falls <a class="c" data-r="S19">S19</a> <a class="c" data-r="S23">S23</a>.</li>
+<li><b>Buena Vista beach road</b>: a flat run south, taken off the town branch <a class="c" data-r="S19">S19</a>.</li>
+</ul>
+<h2>Located points</h2>
+<p>Placed by James on a terrain map on 30 Nov 2026; elevations read from satellite terrain data, which smooths hilltops <a class="c" data-r="S18">S18</a>.</p>
+<div class="scroll"><table class="t stack"><thead><tr><th>Point</th><th class="n">Lat, Lon</th><th class="n">Elevation</th></tr></thead><tbody>
+<tr><td>Well and pump house</td><td class="n">9.892301, −85.562861</td><td class="n">15 m</td></tr>
+<tr><td>Planned second well site (140 m away)</td><td class="n">9.892075, −85.561639</td><td class="n">13 m</td></tr>
+<tr><td>Downtown strip, middle</td><td class="n">9.893413, −85.561083</td><td class="n">20 m</td></tr>
+<tr><td>Cave (cueva) entrance</td><td class="n">9.892934, −85.571688</td><td class="n">31 m</td></tr>
+<tr><td>Bottom of the tank road</td><td class="n">9.893034, −85.565643</td><td class="n">34 m</td></tr>
+<tr><td>Alto de Esterones, middle</td><td class="n">9.898297, −85.555977</td><td class="n">42 m</td></tr>
+<tr><td>Tank outlet meets main road</td><td class="n">9.892880, −85.566536</td><td class="n">43 m</td></tr>
+<tr><td>Highest house on the Alto line</td><td class="n">9.899391, −85.555548</td><td class="n">45 m</td></tr>
+<tr><td>Tank hilltop (terrain data)</td><td class="n">9.891017, −85.567831</td><td class="n">62 m</td></tr>
+<tr><td>Tank (GPS reading, 30 Nov)</td><td class="n">coordinates did not match</td><td class="n">70 m</td></tr>
+</tbody></table></div>
+<p class="note">Also placed: Super J&amp;J, hardware store, community hall, Buena Vista road entrance, river crossing, and the last house on the Buena Vista (≈1.5 km south) and Barco Quebrado (≈2.6 km west) lines. Not yet placed: the low crossing. The "low crossing", "cueva entrance" and points along the roads were suggested as section-valve and gauge sites by residents <a class="c" data-r="S23">S23</a>.</p>
+<h2>Wellhead plumbing</h2>
+<p>The wellhead manifold is 1½" corroded galvanized iron, exposed to sun, with a ½" PVC pressure-sensing line that loops up and into the shed, a likely air trap <a class="c" data-r="S7">S7</a>. The visiting technician recommended rebuilding it in proper materials. Caution recorded on 1 Dec: the manifold currently throttles the pump a little, so opening it up without changing the pump end pushes the 35G50 further out on its curve.</p>
+<div class="two"><figure><img src="img/wellhead-work.jpg" alt="Wellhead with technician" loading="lazy"><figcaption>Wellhead during the check valve work, 2 Dec <a class="c" data-r="S10">S10</a>.</figcaption></figure><figure><img src="img/valve-new-installed.jpg" alt="New bronze check valve" loading="lazy"><figcaption>New 2" bronze swing check valve fitted on the corroded line, 2 Dec <a class="c" data-r="S10">S10</a>.</figcaption></figure></div>
+<h2>Water treatment</h2>
+<p>Sodium hypochlorite is dosed at the pump house and the container hangs outside the shed in the sun, which degrades it <a class="c" data-r="S7">S7</a>. A chlorine test was reported as failing on 1 Dec and the Ministry of Health was to be involved <a class="c" data-r="S8">S8</a>.</p>
+</article>
+
+<!-- ============ WELL ============ -->
+<article id="well">
+<h1>Well</h1>
+<p class="lede">A drilled well 25 m from the Super J&amp;J, tested for 72 hours in July 2025 by Biotrámite for the ASADA. The test is the only measured data on what the aquifer can give.</p>
+<div class="ib"><img src="img/pumping-test-cover.jpg" alt="" onerror="this.remove()"><h4>Pumping test, July 2025 <a class="c" data-r="S3">S3</a></h4><table>
+<tr><th>Report</th><td>BA-INF-25-0118, 15 Jul 2025</td></tr>
+<tr><th>Rate</th><td>5.2 L/s (18.7 m³/h) for 72 h</td></tr>
+<tr><th>Static level</th><td>4.2 m</td></tr>
+<tr><th>Pumping level</th><td>18.67 m at end</td></tr>
+<tr><th>Drawdown</th><td>14.47 m</td></tr>
+<tr><th>Transmissivity</th><td>10.89 m²/day</td></tr>
+<tr><th>Recovery</th><td>40% in 60 min</td></tr>
+<tr><th>Recommended</th><td>4.10 L/s (354.7 m³/day rate), ≥8 h rest daily</td></tr>
+<tr><th>Location</th><td>CRTM-05 328533 E / 1094253 N</td></tr>
+</table></div>
+<h2>Drawdown record</h2>
+<div class="fig" id="ch-well"><svg></svg></div>
+<p class="note">Pumping water level (m below ground) during the test, from the report's Cuadro 3. Data supplied to the geologist by the client.</p>
+<h2>Notes and questions</h2>
+<ul>
+<li>The level jumped from about 18.4 m to 23.3 m at hour 22 and back to 18.25 m at hour 53 at a nominally constant rate. Did the rate change, or did another pump run nearby?</li>
+<li>The recommended 4.1 L/s equals 5.2 × 14.47 ÷ 18.3, so it is not an independent result; what the test shows is that the well held 5.2 L/s for 72 hours. A question for the geologist, not a correction.</li>
+<li>Frank reported a well depth of 18 m and water at 3 m (27 Nov) <a class="c" data-r="S5">S5</a>, but the test recorded levels down to 23.45 m, so the well is deeper than 18 m. The pump setting depth is still unknown. An earlier claim of "pump set at 27 m" was dropped as inconsistent.</li>
+<li>Dry-season level is unknown. At 4.1 L/s for 16 hours the well gives about 236 m³/day.</li>
+<li>The new pump draws about 3.5 L/s, inside the recommendation, but runs nearly 24 h with no rest.</li>
+<li>A second well 140 m away in the same low ground would likely draw on the same water.</li>
+</ul>
+</article>
+
+<!-- ============ PUMP ============ -->
+<article id="pump">
+<h1>Pump and motor</h1>
+<p class="lede">A 4" submersible: Pearl pump end on a Franklin Electric 5 HP single-phase motor. The pump end was changed from a 55G50 to a 35G50 around 24 Nov 2026 on the same motor.</p>
+<div class="ib"><img src="img/nameplates-old-new.jpg" alt="Old and new Pearl nameplates"><h4>Installed now</h4><table>
+<tr><th>Pump end</th><td>Pearl 4PWP 35G50, 22 stages, 35 GPM at 396 ft, Hmax 650 ft, 3450 RPM <a class="c" data-r="S4">S4</a></td></tr>
+<tr><th>Motor</th><td>Franklin Electric 4" high thrust, 5 HP / 3.7 kW, 230 V, 1-ph 3-wire, 60 Hz, part 224 7038 602G, date code 25G14 (Jul 2025), lightning arrestor <a class="c" data-r="S4">S4</a></td></tr>
+<tr><th>Control box</th><td>Franklin 2821138110, 5 HP, 27.5 A max</td></tr>
+<tr><th>Since</th><td>≈24 Nov 2026 <a class="c" data-r="S19">S19</a></td></tr>
+</table></div>
+<h2>History</h2>
+<div class="scroll"><table class="t stack"><thead><tr><th>Period</th><th>Pump end</th><th>Motor</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Earlier</td><td>Sterling (model not given)</td><td>?</td><td>Per Frank and a community member <a class="c" data-r="S5">S5</a></td></tr>
+<tr><td>May–Oct 2026</td><td>Pearl 4PWP 55G50, 15 stages, 55 GPM at 255 ft</td><td>Franklin 5 HP</td><td>Ran ≈23–24 h/day at ≈5.5 kW <a class="c" data-r="S1">S1</a></td></tr>
+<tr><td>≈24 Nov 2026 →</td><td>Pearl 4PWP 35G50</td><td>Franklin 5 HP (same, per James)</td><td>Emergency purchase <a class="c" data-r="S19">S19</a>. One team member understood both pump and motor were replaced <a class="c" data-r="S25">S25</a>; open point.</td></tr>
+</tbody></table></div>
+<p>Motors have been failing about every 3.5 months. It is the motor that fails, not the pump end, and a removed motor turns freely upright but stiffly on its side, which points at the radial bearings, lost fill fluid, heat or sand <a class="c" data-r="S25">S25</a>. Candidate causes discussed: low or unstable voltage (brownouts reset the controller), running at the end of the curve (upthrust), many starts, poor cooling, scale, sand, and dry running. None has been tested yet. Pearl lists a 3-year warranty on these pump ends.</p>
+<h2>Pump curves</h2>
+<div class="fig" id="ch-curve" style="min-height:340px"><svg></svg></div>
+<p class="note">Head against flow from Pearl's published 4PWP tables as read on 26 Nov <a class="c" data-r="S22">S22</a>. Vertical lines are the measured deliveries of the 35G50 at the tank. The 35G50's recommended range is 14–44 GPM; the 55G50's is 25–75 GPM. The fill test's 55 GPM (210 L/min) lies beyond the last published point (180 L/min at 50 m), which implies a total head of about 50 m or less, lower than the terrain-based ≈67 m. An outlet that was not fully shut, or a tank floor smaller than 9 × 6 m, would explain part of the gap.</p>
+<h2>How the operating point estimate moved</h2>
+<div class="scroll"><table class="t stack"><thead><tr><th>Date</th><th>Basis</th><th>Total head</th><th>35G50 flow</th></tr></thead><tbody>
+<tr><td>26 Nov</td><td>"70 m lift" from the group</td><td class="n">75–80 m</td><td class="n">≈43 GPM</td></tr>
+<tr><td>30 Nov</td><td>Terrain data, then tank GPS 70 m asl, well 15 m</td><td class="n">≈71 m</td><td class="n">≈44 GPM</td></tr>
+<tr><td>30 Nov</td><td>Pumping test drawdown added</td><td class="n">≈90 m</td><td class="n">≈41 GPM</td></tr>
+<tr><td>2 Dec</td><td>Gauge 150 psi taken at face value</td><td class="n">135–165 m</td><td class="n">25–33 GPM</td></tr>
+<tr><td>5 Dec</td><td>Pail test 46 GPM, energy, terrain; gauge judged stuck <a class="c" data-r="S20">S20</a></td><td class="n">≈67 m (60–74)</td><td class="n">46 GPM</td></tr>
+<tr><td>6 Dec</td><td>Fill test 12.6 m³/h</td><td class="n">≈50 m or less</td><td class="n">55 GPM</td></tr>
+</tbody></table></div>
+<p>The old 55G50 at the same head is estimated at 60–70 GPM (14–16 m³/h), from typical curves, not measured.</p>
+<h2>Check valves</h2>
+<p>There is a check valve at or below the pump that keeps the column full near the pump, and a second at the wellhead on the line to the tank <a class="c" data-r="S10">S10</a>. The wellhead valve's plastic disc had come loose and sat crooked, partly blocking flow; it was replaced on 2 Dec with a 2" bronze swing check. The 500 m rising main holds about 2.3 m³, so drain-back through a failed valve costs at most ≈15 minutes of pumping per stop.</p>
+<div class="gal">
+<figure><img src="img/valve-old-disc.jpg" alt="Old check valve with loose disc" loading="lazy"><figcaption>Old wellhead check valve, disc loose, 2 Dec</figcaption></figure>
+<figure><img src="img/pump-35g50.jpg" alt="Pearl 35G50 nameplate" loading="lazy"><figcaption>Pearl 35G50, the pump end now in the well</figcaption></figure>
+<figure><img src="img/motor-franklin.jpg" alt="Franklin motor" loading="lazy"><figcaption>Franklin 5 HP motor, "equipped with lightning arrestor"</figcaption></figure>
+<figure><img src="img/motor-box-label.jpg" alt="Motor box label" loading="lazy"><figcaption>Motor box: 5 HP, 3.7 kW, 230 V 1-ph, date code 25G14</figcaption></figure>
+<figure><img src="img/pump-top.jpg" alt="Pump discharge head" loading="lazy"><figcaption>Pump end discharge head</figcaption></figure>
+<figure><img src="img/motor-serial.jpg" alt="Engraved serial" loading="lazy"><figcaption>Engraved serial on the shell</figcaption></figure>
+</div>
+</article>
+
+<!-- ============ CONTROLS ============ -->
+<article id="controls">
+<h1>Pump house controls</h1>
+<p class="lede">Two separate boxes: the Franklin motor control box (capacitors, relay, overload) and a red-backed panel holding a Siemens LOGO! 8 controller that decides when the pump runs.</p>
+<div class="ib"><img src="img/panel-logo.jpg" alt="Panel with Siemens LOGO"><h4>Controller</h4><table>
+<tr><th>Model</th><td>Siemens LOGO! 8 12/24RCE, 6ED1052-1MD08-0BA2 (last digit "pretty sure"), firmware 8.4 <a class="c" data-r="S4">S4</a></td></tr>
+<tr><th>Network</th><td>Ethernet port "X1 P1 (LAN)"; factory IP 192.168.0.3 (unconfirmed)</td></tr>
+<tr><th>Panel</th><td>Schneider contactor + thermal overload, 60 A breaker, M-F-A selector, lamps: operation, fault, low level, "conteo por presión"</td></tr>
+<tr><th>Inputs</th><td>Wire labelled "switch de presión"; low-level input</td></tr>
+<tr><th>Programmer</th><td>Third party; program may be password-protected</td></tr>
+</table></div>
+<h2>Behaviour</h2>
+<ul>
+<li><b>Brownout restart:</b> after a power dip the controller resets and waits about 30 minutes before the pump can start; a second dip restarts the wait <a class="c" data-r="S9">S9</a>. Six dips in a night could cost three hours of pumping. A wait of 3–5 minutes would do the protective job.</li>
+<li><b>Pressure logic:</b> "conteo por presión" is start/stop logic on a pressure signal from a ½" line off the wellhead tee. The technician saw it fail to start the pump and suspects trapped air delaying the signal <a class="c" data-r="S7">S7</a>.</li>
+<li><b>Relay protection</b> was being installed on 2 Dec to stop relay resets <a class="c" data-r="S10">S10</a>.</li>
+<li>Missing as far as photos show: voltage monitor and surge protector at the panel. Spare Franklin capacitors sit on top of the panel <a class="c" data-r="S4">S4</a>.</li>
+</ul>
+<h2>Getting it online</h2>
+<p>Plan: an LTE router in the pump house, a Raspberry Pi that reads the LOGO every 5 s over Modbus TCP or S7 and buffers to disk, and a dashboard on James's server; the LOGO is never exposed to the internet. Software v0.1 is written and tested against a simulator <a href="#projects">(see Projects)</a>. It needs the program file, password and I/O list from the programmer; a program download puts the LOGO in STOP. LOGO!Soft Comfort costs roughly $150–250; python-snap7 can read live values for free.</p>
+<p><b>No LTE router has been bought yet (6 Dec); the team is still sourcing one.</b> Routers considered: TP-Link TL-WR841N (WISP, ≈₡8,500), TL-MR6400 (4G SIM), CPE210 pointed at a neighbour's Wi-Fi, Teltonika RUT200 (LATAM variant covers Costa Rica LTE bands 3 and 7), and a Mercusys MT110 pocket hotspot (Wi-Fi only, battery) <a class="c" data-r="E15">E15</a>.</p>
+<div class="gal">
+<figure><img src="img/control-box.jpg" alt="Franklin control box" loading="lazy"><figcaption>Franklin control box 2821138110, 27.5 A max</figcaption></figure>
+<figure><img src="img/panel-open.jpg" alt="Panel open" loading="lazy"><figcaption>Control panel open, LOGO top right</figcaption></figure>
+<figure><img src="img/panel-front.jpg" alt="Panel front with lamps" loading="lazy"><figcaption>Panel front: lamps and M-F-A selector</figcaption></figure>
+<figure><img src="img/pumphouse-wall.jpg" alt="Pump house wall" loading="lazy"><figcaption>Pump house wall: breaker box, panel, gauge line</figcaption></figure>
+<figure><img src="img/capacitors.jpg" alt="Capacitors" loading="lazy"><figcaption>Franklin capacitors on top of the panel</figcaption></figure>
+<figure><img src="img/breakers.jpg" alt="Breakers" loading="lazy"><figcaption>Breakers</figcaption></figure>
+<figure><img src="img/router-mt110.jpg" alt="Mercusys MT110" loading="lazy"><figcaption>Mercusys MT110 4G hotspot, one option photographed on 4 Dec (not bought)</figcaption></figure>
+<figure><img src="img/wellhead-gauge.jpg" alt="Wellhead gauge reading about 150 psi" loading="lazy"><figcaption>Wellhead gauge at ≈150 psi, 2 Dec. Judged unreliable.</figcaption></figure>
+</div>
+</article>
+
+<!-- ============ TANK ============ -->
+<article id="tank">
+<h1>Town tank</h1>
+<p class="lede">A rectangular concrete tank on the hill behind the hardware store, about 9 × 6 m in plan and 2.25 m deep, holding about 122 m³ when full. The site has no power or Wi-Fi.</p>
+<div class="ib"><h4>Tank</h4><table>
+<tr><th>Plan</th><td>9.0 × 6.0 m (54 m² water surface) <a class="c" data-r="S12">S12</a>; inside or outside not confirmed</td></tr>
+<tr><th>Full depth</th><td>225 cm <span class="tag m">measured</span> <a class="c" data-r="S15">S15</a> (drawing said 2.5 m)</td></tr>
+<tr><th>Volume</th><td>≈122 m³ at 2.25 m; 0.54 m³ per cm</td></tr>
+<tr><th>Commonly quoted</th><td>100 m³ <span class="tag x">doubtful</span></td></tr>
+<tr><th>Elevation</th><td>62 m (terrain) to 70 m (GPS) above sea level</td></tr>
+<tr><th>Outlet</th><td>4" gravity line</td></tr>
+</table></div>
+<h2>Fill test, 5 Dec 2026</h2>
+<p>Pump on, tank outlet closed: level rose from 40 cm at 12 PM to 133 cm at 4 PM <span class="tag m">measured</span> <a class="c" data-r="S15">S15</a>. That is 93 cm × 54 m² = 50 m³ in 4 h = <b>12.6 m³/h (55 GPM)</b>. If the outlet leaked at all, true pump flow is higher; if the 9 × 6 m is outside dimension (20 cm walls → 8.6 × 5.6 m), flow is about 11% lower. From empty to full takes about 9.7 h at this rate. The team's earlier "fills in about 11 hours" fits <a class="c" data-r="S19">S19</a>.</p>
+<div class="kpis"><div class="kpi"><b>40 cm</b><span>level at noon, 5 Dec</span></div><div class="kpi"><b>+93 cm</b><span>in 4 h, outlet shut</span></div><div class="kpi"><b>12.6 m³/h</b><span>pump delivery</span></div><div class="kpi"><b>9.7 h</b><span>empty to full</span></div></div>
+<div class="two">
+<figure><img src="img/filltest-note.jpg" alt="Handwritten fill test note" loading="lazy"><figcaption>The team's note: "Tanque 225 cm, @12 pm 40 cm, @4 133 cm, +93 cm in 4 hrs, 5 Dic" <a class="c" data-r="S15">S15</a>.</figcaption></figure>
+<div><figure><img src="img/tank-drawing.jpg" alt="Tank plan and section drawing" loading="lazy"><figcaption>Plan and section drawing shared 4 Dec: 9.00 × 6.00 m, water surface 54 m², 2.50 m <a class="c" data-r="S12">S12</a>.</figcaption></figure>
+<figure><img src="img/tank-capacity-chart.jpg" alt="Capacity by water height chart" loading="lazy"><figcaption>The team's capacity chart by water height (27 m³ per 0.5 m; 135 m³ at 2.5 m) <a class="c" data-r="S12">S12</a>.</figcaption></figure></div>
+</div>
+<h2>Planned instruments</h2>
+<p>An Arad Octave ultrasonic meter (likely DN80, PN16, face-to-face 225 mm) for the tank outlet. Battery powered (two lithium D cells, up to 15 years), pulse, 4–20 mA, Modbus and M-Bus outputs. It needs a full pipe, a low mounting point and 0.5–0.7 bar back pressure downstream, so it goes some metres below the tank with the sector valve after it <a class="c" data-r="S11">S11</a> <a class="c" data-r="E14">E14</a>. A tank level sensor and a solar LTE LoRaWAN gateway are part of the leak-detection design.</p>
+<div class="two"><figure><img src="img/octave-1.jpg" alt="Octave meter" loading="lazy"><figcaption>The Octave meter, 3 Dec.</figcaption></figure><figure><img src="img/octave-label.jpg" alt="Octave label" loading="lazy"><figcaption>Its register and label.</figcaption></figure></div>
+</article>
+
+<!-- ============ ENERGY ============ -->
+<article id="energy">
+<h1>Electricity</h1>
+<p class="lede">The pump house has its own ICE meter (589774, NISE 440541) feeding the pump, lights and panel. Because the pump is almost the whole load, energy is a proxy for run hours.</p>
+<div class="ib"><h4>Meter</h4><table>
+<tr><th>Type</th><td>GE I-70-S, Kh 3.6 Wh/rev, 5-digit register (rolled past 100,000 around 16 Nov)</td></tr>
+<tr><th>Account</th><td>Asociación de Desarrollo Integral de Sámara de Nicoya <a class="c" data-r="S1">S1</a></td></tr>
+<tr><th>Old pump</th><td>≈5.5 kW, the motor's max-load draw</td></tr>
+<tr><th>New pump</th><td>≈5.1 kWh per running hour (4.7–5.5), or 5.4–5.9 kW from 5 Dec photos</td></tr>
+</table></div>
+<h2>Monthly readings</h2>
+<div class="fig" id="ch-kwh" style="min-height:240px"><svg></svg></div>
+<div class="scroll"><table class="t"><thead><tr><th>Period</th><th class="n">kWh</th><th class="n">Days</th><th class="n">kWh/day</th></tr></thead><tbody>
+<tr><td>10 May – 10 Jun</td><td class="n">4,059</td><td class="n">31</td><td class="n">131</td></tr>
+<tr><td>10 Jun – 16 Jun</td><td class="n">762</td><td class="n">6</td><td class="n">127</td></tr>
+<tr><td>16 Jun – 16 Jul</td><td class="n">3,959</td><td class="n">30</td><td class="n">132</td></tr>
+<tr><td>16 Jul – 16 Aug</td><td class="n">4,035</td><td class="n">31</td><td class="n">130</td></tr>
+<tr><td>16 Aug – 16 Sep</td><td class="n">4,200</td><td class="n">31</td><td class="n">135</td></tr>
+<tr><td>16 Sep – 5 Dec (mixed pumps, downtime)</td><td class="n">10,175</td><td class="n">80</td><td class="n">127</td></tr>
+</tbody></table></div>
+<p class="note">Bills written on the sheet (colones): 16 Apr–16 May 365,875; July 386,865; 16 Jul–16 Aug 427,955; 16 Aug–16 Sep 425,905; October 409,810; November 415,665 <a class="c" data-r="S1">S1</a>.</p>
+<h2>Daily photo readings, December</h2>
+<div class="scroll"><table class="t stack"><thead><tr><th>Time (CR)</th><th class="n">Register</th><th class="n">kWh since last</th><th class="n">Average kW</th></tr></thead><tbody>
+<tr><td>5 Dec 9:54 AM</td><td class="n">102,081</td><td></td><td></td></tr>
+<tr><td>5 Dec ≈5:20 PM (time unconfirmed)</td><td class="n">102,125</td><td class="n">44</td><td class="n">≈5.9</td></tr>
+<tr><td>5 Dec 10 PM</td><td class="n">102,150</td><td class="n">25</td><td class="n">≈5.4</td></tr>
+</tbody></table></div>
+<div class="gal"><figure><img src="img/meter-02081.jpg" alt="Meter 02081" loading="lazy"><figcaption>02081, 5 Dec 9:54 AM</figcaption></figure><figure><img src="img/meter-02125.jpg" alt="Meter 02125" loading="lazy"><figcaption>02125, 5 Dec ≈5:20 PM</figcaption></figure><figure><img src="img/meter-02150.jpg" alt="Meter 02150" loading="lazy"><figcaption>02150, 5 Dec 10 PM</figcaption></figure></div>
+<h2>Turning kWh into run hours</h2>
+<p>Hours per day ≈ (daily kWh − 1) ÷ 5.1 <a class="c" data-r="S20">S20</a>. About 120 kWh or more means it hardly stopped; above ≈137 means the motor is over its 5.5 kW max-load input or something else is on the meter. Disk timing pins the power: with the pump on, kW = 129.6 ÷ seconds for 10 turns (≈25 s at 5.1 kW); with it off, kW = 12.96 ÷ seconds for one turn.</p>
+<h2>Solar</h2>
+<p>A local installer bid (2 Dec) $9,932 for a 6 kW inverter, 16 kWh battery and 10 × 620 W panels, plus $1,357 for a ground mount, sized for 6–8 h of pumping (≈28 kWh/day), about a fifth of present use <a class="c" data-r="S24">S24</a>. A 7 HP option adds ≈$2,000. The project's view: fix losses first, store water rather than electricity, and use a small battery for ride-through of power dips. A VFD would need a three-phase motor (fed from single-phase grid via the drive), cuts inrush from ≈5× to ≈1× running current, and Franklin's Fhoton SolarPAK 35FDSP-5HP (≈$11,500 before panels) is the closest packaged match.</p>
+</article>
+
+<!-- ============ BILLING ============ -->
+<article id="billing">
+<h1>Billed water</h1>
+<p class="lede">Monthly totals from the ASADA billing register for May to October 2026, compiled by René Spiess on 26 Nov <a class="c" data-r="S2">S2</a>. Raw trend first; interpretation is on the water balance page.</p>
+<div class="fig" id="ch-bill" style="min-height:240px"><svg></svg></div>
+<div class="scroll"><table class="t"><thead><tr><th>Month</th><th class="n">m³ billed</th><th class="n">m³/day</th><th class="n">Connections with use</th></tr></thead><tbody>
+<tr><td>May 2026</td><td class="n">4,377</td><td class="n">141</td><td class="n">160</td></tr>
+<tr><td>Jun 2026</td><td class="n">2,848</td><td class="n">92</td><td class="n">153</td></tr>
+<tr><td>Jul 2026</td><td class="n">4,015</td><td class="n">130</td><td class="n">157</td></tr>
+<tr><td>Aug 2026</td><td class="n">2,685</td><td class="n">87</td><td class="n">148</td></tr>
+<tr><td>Sep 2026</td><td class="n">3,321</td><td class="n">107</td><td class="n">146</td></tr>
+<tr><td>Oct 2026</td><td class="n">3,602</td><td class="n">116</td><td class="n">145</td></tr>
+<tr><th>Average</th><th class="n">3,475</th><th class="n">112</th><th class="n">152</th></tr>
+</tbody></table></div>
+<h2>Patterns</h2>
+<ul>
+<li>Electricity moved about 3% month to month while billed water swung 25–35%, alternating high and low. That looks more like uneven reading dates than real changes; averages remove it.</li>
+<li>239 connections; about 152 show use in a month; 40 show zero in all six months.</li>
+<li>The ten largest users take about 20% of billed water, the twenty largest about 32%. 9 connection-months are above 100 m³ and 49 between 50 and 100 m³.</li>
+<li>Average household use is about 0.74 m³/day. Pool fills are visible as single-month spikes; 40 pools topped up 1,500 L a week would be ≈8.6 m³/day.</li>
+<li>Some readings are clearly wrong (two connections would have produced an ₡11 million bill) <a class="c" data-r="S6">S6</a>.</li>
+<li>No December-to-April (dry, high season) data yet; expect it higher than May.</li>
+</ul>
+<h2>René's review, 3 Dec</h2>
+<p>Twenty connections flagged with unusual use: 6 possible active leaks (high and steady or rising), 3 meters to check (jumps then zero), 11 single spikes, often a pool. The ASADA will call each customer and asks households to close all taps and watch the meter <a class="c" data-r="S16">S16</a>.</p>
+</article>
+
+<!-- ============ BALANCE ============ -->
+<article id="balance">
+<h1>Water balance and losses</h1>
+<p class="lede">With no bulk meters yet, the balance is built from electricity, the measured pump flow and the bills. The loss estimate has moved as measurements replaced assumptions.</p>
+<div class="kpis"><div class="kpi"><b>≈300 m³/d</b><span>new pump, nonstop</span></div><div class="kpi"><b>112 m³/d</b><span>billed, May–Oct</span></div><div class="kpi" style="border-color:var(--org)"><b>190–250 m³/d</b><span>lost or unbilled, est.</span></div><div class="kpi"><b>≈2/3</b><span>share of pumped water</span></div></div>
+<h2>Loss sizing, 6 Dec</h2>
+<p>With the old pump, the town had water without interruptions; with the new pump, service went to shifts <a class="c" data-r="S19">S19</a>. So total demand (use plus losses) lies between what the new pump can give running nonstop, 12.6 m³/h × 24 ≈ 300 m³/day (≈265 if the tank is smaller inside), and what the old pump gave running 23–24 h, ≈330–380 m³/day (curve estimate) <a class="c" data-r="S21">S21</a>. Subtracting 112 billed leaves ≈190–250 m³/day, or ≈8–10 m³/h (35–45 GPM) continuous. That is the size of a broken main or several large leaks. A night tank drop of 15–20 cm/h with the pump off would confirm it.</p>
+<h2>How the estimate moved</h2>
+<div class="scroll"><table class="t stack"><thead><tr><th>Date</th><th>Basis</th><th>Billed share of pumped</th><th>Loss</th></tr></thead><tbody>
+<tr><td>2 Dec</td><td>Assumed ≈2 m³/kWh × 131 kWh/day</td><td class="n">40–50%</td><td class="n">≈150 m³/d</td></tr>
+<tr><td>2 Dec</td><td>Old 55G50 curve, ≈2.4 m³/kWh</td><td class="n">35–40%</td><td class="n">≈200 m³/d</td></tr>
+<tr><td>2 Dec</td><td>150 psi gauge taken at face value</td><td class="n">60–80%</td><td class="n">30–70 m³/d</td></tr>
+<tr><td>4 Dec</td><td>Village handout (6–7.5 m³/h pump)</td><td class="n">≈60–75%</td><td class="n">35–70 m³/d</td></tr>
+<tr><td>6 Dec</td><td>Fill test + service history</td><td class="n">≈1/3</td><td class="n">190–250 m³/d</td></tr>
+</tbody></table></div>
+<p class="note">The 4 Dec village handout still carries the smaller estimate and a 100 m³ tank.</p>
+<h2>In context</h2>
+<p>Non-revenue water averages about 35% in developing countries <a class="c" data-r="E1">E1</a>. Costa Rican reporting puts it around 50–56% nationally and up to 74% in some regions <a class="c" data-r="E2">E2</a> <a class="c" data-r="E3">E3</a> <a class="c" data-r="E4">E4</a> <a class="c" data-r="E5">E5</a>. Esterones at about two thirds is high even by that measure. The standard method is the IWA/AWWA water balance with minimum night flow analysis <a class="c" data-r="E8">E8</a> <a class="c" data-r="E9">E9</a> <a class="c" data-r="E10">E10</a>.</p>
+<p>A small continuous leak matters: 1 L in 30 s is ≈2.9 m³/day, what about four homes use. Opening every house tank at once after an outage empties the town tank in about 3.5 hours; filling slowly (1 L in about 35 s, inlet ¼ open) lets everyone recover.</p>
+</article>
+
+<!-- ============ PROJECTS ============ -->
+<article id="projects">
+<h1>Projects and designs</h1>
+<p class="lede">Work under way or designed to measure the system and find leaks. None of the hardware below is installed yet.</p>
+<h2>Bulk meters</h2>
+<p>Two meters, one after the pump and one at the tank outlet, are the single best investment; the ASADA plans both <a class="c" data-r="S16">S16</a>. One Arad Octave is in hand <a href="#tank">(see Town tank)</a>.</p>
+<h2>Pump telemetry, v0.1 (5 Dec)</h2>
+<p>Raspberry Pi poller reads LOGO inputs, outputs and flags every 5 s; disk queue survives LTE outages; FastAPI + SQLite dashboard on James's server via Docker and Caddy. Gives run times, starts per day, night running and restarts after power cuts; a current clamp, pressure sensor and the Octave pulse would add more. Files: <code>pump-telemetry/</code>. <a href="pages/pump-dashboard-demo/">Live demo on simulated data</a>.</p>
+<h2>Leak-detection sensor network, v0.1 (3 Dec)</h2>
+<p>LoRaWAN pressure nodes (Heltec V3 ESP32 + ADS1115 + 0–16 bar transducer, GPS timing for 2 kHz transient mode), home-hosted RAK7268V2 gateways, a solar RAK7267 LTE gateway at the tank, ChirpStack server, and an EPANET/WNTR model that compares night pressures with the model to localize leaks <a class="c" data-r="E11">E11</a> <a class="c" data-r="E12">E12</a>. Lean start ≈$1,090; full phase 1 ≈$2,860 before import. No custom PCB needed. Files: <code>leak-detection/</code>. <a href="pages/leak-simulation/">Leak simulation</a>.</p>
+<h2>"Oído" acoustic leak detector, v0.1 (3 Dec)</h2>
+<p>An open-source functional equivalent of the Sewerin AQUAPHON A 200: SM-24 geophone ground mic tuned for PVC leak noise (30–300 Hz), Heltec V3, WM8960 codec, INA828 front end, memory LCD, GNSS and SD logging. ≈$520–630 a kit. Licence not decided. Files: <code>acoustic-leak-detector/</code>. <a href="pages/oido/">Summary page</a>.</p>
+<h2>Flow restrictors for house tanks</h2>
+<p>Fixed flow-control valves (for example Dole GA.50, 0.5 GPM, ⅜" FPT) are used in New Zealand "restricted supply" schemes to share water fairly. The ASADA has so far asked for manual slow filling instead.</p>
+<h2>Recommendations on record (30 Nov design report)</h2>
+<ul><li>Spring check valve at the pump outlet; rebuilt wellhead manifold with throttling valve, gauge, transducer on a short bleedable line.</li><li>Bulk meters at pump outlet, tank outlet and the start of each branch; section valves with gauges.</li><li>Voltage monitor, surge protection and power ride-through for the controller.</li><li>Pump end matched to the head (55G50 class) once the losses are under control; give the well ≈8 h rest.</li><li>Air valves at high points; controlled restart after outages.</li></ul>
+</article>
+
+<!-- ============ DOCUMENTS ============ -->
+<article id="documents">
+<h1>Documents and handouts</h1>
+<h2>Pages and artifacts</h2>
+<div class="scroll"><table class="t stack"><thead><tr><th>Title</th><th>Made</th><th>What</th></tr></thead><tbody>
+<tr><td><a href="pages/why-tank-runs-dry/">Finding out why the tank runs dry</a></td><td>2 Dec</td><td>EN/ES fishbone and six tests; assumes ≈75 m head</td></tr>
+<tr><td><a href="pages/village-handout/">Agua del tanque: qué pasa</a></td><td>4 Dec</td><td>Village handout, why the tank runs dry</td></tr>
+<tr><td><a href="pages/fill-slowly/">Llene su tanque despacio</a></td><td>4 Dec</td><td>Village handout, fill your tank slowly</td></tr>
+<tr><td><a href="#energy">New pump: run hours from the electric meter</a></td><td>5 Dec</td><td>kWh to hours table and method</td></tr>
+<tr><td><a href="pages/pump-dashboard-demo/">Pump house live demo</a></td><td>5 Dec</td><td>Telemetry dashboard on simulated data</td></tr>
+<tr><td><a href="pages/leak-simulation/">Esterones Leak Simulation</a></td><td>3 Dec</td><td>Synthetic-network leak localization</td></tr>
+<tr><td><a href="pages/oido/">Oído leak detector</a></td><td>3 Dec</td><td>Acoustic detector design</td></tr>
+<tr><td><a href="#controls">Getting the Siemens LOGO! online</a></td><td>1 Dec</td><td>Plan for Tracey; manual PDFs EN/ES</td></tr>
+</tbody></table></div>
+<p>Earlier community pages in the <code>JAFairweather/asada-tech</code> repo (PR #1, #2), meant for nave.pub: <b>/bomba</b> (pump curve explainer and failure modes), <b>/sistema</b> (pressure by house height on the three branches), <b>/nuestra-agua</b> (seven-step gravity-feed story), <b>/arranque</b> (restarting the network, house tanks), <b>/OurWaterJourney</b> (annotated 3D film, four languages, 124 narration clips). Also an engineering report "Esterones Water System – Assessment and Design Recommendations" (30 Nov, EN/ES) and a circuit-analogy model.</p>
+<h2>Files in the project</h2>
+<ul><li><code>troubleshooting/</code>: tank-runs-dry guide PDFs (EN, ES); village handout PDFs and PNGs</li><li><code>tank-placement/</code>: fill-your-tank-slowly PDFs and PNGs</li><li><code>knowledge/claude/</code>: billed water vs electricity; meter readings</li><li><code>pump-run-hours/calc.py</code>, <code>pump-telemetry/</code>, <code>leak-detection/</code>, <code>acoustic-leak-detector/</code></li></ul>
+<div class="two"><figure><img src="img/why-the-tank-runs-dry-en.jpg" alt="Village handout" loading="lazy"><figcaption>Village handout, why the tank runs dry (EN), 4 Dec. Uses the older, smaller loss estimate.</figcaption></figure><figure><img src="img/fill-your-tank-slowly-EN.jpg" alt="Fill slowly handout" loading="lazy" style="max-width:320px"><figcaption>Please fill your tank slowly (EN), 4 Dec.</figcaption></figure></div>
+</article>
+
+<!-- ============ GALLERY ============ -->
+<article id="gallery">
+<h1>Photo gallery</h1>
+<p class="lede">Every photo in the wiki. Tap to enlarge.</p>
+<div class="gal" id="allg"></div>
+</article>
+
+<!-- ============ PEOPLE ============ -->
+<article id="people">
+<h1>People and roles</h1>
+<p class="lede">Who has supplied information or done work, by role. Listed to credit and to know whom to ask.</p>
+<div class="scroll"><table class="t stack"><thead><tr><th>Person</th><th>Role</th><th>Contributed</th></tr></thead><tbody>
+<tr><td>Davina</td><td>ASADA president</td><td>Field reports, voice notes, meter photos, coordination</td></tr>
+<tr><td>René Spiess</td><td>ASADA billing and analysis</td><td>Billing register, the 20-connection review, infographic</td></tr>
+<tr><td>Frank</td><td>ASADA technical</td><td>Pipe length, well depth, site visit with technician</td></tr>
+<tr><td>Luis Ángel</td><td>Technician (fontanero)</td><td>Valve operation, field measurements</td></tr>
+<tr><td>Santos</td><td>Contractor</td><td>Pump work and parts</td></tr>
+<tr><td>Zach</td><td>Volunteer</td><td>Nameplate and panel photos</td></tr>
+<tr><td>Tracey</td><td>Volunteer, IT</td><td>Controller connection and router setup</td></tr>
+<tr><td>Matt</td><td>Volunteer</td><td>Router sourcing in Nicoya, Wi-Fi scouting</td></tr>
+<tr><td>James Fairweather</td><td>Volunteer engineer (remote)</td><td>Analysis, hypotheses, coordination</td></tr>
+<tr><td>Visiting technician</td><td>Plumbing specialist</td><td>30 Nov site observations</td></tr>
+<tr><td>Biotrámite (M. Gutiérrez Rojas, geologist)</td><td>Consultant</td><td>July 2025 pumping test</td></tr>
+<tr><td>Liga de Agua engineers</td><td>Advisors</td><td>Pump selection review</td></tr>
+</tbody></table></div>
+</article>
+
+<!-- ============ REFERENCES ============ -->
+<article id="references">
+<h1>Sources and reading</h1>
+<p class="lede">Project sources (S) and outside reading (E). Dates are when the information reached the project.</p>
+<h2>Project sources</h2>
+<ol class="refs" id="refS"></ol>
+<h2>Further reading on leaky water systems</h2>
+<ol class="refs" id="refE"></ol>
+</article>
+</main>
+</div>
+<div id="lb"><img alt=""></div>
+<script>
+{
+const S={
+S1:'ICE pump-house meter sheet "lecturas del medidor.pdf", May–Sep 2026 readings and bill amounts; shared by James 2 Dec. Measured.',
+S2:'ASADA Esterones billing register "REGISTROS.pdf", May–Oct 2026, compiled by René Spiess, 26 Nov. Measured (bills); household data not reproduced.',
+S3:'Biotrámite, "Análisis de la prueba de bombeo del pozo ubicado en Esterones de Sámara", BA-INF-25-0118, 15 Jul 2025 (geologist Mirna Gutiérrez Rojas). Measured; data supplied by the client.',
+S4:'Nameplate, motor box and panel photos taken by Zach, shared 30 Nov–1 Dec (original chat "E-GS 55GS vs 65GS power").',
+S5:'Frank\'s answers to James\'s questions, 27 Nov: rising main 500 m, well 18 m, water at 3 m, altitude by GPS, earlier pump a Sterling. Reported.',
+S6:'Community WhatsApp messages, 26 Nov (incl. René and others): fill "8–9 h" estimate, 3" rising main per Heber, 4" tank outlet, street lines ≤2", bad readings on two connections. Reported.',
+S7:'Visiting plumbing technician\'s written observations after touring the site with Frank, shared 30 Nov/1 Dec. Reported.',
+S8:'ASADA president\'s 18 voice notes, 1 Dec, summarized in the original chat. Reported.',
+S9:'Team report relayed by James, 1 Dec: controller resets on brownout and waits ≈30 min. Reported, not timed.',
+S10:'Site work and readings relayed live by James, 2 Dec: check valve replacement, lower check valve, 66 GPM free discharge, ≈150 psi gauge, pail tests. Measured by the team; gauge doubtful.',
+S11:'Octave meter photos, 3 Dec; size reconstructed from the photos (DN80 ≈70% confidence).',
+S12:'Tank plan/section drawing and capacity chart shared by James, 4 Dec; 4 Dec handouts.',
+S13:'ASADA president\'s voice notes, 4 Dec: leak found in a ditch, spraying fitting, Monday installation. Reported.',
+S14:'Electric meter photos, 5 Dec (9:54 AM, ≈5:20 PM, 10 PM CR) from Davina and the team. Measured register; times partly unconfirmed.',
+S15:'Team\'s handwritten fill-test note, 5 Dec: tank 225 cm deep, 40 cm at 12 PM, 133 cm at 4 PM, outlet shut. Measured.',
+S16:'ASADA infographic "¿Dónde se va el agua?" (René\'s analysis 3 Dec), shared 6 Dec.',
+S17:'James Fairweather, "Hypothesis for Water Issues.xlsx", 6 Dec.',
+S18:'Positions placed by James on a terrain map, 30 Nov; elevations from public satellite terrain data and OpenStreetMap; tank GPS reading 70 m asl. Estimated.',
+S19:'James Fairweather, statements in the project, 2–6 Dec: swap date ≈24 Nov, same Franklin motor, "fills in ≈11 h" (team), tank site has no power/Wi-Fi, service went to shifts.',
+S20:'Run-hours analysis "New pump: run hours from the electric meter", 5 Dec. Estimated.',
+S21:'Loss sizing in the project chat, 6 Dec. Estimated.',
+S22:'Pearl Water 4PWP performance tables for 55G50 and 35G50, read 26 Nov.',
+S23:'Message from a high-elevation household in Alto, 30 Nov: no water into their tank for over a week; suggestions for section valves with gauges and slow reopening. Reported.',
+S24:'Solar installer\'s bid relayed by James, 2 Dec.',
+S25:'Team and community comments, 26–29 Nov: motors last ≈3.5 months, motor not pump end fails, stiff when horizontal, emergency Sunday purchase; Zach\'s note that motor and pump were both replaced. Reported.',
+S26:'René\'s message, 28 Nov, on buying a pump end alone for the existing motor.'};
+const E={
+E1:['Kingdom, Liemberger & Marin (2006), The Challenge of Reducing Non-Revenue Water in Developing Countries, World Bank','https://openknowledge.worldbank.org/handle/10986/17238'],
+E2:['El Financiero: why AyA does not bill 50% of its water','https://www.elfinancierocr.com/economia-y-politica/por-que-el-aya-no-factura-el-50-del-agua-que/7AIS2GAHAZCKXKKOP6GNTFKULI/story/'],
+E3:['Observador: 56% of potable water in Costa Rica goes unbilled','https://observador.cr/alarmante-56-de-agua-potable-que-no-se-factura-en-costa-rica-pais-intenta-bajar-este-porcentaje-desde-1980/'],
+E4:['Delfino (2025, citing BCCR): unbilled water up to 74% in some regions','https://delfino.cr/2025/06/agua-potable-no-facturada-alcanza-hasta-un-74-en-algunas-regiones-del-pais'],
+E5:['CRHoy: 51 of every 100 litres lost to leaks','https://crhoy.com/nacionales/en-costa-rica-se-pierden-51-de-cada-100-litros-de-agua-por-las-fugas/'],
+E6:['UNDP: strengthening ASADAs in Costa Rica','https://www.undp.org/sites/g/files/zskgke326/files/migration/latinamerica/UNDP-RBLAC-FortalecimientoASADASCR.pdf'],
+E7:['ARESEP: report on ASADAs in the Río Frío basin','https://aresep.go.cr/wp-content/uploads/2022/09/INFORME_ASADAS_CUENCA_RIO_FRIO.pdf'],
+E8:['World Bank PPP: Basics in NRW and the water balance','https://ppp.worldbank.org/public-private-partnership/sites/ppp.worldbank.org/files/2022-03/1_Basics_in_NRW___Water_Balance.pdf'],
+E9:['WSUP (2017): A guide to non-revenue water reduction','https://www.pseau.org/outils/ouvrages/wsup_a_guide_to_non_revenue_water_reduction_how_to_limit_losses_strengthen_commercial_viability_and_improve_services_2017.pdf'],
+E10:['AWWA Free Water Audit Software (M36 method)','https://www.awwa.org/free-water-audit-software/'],
+E11:['US EPA: EPANET network modelling software','https://epa.gov/water-research/epanet'],
+E12:['USEPA WNTR: Water Network Tool for Resilience (Python)','https://github.com/USEPA/WNTR'],
+E13:['Franklin Electric AIM manual, submersible systems (2026, 60 Hz)','https://dwee.nebraska.gov/sites/default/files/water/2026_60Hz_AIM_Manual_Submersible_Systems.pdf'],
+E14:['Arad Octave installation manual','https://www.arad.co.il/wp-content/uploads/OCTAVE-Installation-Manuel-EN.pdf'],
+E15:['FrequencyCheck: Costa Rica mobile bands','https://www.frequencycheck.com/countries/costa-rica'],
+E16:['EU Water Framework: Good practices on leakage management (main report)','https://circabc.europa.eu/d/a/workspace/SpacesStore/1ddfba34-e1ce-4888-b031-6c559cb28e47/Good%20Practices%20on%20Leakage%20Management%20-%20Main%20Report_Final.pdf']};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('refS').innerHTML=Object.entries(S).map(([k,v])=>`<li id="ref-${k}"><b>${k}</b> ${esc(v)}</li>`).join('');
+document.getElementById('refE').innerHTML=Object.entries(E).map(([k,[t,u]])=>`<li id="ref-${k}"><b>${k}</b> <a href="${u}">${esc(t)}</a></li>`).join('');
+for(const a of document.querySelectorAll('a.c')){a.textContent=a.dataset.r;a.href='#references';a.title=(S[a.dataset.r]||(E[a.dataset.r]||[''])[0])}
+
+const arts=[...document.querySelectorAll('article')],links=[...document.querySelectorAll('nav a')];
+let pend=null;
+function route(){
+  const h=location.hash.slice(1),a=document.getElementById(h);
+  const id=a&&a.tagName==='ARTICLE'?h:(a?a.closest('article')?.id:'home')||'home';
+  arts.forEach(x=>x.classList.toggle('on',x.id===id));
+  links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+id));
+  document.getElementById('sr').classList.remove('on');
+  if(pend){const r=document.getElementById('ref-'+pend);pend=null;if(r){r.classList.add('hl');setTimeout(()=>r.scrollIntoView({block:'center'}),30);setTimeout(()=>r.classList.remove('hl'),2500)}}
+  else if(a&&a.tagName!=='ARTICLE')setTimeout(()=>a.scrollIntoView(),30);else setTimeout(()=>window.scrollTo(0,0),0);
+  draw();
+}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('a.c');if(c){pend=c.dataset.r;if(location.hash==='#references'){e.preventDefault();route()}}
+  const im=e.target.closest('.gal img,figure img');if(im&&!e.target.closest('a')){const lb=document.getElementById('lb');lb.querySelector('img').src=im.src;lb.classList.add('on')}
+});
+document.getElementById('lb').onclick=e=>e.currentTarget.classList.remove('on');
+addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lb').classList.remove('on')});
+addEventListener('hashchange',route);
+
+/* gallery of all figures */
+const seen=new Set();document.getElementById('allg').innerHTML=[...document.querySelectorAll('article:not(#gallery) figure')].filter(f=>{const s=f.querySelector('img')?.getAttribute('src');if(!s||seen.has(s))return false;seen.add(s);return true}).map(f=>`<figure><img src="${f.querySelector('img').getAttribute('src')}" alt="" loading="lazy"><figcaption>${esc(f.querySelector('figcaption')?.textContent||'')}</figcaption></figure>`).join('');
+
+/* search */
+const q=document.getElementById('q'),sr=document.getElementById('sr');
+q.addEventListener('input',()=>{const t=q.value.trim().toLowerCase();if(t.length<2){sr.classList.remove('on');return}
+  const hits=arts.filter(a=>a.id!=='gallery').map(a=>{const tx=a.textContent.replace(/\s+/g,' ');const i=tx.toLowerCase().indexOf(t);return i<0?null:{id:a.id,h:a.querySelector('h1').textContent,s:tx.slice(Math.max(0,i-60),i+90)}}).filter(Boolean);
+  sr.innerHTML=hits.length?'<b>Search results</b>'+hits.map(x=>`<a href="#${x.id}">${esc(x.h)}<small>…${esc(x.s)}…</small></a>`).join(''):'No pages mention that.';sr.classList.add('on')});
+
+/* charts */
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function bars(el,data,unit,ref){const s=el.querySelector('svg');const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const pl=40,pb=26,pt=22,mx=Math.max(...data.map(d=>d[1]))*1.15,bw=(W-pl)/data.length;
+  let o=`<text x="${pl}" y="14" fill="${css('--mute')}" font-size="13">${unit}</text>`;
+  for(let v=0;v<=mx;v+=mx>100?50:20){const y=H-pb-(H-pb-pt)*v/mx;o+=`<line x1="${pl}" x2="${W}" y1="${y}" y2="${y}" stroke="${css('--line')}"/><text x="${pl-6}" y="${y+4}" text-anchor="end" font-size="12" fill="${css('--mute')}">${v}</text>`}
+  data.forEach((d,i)=>{const h=(H-pb-pt)*d[1]/mx,x=pl+i*bw+bw*.18,y=H-pb-h;o+=`<rect x="${x}" y="${y}" width="${bw*.64}" height="${h}" rx="3" fill="${css('--blue')}"/><text x="${x+bw*.32}" y="${y-5}" text-anchor="middle" font-size="13" font-weight="600" fill="${css('--ink')}">${d[1]}</text><text x="${x+bw*.32}" y="${H-8}" text-anchor="middle" font-size="12.5" fill="${css('--mute')}">${W<420?d[0].slice(0,3):d[0]}</text>`});
+  s.innerHTML=o}
+function lines(el,series,o){const s=el.querySelector('svg');const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const pl=46,pr=14,pt=16,pb=40;const X=v=>pl+(W-pl-pr)*(v-o.x0)/(o.x1-o.x0),Y=v=>o.inv?pt+(H-pt-pb)*(v-o.y0)/(o.y1-o.y0):H-pb-(H-pb-pt)*(v-o.y0)/(o.y1-o.y0);
+  let g='';for(let v=o.y0;v<=o.y1;v+=o.ys){g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css('--line')}"/><text x="${pl-6}" y="${Y(v)+4}" font-size="12" text-anchor="end" fill="${css('--mute')}">${v}</text>`}
+  for(let v=o.x0;v<=o.x1;v+=o.xs){g+=`<text x="${X(v)}" y="${H-pb+16}" font-size="12" text-anchor="middle" fill="${css('--mute')}">${v}</text>`}
+  g+=`<text x="${(W+pl)/2}" y="${H-6}" font-size="13" text-anchor="middle" fill="${css('--mute')}">${o.xl}</text><text x="12" y="${(H-pb+pt)/2}" font-size="13" text-anchor="middle" fill="${css('--mute')}" transform="rotate(-90 12 ${(H-pb+pt)/2})">${o.yl}</text>`;
+  (o.vl||[]).forEach(([x,l,c])=>{g+=`<line x1="${X(x)}" x2="${X(x)}" y1="${pt}" y2="${H-pb}" stroke="${css(c)}" stroke-width="2" stroke-dasharray="5 4"/><text x="${X(x)-5}" y="${pt+12}" font-size="12.5" text-anchor="end" fill="${css(c)}" font-weight="600">${l}</text>`});
+  series.forEach(sr=>{g+=`<polyline fill="none" stroke="${css(sr.c)}" stroke-width="2.5" points="${sr.p.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/>`+sr.p.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="2.6" fill="${css(sr.c)}"/>`).join('');const L=sr.lp||sr.p[sr.p.length-1];g+=`<text x="${X(L[0])+6}" y="${Y(L[1])-8}" font-size="13" font-weight="600" fill="${css(sr.c)}">${sr.n}</text>`});
+  s.innerHTML=g}
+const wellD=[[0,4.2],[.0083,8.75],[.033,12.45],[.083,14.53],[.25,17.6],[.33,18.81],[.5,17.23],[1,17.4],[2,17.3],[4,17.4],[6,17.94],[8,18],[12,18],[16,18.33],[20,18.48],[21,18.37],[22,23.3],[24,23.45],[30,23.47],[36,23.4],[42,23.35],[48,23.32],[52,23.14],[53,18.25],[56,18.52],[60,18.54],[64,18.57],[68,18.66],[72,18.67]];
+const c35=[[50,180],[70,168],[80,162],[84,160],[90,156],[97,150],[111,140],[132,120]].map(([h,q])=>[q,h]);
+const c55=[[63,240],[70,224],[72,220],[77,208],[80,200],[90,173],[97,150]].map(([h,q])=>[q,h]);
+function hero(){const s=document.querySelector('#hero svg');const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const n=W<560,X=f=>W*f,Y=e=>H-40-(H-90)*e/72,c=css('--blue'),ink=css('--ink'),mu=css('--mute'),sd=css('--line');
+  const ground=[[0,20],[.08,17],[.2,15],[.3,22],[.42,45],[.5,62],[.56,58],[.62,43],[.7,34],[.78,22],[.88,30],[.95,42],[1,45]];
+  let o=`<defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${css('--sand')}"/><stop offset="1" stop-color="${sd}"/></linearGradient></defs>`;
+  o+=`<path d="M0 ${H} ${ground.map(([f,e])=>`L${X(f)} ${Y(e)}`).join(' ')} L${W} ${H}Z" fill="url(#gr)" stroke="${mu}" stroke-width="1"/>`;
+  const wx=X(.2),wy=Y(15);o+=`<rect x="${wx-7}" y="${wy}" width="14" height="${H-wy}" fill="${css('--bg')}" stroke="${mu}"/><rect x="${wx-6}" y="${wy+14}" width="12" height="${H-wy-14}" fill="${c}" opacity=".35"/><rect x="${wx-4}" y="${H-22}" width="8" height="16" rx="2" fill="${ink}"/>`;
+  o+=`<rect x="${wx-18}" y="${wy-18}" width="30" height="18" fill="${css('--sand')}" stroke="${ink}"/><polygon points="${wx-22},${wy-18} ${wx-3},${wy-30} ${wx+16},${wy-18}" fill="${mu}"/>`;
+  const tx=X(.5),ty=Y(62);
+  o+=`<path class="flow" d="M${wx} ${wy} C ${X(.32)} ${Y(18)}, ${X(.4)} ${Y(50)}, ${tx-30} ${ty-8}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`;
+  o+=`<rect x="${tx-34}" y="${ty-30}" width="68" height="30" fill="${css('--bg')}" stroke="${ink}" stroke-width="2"/><rect x="${tx-32}" y="${ty-22}" width="64" height="20" fill="${c}" opacity=".55"/>`;
+  o+=`<path class="flow" d="M${tx+34} ${ty-4} C ${X(.6)} ${Y(50)}, ${X(.66)} ${Y(30)}, ${X(.78)} ${Y(20)} L ${X(.88)} ${Y(28)} L ${X(.97)} ${Y(41)}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`;
+  o+=`<path class="flow" d="M${tx-34} ${ty-4} C ${X(.44)} ${Y(54)}, ${X(.38)} ${Y(30)}, ${X(.3)} ${Y(24)} L ${X(.02)} ${Y(22)}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" opacity=".7"/>`;
+  [[.97,41],[.85,27],[.72,23],[.05,22],[.15,20]].forEach(([f,e])=>{o+=`<rect x="${X(f)-6}" y="${Y(e)-11}" width="12" height="9" fill="${css('--bg')}" stroke="${ink}"/><polygon points="${X(f)-8},${Y(e)-11} ${X(f)},${Y(e)-17} ${X(f)+8},${Y(e)-11}" fill="${css('--org')}"/>`});
+  const lab=(x,y,t,a='start',w=600)=>`<text x="${x}" y="${y}" font-size="${n?11.5:13.5}" font-weight="${w}" fill="${ink}" text-anchor="${a}">${t}</text>`;
+  o+=lab(tx,ty-40,'Town tank ≈122 m³','middle',700)+`<text x="${tx}" y="${ty-56}" font-size="12" fill="${mu}" text-anchor="middle">62–70 m above sea</text>`;
+  o+=lab(wx+20,wy-26,n?'Well, pump house':'Well and pump house, 15 m')+`<text x="${wx+12}" y="${H-12}" font-size="12" fill="${mu}">Pearl 35G50 + Franklin 5 HP</text>`;
+  if(!n)o+=lab(X(.3),Y(40),'3" rising main, ≈500 m')+lab(X(.64),Y(52),'4" outlet');
+  o+=`<text x="${X(.02)}" y="${Y(22)-22}" font-size="12.5" fill="${mu}">${n?'← Barco Q.':'← Barco Quebrado (flat, west)'}</text><text x="${X(.99)}" y="${Y(45)-22}" font-size="12.5" fill="${mu}" text-anchor="end">${n?'Alto →':'Town → Alto de Esterones, 45 m →'}</text><text x="${X(.76)}" y="${H-12}" font-size="12.5" fill="${mu}" text-anchor="middle">${n?'':'Buena Vista road branches south'}</text>`;
+  s.innerHTML=o}
+
+/* fishbone */
+const FB=[
+ {n:'Pump and well',i:[['done','Pump too weak','Ruled out: fill test 12.6 m³/h, 5 Dec'],['open','Well can\'t recharge','Open: long-run drawdown not measured']]},
+ {n:'Power and controls',i:[['done','Pump not running','Ruled out: 5.4–5.9 kW nonstop, 5 Dec'],['minor','Brownout restarts','Minor: 30-min wait after each dip']]},
+ {n:'Well-to-tank line',i:[['done','Failed check valve','Fixed: replaced 2 Dec'],['open','Leak in the rising main','Open: compare flow at both ends']]},
+ {n:'Town tank',i:[['open','Tank leaks','Open: overnight test, valves shut'],['open','True tank size','Open: measure inside dimensions']]},
+ {n:'Distribution lines',i:[['lead','Leaks before the meters','Leading: ≈190–250 m³/day unbilled'],['lead','Deep line, cave to Barrigona','Suspected by ASADA, to test'],['done','Ditch leak found 4 Dec','Fixed: repair under way']]},
+ {n:'Homes and billing',i:[['open','House-side leaks, demand','Open: 20 connections flagged'],['open','Unmetered or misread water','Open: 40 meters always zero'],['minor','Fast refill after outages','Contributing: fill slowly asked']]}];
+const ST={done:['--m','Checked and ruled out, or fixed'],lead:['--org','Leading cause'],open:['--mute','Still open'],minor:['--e','Minor or contributing']};
+const ico=(k,x,y)=>{const c=css(ST[k][0]);if(k==='done')return `<circle cx="${x}" cy="${y}" r="9" fill="${c}"/><path d="M${x-4.5} ${y} l3.2 3.4 l6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+ if(k==='lead')return `<circle cx="${x}" cy="${y}" r="9" fill="${c}"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">!</text>`;
+ if(k==='minor')return `<circle cx="${x}" cy="${y}" r="8" fill="none" stroke="${c}" stroke-width="2.4"/><circle cx="${x}" cy="${y}" r="3" fill="${c}"/>`;
+ return `<circle cx="${x}" cy="${y}" r="8" fill="none" stroke="${c}" stroke-width="2.2" stroke-dasharray="3 2.5"/>`};
+function fishbone(){
+ const ink=css('--ink'),mu=css('--mute'),bl=css('--blue'),or=css('--org');let o='';
+ o+=`<line x1="20" y1="270" x2="862" y2="270" stroke="${bl}" stroke-width="5" stroke-linecap="round"/><polygon points="862,256 880,270 862,284" fill="${bl}"/>`;
+ o+=`<rect x="884" y="222" width="108" height="96" rx="10" fill="${or}"/><text x="938" y="262" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">Tank</text><text x="938" y="284" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">runs dry</text>`;
+ FB.forEach((c,k)=>{const top=k<3,cx=150+(k%3)*280,by=top?18:494,lead=c.i.some(i=>i[0]==='lead'),all=c.i.every(i=>i[0]==='done');
+  const col=lead?or:all?css('--m'):bl;
+  o+=`<line x1="${cx+80}" y1="${top?by+30:by}" x2="${cx+165}" y2="270" stroke="${col}" stroke-width="${lead?4:2.5}"/>`;
+  o+=`<rect x="${cx-130}" y="${by}" width="210" height="30" rx="6" fill="${col}"/><text x="${cx-25}" y="${by+20}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">${c.n}</text>`;
+  c.i.forEach((it,j)=>{const y=top?82+j*48:312+j*48,x=cx-118;
+   o+=ico(it[0],x,y)+`<text x="${x+16}" y="${y+5}" font-size="14" font-weight="700" fill="${ink}">${esc(it[1])}</text><text x="${x+16}" y="${y+22}" font-size="12.5" fill="${mu}">${esc(it[2])}</text>`;
+   });
+ });
+ document.getElementById('fb').innerHTML=`<svg viewBox="0 0 1000 540" role="img" aria-label="Fishbone diagram of possible causes">${o}</svg>`;
+ const mini=k=>`<svg viewBox="-10 -10 20 20">${ico(k,0,0)}</svg>`;
+ document.getElementById('fbl').innerHTML=FB.map(c=>`<h4>${esc(c.n)}</h4>`+c.i.map(it=>`<div>${mini(it[0])}<span><b>${esc(it[1])}</b><small>${esc(it[2])}</small></span></div>`).join('')).join('');
+ document.getElementById('fbleg').innerHTML=Object.entries(ST).map(([k,[,t]])=>`<span style="display:inline-flex;gap:6px;align-items:center">${mini(k).replace('<svg ','<svg width="18" height="18" ')}${t}</span>`).join('');
+}
+function draw(){
+  const on=document.querySelector('article.on')?.id;
+  if(on==='issue-1')fishbone();
+  if(on==='home')hero();
+  if(on==='energy')bars(document.getElementById('ch-kwh'),[['May–Jun',131],['Jun',127],['Jun–Jul',132],['Jul–Aug',130],['Aug–Sep',135],['Sep–Dec',127]],'kWh per day, pump house meter',0);
+  if(on==='billing')bars(document.getElementById('ch-bill'),[['May',141],['June',92],['July',130],['August',87],['September',107],['October',116]],'m³ billed per day',0);
+  if(on==='well')lines(document.getElementById('ch-well'),[{p:wellD,c:'--blue',n:'5.2 L/s',lp:[60,18.54]}],{x0:0,x1:72,xs:12,y0:0,y1:25,ys:5,inv:1,xl:'Hours since pumping started',yl:'Water level, m below ground'});
+  if(on==='pump')lines(document.getElementById('ch-curve'),[{p:c55,c:'--r',n:'55G50 (old)',lp:[232,66]},{p:c35,c:'--blue',n:'35G50 (now)',lp:[121,132]}],{x0:100,x1:260,xs:20,y0:40,y1:140,ys:20,xl:'Flow, L/min',yl:'Total head, m',vl:[[174,'pail 2 Dec','--e'],[210,'fill 5 Dec','--org']]});
+}
+const ro=new ResizeObserver(()=>draw());document.querySelectorAll('.fig').forEach(f=>ro.observe(f));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+route();addEventListener('load',()=>setTimeout(route,0));
+}
+</script>
+</body>
+</html>

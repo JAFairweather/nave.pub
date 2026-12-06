@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agua del tanque: qué pasa</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a neighbour's notice, very few words.
+   IDEA: a poster on the ASADA board.
+   PICTURE: a 24-hour bar; the pump fills the tank in the first 11 hours.
+   COLOUR and TYPE: water blue, one orange for "lost". Lexend.
+   LAYOUT: one column, one printed page. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a26);--ink:light-dark(#0d2233,#e8f1f7);--mute:light-dark(#4b6072,#a9bccb);--blue:#1f78c8;--lost:#e8662a;--soft:light-dark(#e3f0fb,#163a57)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+body.en .es,body:not(.en) .en{display:none!important}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(5vw,16px)}
+header{background:var(--blue);color:#fff;padding:28px 0 22px}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+button{font:600 15px Lexend,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+button[aria-pressed=true]{background:#fff;color:var(--blue)}button:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
+.day{position:relative;height:44px;margin:30px 0 6px;border-radius:10px;background:var(--soft)}.fillseg{position:absolute;inset:0 auto 0 0;width:46%;border-radius:10px;background:var(--blue)}
+.daylab{display:flex;justify-content:space-between;font-size:15px;color:var(--mute);margin-bottom:18px}.daylab{position:relative}.daylab span:nth-child(2),.daylab span:nth-child(3){position:absolute;left:46%;transform:translateX(-50%);white-space:nowrap;color:var(--blue);font-weight:600}
+.legend{text-align:center;font-size:24px;font-weight:600;margin:0 0 6px}
+.legend .b{color:var(--blue)}.legend .o{color:var(--lost)}
+h2{font-size:26px;margin:28px 0 10px;font-weight:800}
+.pts{list-style:none;padding:0;margin:0}.pts li{padding:12px 0;border-top:2px solid var(--soft)}
+.leak{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:var(--lost);color:#fff;border-radius:16px;padding:20px 24px;margin-top:24px}.leak svg{width:64px}.leak h2{margin:0 0 8px;font-size:28px;line-height:1.15}.leak p{margin:0;font-size:22px}
+.done{background:var(--soft);border-radius:14px;padding:16px 20px;margin-top:24px}
+.done p{margin:4px 0}
+.small{font-size:14px;color:var(--mute);margin:24px 0}
+#cpok{color:#fff;font-size:14px;margin:8px 0 0}
+@media print{@page{size:letter;margin:10mm}body{font-size:15.5px;}.pts li{padding:8px 0}.legend{font-size:21px}body{background:#fff;color:#0d2233}.bar,#cpok{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}header{padding:20px 0}h2{margin-top:14px}.day{margin-top:16px}.leak,.done{margin-top:14px}.small{margin:10px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1 class="es">¿Por qué se queda sin agua el tanque?</h1>
+<h1 class="en">Why does the tank run dry?</h1>
+<div class="bar"><button id="b-es" aria-pressed="true">Español</button><button id="b-en" aria-pressed="false">English</button>
+<button id="cp"><span class="es">Copiar para WhatsApp</span><span class="en">Copy for WhatsApp</span></button></div>
+<p id="cpok" aria-live="polite"></p>
+</div></header>
+
+<main class="wrap">
+<div class="day" aria-hidden="true"><div class="fillseg"></div></div>
+<div class="daylab"><span>0 h</span><span class="es">11 h: tanque lleno</span><span class="en">11 h: tank full</span><span>24 h</span></div>
+<p class="legend es">La bomba llena el tanque en <span class="b">unas 11 horas</span>.<br>El tanque guarda 135 m³ y el pueblo usa <span class="b">menos de un tanque al día</span>.</p>
+<p class="legend en">The pump fills the tank in <span class="b">about 11 hours</span>.<br>The tank holds 135 m³, and the town uses <span class="b">less than one tankful a day</span>.</p>
+
+<ul class="pts es">
+<li>La bomba nueva es de menor capacidad, pero alcanza de sobra para el pueblo.</li>
+<li><b>Entonces, tenemos fugas.</b> Nuestra meta es encontrarlas.</li>
+</ul>
+<ul class="pts en">
+<li>The new pump has a lower capacity, but it is plenty for our town.</li>
+<li><b>So we must have leaks.</b> Our goal is to find them.</li>
+</ul>
+
+<div class="leak">
+<svg viewBox="0 0 60 120" aria-hidden="true"><rect x="22" y="4" width="16" height="12" rx="3" fill="#0d2233"/><path d="M20 16h20v10c8 6 12 12 12 22v62a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V48c0-10 4-16 12-22Z" fill="#fff" stroke="#0d2233" stroke-width="3"/><path d="M10 70h40v40a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4Z" fill="#1f78c8"/></svg>
+<div>
+<h2 class="es">Una fuga pequeña que no para es un problema grande</h2>
+<h2 class="en">A small leak that never stops is a big problem</h2>
+<p class="es">Si una fuga llena una botella de 1 litro en <b>30 segundos</b>, en un día pierde lo mismo que usan <b>4 casas</b>.</p>
+<p class="en">If a leak fills a 1-litre bottle in <b>30 seconds</b>, in one day it loses as much as <b>4 homes</b> use.</p>
+</div></div>
+
+<div class="done">
+<h2 class="es" style="margin-top:0">Lo que ya se hizo</h2><h2 class="en" style="margin-top:0">What has been done</h2>
+<p class="es">24 nov: bomba nueva · 2 dic: válvula nueva en el pozo · 4 dic: fuga grande en reparación</p>
+<p class="en">24 Nov: new pump · 2 Dec: new valve at the well · 4 Dec: large leak being repaired</p>
+</div>
+
+<h2 class="es">¿Cómo ayudar?</h2><h2 class="en">How can you help?</h2>
+<ul class="pts es"><li>Si ve agua corriendo o un charco, avise a la ASADA.</li><li>Si tiene tanque, llénelo despacio (vea la hoja "Llene su tanque despacio").</li></ul>
+<ul class="pts en"><li>If you see water running or a puddle, tell the ASADA.</li><li>If you have a tank, fill it slowly (see the "Fill your tank slowly" handout).</li></ul>
+
+<p class="small es">ASADA Esterones, diciembre 2026.</p>
+<p class="small en">ASADA Esterones, December 2026.</p>
+</main>
+
+<script>
+{
+const WA={es:`*¿Por qué se queda sin agua el tanque?*
+
+La bomba llena el tanque en unas 11 horas. El tanque guarda 135 m³ y el pueblo usa menos de un tanque al día. La bomba nueva es de menor capacidad, pero alcanza de sobra.
+
+*Entonces, tenemos fugas.* Nuestra meta es encontrarlas.
+
+*Una fuga pequeña que no para es un problema grande.* Si llena una botella de 1 litro en 30 segundos, en un día pierde lo mismo que usan 4 casas.
+
+*Lo que ya se hizo:* 24 nov bomba nueva; 2 dic válvula nueva en el pozo; 4 dic fuga grande en reparación.
+
+*¿Cómo ayudar?* Si ve agua corriendo o un charco, avise a la ASADA. Si tiene tanque, llénelo despacio.`,
+en:`*Why does the tank run dry?*
+
+The pump fills the tank in about 11 hours. The tank holds 135 m³, and the town uses less than one tankful a day. The new pump has a lower capacity, but it is plenty.
+
+*So we must have leaks.* Our goal is to find them.
+
+*A small leak that never stops is a big problem.* If it fills a 1-litre bottle in 30 seconds, in one day it loses as much as 4 homes use.
+
+*Done so far:* 24 Nov new pump; 2 Dec new valve at the well; 4 Dec large leak being repaired.
+
+*How can you help?* If you see water running or a puddle, tell the ASADA. If you have a tank, fill it slowly.`};
+const set=l=>{document.body.classList.toggle('en',l==='en');document.documentElement.lang=l;
+document.getElementById('b-es').setAttribute('aria-pressed',l!=='en');document.getElementById('b-en').setAttribute('aria-pressed',l==='en');
+document.title=l==='en'?'Tank water: what is happening':'Agua del tanque: qué pasa'};
+const cur=()=>location.hash==='#en'?'en':'es';
+set(cur());addEventListener('hashchange',()=>set(cur()));
+document.getElementById('b-es').onclick=()=>{location.hash='es'};
+document.getElementById('b-en').onclick=()=>{location.hash='en'};
+document.getElementById('cp').onclick=async()=>{const l=cur(),o=document.getElementById('cpok');
+try{await navigator.clipboard.writeText(WA[l]);o.textContent=l==='en'?'Copied. Paste it into WhatsApp.':'Copiado. Péguelo en WhatsApp.'}
+catch(e){o.textContent=l==='en'?'Copy was blocked; select the text instead.':'No se pudo copiar; seleccione el texto.'}};
+}
+</script>
+</body>
+</html>
