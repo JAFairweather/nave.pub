@@ -1,0 +1,230 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Esterones Leak Simulation</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: single reading column (~760px) of numbered method steps, each with one chart; key results strip up top */
+:root{
+  --bg:#f6f8f9; --surface:#ffffff; --fg:#17232b; --muted:#5b6b75; --line:#d5dde2;
+  --water:#1f6f9f; --water-soft:#d7e8f2; --leak:#c0392b; --leak-soft:#f5d9d5; --ok:#2e7d4f;
+  --pipe:#9aabb6;
+  --f-display:"Space Grotesk",system-ui,sans-serif; --f-body:"IBM Plex Sans",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f171c; --surface:#16222a; --fg:#e3eaee; --muted:#93a4ae; --line:#2a3a44;
+  --water:#5fb1e0; --water-soft:#183447; --leak:#ef6f5e; --leak-soft:#3b1f1c; --ok:#5cc489; --pipe:#5d7180; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f171c; --surface:#16222a; --fg:#e3eaee; --muted:#93a4ae; --line:#2a3a44;
+  --water:#5fb1e0; --water-soft:#183447; --leak:#ef6f5e; --leak-soft:#3b1f1c; --ok:#5cc489; --pipe:#5d7180; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+main{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+h1,h2{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:2.1rem;line-height:1.15}
+h2{font-size:1.35rem;display:flex;gap:.6rem;align-items:baseline}
+h2 .step{font-family:var(--f-mono);font-size:.8rem;color:var(--water);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+p{margin:0;max-width:65ch}
+section{display:flex;flex-direction:column;gap:14px}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{color:var(--muted);font-size:1.05rem}
+.note{font-size:.9rem;color:var(--muted)}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.res{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.res b{font-family:var(--f-display);font-size:1.3rem;font-weight:600}
+.res span{font-size:.85rem;color:var(--muted)}
+.res.hit{border-color:var(--leak)}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+svg{display:block;width:100%;height:auto;font-family:var(--f-mono)}
+svg text{fill:var(--fg);font-size:11px}
+svg .muted{fill:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 10px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:500;color:var(--muted);font-size:.8rem;letter-spacing:.03em}
+td.mono{font-family:var(--f-mono)}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;align-self:flex-start;flex-wrap:wrap}
+.seg button{font:inherit;font-size:.85rem;background:var(--surface);color:var(--fg);border:0;padding:6px 12px;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--water);color:var(--surface)}
+.seg button:focus-visible{outline:2px solid var(--water);outline-offset:-2px}
+.callout{border-left:3px solid var(--water);padding:4px 0 4px 14px}
+ul{margin:0;padding-left:1.2rem;max-width:65ch;display:flex;flex-direction:column;gap:6px}
+code{font-family:var(--f-mono);font-size:.88em}
+</style>
+<main>
+<header style="display:flex;flex-direction:column;gap:12px">
+  <div class="eyebrow">Esterones ASADA · leak detection · synthetic test</div>
+  <h1>Finding a hidden leak with eight pressure sensors</h1>
+  <p class="lede">This is the result of running the leak-localization notebook on a made-up network shaped like a small rural gravity system: a tank at 100 m feeding 7.2 km of 4" to 1" PVC. I hid a 1 L/s leak at node B2, gave every sensor a wrong elevation, and made the pipes rougher than the model assumed. The method then had to find the leak using only what the sensors and the tank flow meter would report.</p>
+</header>
+
+<section aria-label="Key results">
+  <div class="results">
+    <div class="res hit"><span>Leak located</span><b>B line, past B1</b><span>B2 and B3 tie (true leak: B2)</span></div>
+    <div class="res"><span>Leak size estimated</span><b id="r-q">0.99 L/s</b><span>true 1.00 L/s</span></div>
+    <div class="res"><span>Pipe roughness recovered</span><b id="r-c">C 124 / 105</b><span>true 125 / 105 (trunk / distribution)</span></div>
+    <div class="res"><span>Sensor datum error removed</span><b id="r-off">±6 cm</b><span>from errors of up to 3.1 m</span></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="step">Map</span>Where the model thinks the leak is</h2>
+  <p>Each node is coloured by how well a leak there explains the night-time pressures. Darker red means a better fit. The red pipes are the zone a fontanero would walk with a listening stick.</p>
+  <div class="chart"><svg id="map" viewBox="0 0 760 520" role="img" aria-label="Network map coloured by leak likelihood"></svg></div>
+  <div class="legend">
+    <span><i style="background:var(--leak)"></i>best fit</span>
+    <span><i style="background:var(--leak-soft);border:1px solid var(--line)"></i>poor fit</span>
+    <span><i style="border:2px solid var(--water);background:transparent"></i>pressure sensor</span>
+    <span><i style="background:transparent;border:2px dashed var(--fg)"></i>hidden true leak</span>
+    <span>pipe width = diameter (1" to 4")</span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="step">Step 1</span>Static night test fixes the sensor datums</h2>
+  <p>With no flow there is no headloss, so every sensor should read the tank head minus its elevation. The difference is that sensor's combined elevation and zero error, which the method stores as an offset. One quiet night replaces a precise elevation survey.</p>
+  <div class="tablewrap"><table id="offsets"><thead><tr><th>Sensor</th><th>Estimated offset (m)</th><th>True error (m)</th><th>Left over (m)</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section>
+  <h2><span class="step">Step 2</span>Step tests calibrate pipe roughness</h2>
+  <p>Four night tests close sector valves and open a flushing valve at a known flow, and a fifth uses the morning peak so the trunk main carries real flow. Each dot is one sensor in one test. A perfect model puts every dot on the diagonal.</p>
+  <div class="seg" role="group" aria-label="Model version">
+    <button id="b-guess" aria-pressed="false">Starting guess</button>
+    <button id="b-first" aria-pressed="false">First fit</button>
+    <button id="b-final" aria-pressed="true">Final fit</button>
+  </div>
+  <div class="chart"><svg id="calib" viewBox="0 0 760 420" role="img" aria-label="Measured against modelled pressure"></svg></div>
+  <p class="note" id="calib-note"></p>
+  <div class="tablewrap"><table id="rounds"><thead><tr><th>Model version</th><th>C trunk</th><th>C distribution</th><th>Top leak candidate</th></tr></thead><tbody></tbody></table></div>
+  <p class="note">The first fit is pulled off by the leak, which is running during the tests. Putting the best leak candidate back into the model and refitting twice brings the trunk roughness from 90 to 124.5 against a true 125.</p>
+</section>
+
+<section>
+  <h2><span class="step">Step 3</span>The night pressure deficit points to one branch</h2>
+  <p>At night the calibrated model, without any leak, predicts what each sensor should read. The measured shortfall is the deficit. The Octave meter shows <b id="q2">0.82 L/s</b> more night flow than legitimate use. That tells us a leak exists and roughly how big it is (the simulated meter estimate is deliberately 18% low; the fit corrects it to 0.99 L/s). The deficit tells us where.</p>
+  <div class="chart"><svg id="deficit" viewBox="0 0 760 300" role="img" aria-label="Pressure deficit per sensor"></svg></div>
+</section>
+
+<section>
+  <h2><span class="step">Step 4</span>Every node is tested as the leak location</h2>
+  <p>The method puts a leak of the metered size at each node in turn and measures how far the predicted pressures are from the measured ones. The smallest mismatch wins.</p>
+  <div class="chart"><svg id="rank" viewBox="0 0 760 360" role="img" aria-label="Mismatch for each candidate leak location"></svg></div>
+  <div class="callout"><p>B2 and B3 tie exactly because there is no sensor beyond B2: a leak at B2 and one at the end of the line look identical to every sensor. So the answer is "the B line past B1", which narrows about 7 km of pipe to about 700 m. A sensor at B3 would split the tie.</p></div>
+</section>
+
+<section>
+  <h2><span class="step">Step 5</span>Where to put the sensors</h2>
+  <p>Before buying hardware, the model can rank sensor sites. A good set makes leaks at different places produce different pressure patterns. This counts the share of leak-location pairs whose patterns differ by more than 0.3 m, adding the most useful site each time.</p>
+  <div class="chart"><svg id="place" viewBox="0 0 760 300" role="img" aria-label="Distinguishable leak pairs against number of sensors"></svg></div>
+  <p class="note">Line ends come first, because a dead end sees all the headloss upstream of it. Four well-chosen sites already tell nearly every pair apart on this small network; a real network with more branches will need more.</p>
+</section>
+
+<section>
+  <h2><span class="step">Limits</span>What this does and doesn't show</h2>
+  <ul>
+    <li>The network, elevations and leak are invented. The method is real; the numbers will change on the Esterones network.</li>
+    <li>A 1 L/s leak in a 2" line makes about 11 m of deficit, which is easy to see. The same leak on the 4" trunk makes well under 1 m. Small trunk leaks are where the transient (pressure-wave) technique and the flow data matter most.</li>
+    <li>Results depend on knowing pipe sizes and valve positions. An unknown closed valve looks like a leak.</li>
+  </ul>
+  <p class="note">The full executed notebook, with code and every output, is in the project files as <code>leak-detection/esterones_leak_localization.html</code>.</p>
+</section>
+</main>
+<script>
+const D = {"nodes": [{"id": "J1", "x": 300, "y": 0, "z": 85.0}, {"id": "J2", "x": 700, "y": 0, "z": 80.0}, {"id": "J3", "x": 1200, "y": 0, "z": 72.0}, {"id": "J4", "x": 1600, "y": 0, "z": 65.0}, {"id": "J5", "x": 2200, "y": 0, "z": 58.0}, {"id": "A1", "x": 700, "y": 400, "z": 75.0}, {"id": "A2", "x": 700, "y": 750, "z": 70.0}, {"id": "A3", "x": 700, "y": 1050, "z": 66.0}, {"id": "B1", "x": 1200, "y": -500, "z": 68.0}, {"id": "B2", "x": 1200, "y": -900, "z": 60.0}, {"id": "B3", "x": 1200, "y": -1200, "z": 55.0}, {"id": "C1", "x": 1600, "y": 300, "z": 60.0}, {"id": "C2", "x": 1900, "y": 450, "z": 56.0}, {"id": "D1", "x": 300, "y": -600, "z": 80.0}, {"id": "D2", "x": 300, "y": -1000, "z": 76.0}, {"id": "E1", "x": 2600, "y": 0, "z": 50.0}, {"id": "E2", "x": 2900, "y": 0, "z": 45.0}, {"id": "TANK", "x": 0, "y": 0, "z": 100}], "pipes": [{"id": "P1", "a": "TANK", "b": "J1", "d": 4.0, "L": 300.0}, {"id": "P2", "a": "J1", "b": "J2", "d": 4.0, "L": 400.0}, {"id": "P3", "a": "J2", "b": "J3", "d": 3.0, "L": 500.0}, {"id": "P4", "a": "J3", "b": "J4", "d": 3.0, "L": 400.0}, {"id": "P5", "a": "J4", "b": "J5", "d": 2.0, "L": 600.0}, {"id": "VA", "a": "J2", "b": "A1", "d": 2.0, "L": 400.0}, {"id": "PA2", "a": "A1", "b": "A2", "d": 2.0, "L": 350.0}, {"id": "PA3", "a": "A2", "b": "A3", "d": 1.5, "L": 300.0}, {"id": "VB", "a": "J3", "b": "B1", "d": 2.0, "L": 500.0}, {"id": "PB2", "a": "B1", "b": "B2", "d": 2.0, "L": 400.0}, {"id": "PB3", "a": "B2", "b": "B3", "d": 1.5, "L": 300.0}, {"id": "PC1", "a": "J4", "b": "C1", "d": 2.0, "L": 300.0}, {"id": "PC2", "a": "C1", "b": "C2", "d": 2.0, "L": 300.0}, {"id": "PC3", "a": "C2", "b": "J5", "d": 1.5, "L": 500.0}, {"id": "VD", "a": "J1", "b": "D1", "d": 2.0, "L": 600.0}, {"id": "PD2", "a": "D1", "b": "D2", "d": 1.5, "L": 400.0}, {"id": "PE1", "a": "J5", "b": "E1", "d": 1.5, "L": 400.0}, {"id": "PE2", "a": "E1", "b": "E2", "d": 1.0, "L": 300.0}], "sensors": ["J2", "J4", "A2", "A3", "B2", "C2", "D2", "E2"], "leak": "B2", "leak_Lps": 1.0, "offsets": [{"s": "J2", "est": 1.36, "true": 1.35}, {"s": "J4", "est": -0.45, "true": -0.41}, {"s": "A2", "est": 2.09, "true": 2.05}, {"s": "A3", "est": 1.52, "true": 1.53}, {"s": "B2", "est": -2.33, "true": -2.32}, {"s": "C2", "est": 3.08, "true": 3.11}, {"s": "D2", "est": 1.58, "true": 1.52}, {"s": "E2", "est": 1.49, "true": 1.5}], "calib": {"guess": {"C": [140, 140], "pts": [[19.85, 19.91, "flush E2, sectors A/B/D closed", "J2"], [34.38, 34.47, "flush E2, sectors A/B/D closed", "J4"], [42.99, 43.23, "flush E2, sectors A/B/D closed", "C2"], [6.26, 26.25, "flush E2, sectors A/B/D closed", "E2"], [19.69, 19.78, "flush A3, B & D closed", "J2"], [34.72, 34.76, "flush A3, B & D closed", "J4"], [20.89, 24.6, "flush A3, B & D closed", "A2"], [11.37, 20.62, "flush A3, B & D closed", "A3"], [43.68, 43.75, "flush A3, B & D closed", "C2"], [54.62, 54.69, "flush A3, B & D closed", "E2"], [19.33, 19.84, "flush B3, A & D closed", "J2"], [32.44, 34.41, "flush B3, A & D closed", "J4"], [7.12, 35.21, "flush B3, A & D closed", "B2"], [41.4, 43.4, "flush B3, A & D closed", "C2"], [52.26, 54.33, "flush B3, A & D closed", "E2"], [19.93, 19.93, "flush D2, A & B closed", "J2"], [34.95, 34.91, "flush D2, A & B closed", "J4"], [43.9, 43.9, "flush D2, A & B closed", "C2"], [7.07, 14.1, "flush D2, A & B closed", "D2"], [54.74, 54.84, "flush D2, A & B closed", "E2"], [17.61, 18.89, "morning peak, all open", "J2"], [28.29, 31.98, "morning peak, all open", "J4"], [25.38, 27.61, "morning peak, all open", "A2"], [28.91, 31.25, "morning peak, all open", "A3"], [13.32, 35.88, "morning peak, all open", "B2"], [35.97, 40.27, "morning peak, all open", "C2"], [20.87, 22.31, "morning peak, all open", "D2"], [39.27, 46.73, "morning peak, all open", "E2"]]}, "first": {"C": [89.8, 105.6], "pts": [[19.85, 19.79, "flush E2, sectors A/B/D closed", "J2"], [34.38, 33.8, "flush E2, sectors A/B/D closed", "J4"], [42.99, 42.39, "flush E2, sectors A/B/D closed", "C2"], [6.26, 6.21, "flush E2, sectors A/B/D closed", "E2"], [19.69, 19.5, "flush A3, B & D closed", "J2"], [34.72, 34.47, "flush A3, B & D closed", "J4"], [20.89, 20.77, "flush A3, B & D closed", "A2"], [11.37, 11.31, "flush A3, B & D closed", "A3"], [43.68, 43.45, "flush A3, B & D closed", "C2"], [54.62, 54.34, "flush A3, B & D closed", "E2"], [19.33, 19.64, "flush B3, A & D closed", "J2"], [32.44, 33.65, "flush B3, A & D closed", "J4"], [7.12, 31.57, "flush B3, A & D closed", "B2"], [41.4, 42.63, "flush B3, A & D closed", "C2"], [52.26, 53.52, "flush B3, A & D closed", "E2"], [19.93, 19.84, "flush D2, A & B closed", "J2"], [34.95, 34.81, "flush D2, A & B closed", "J4"], [43.9, 43.79, "flush D2, A & B closed", "C2"], [7.07, 7.26, "flush D2, A & B closed", "D2"], [54.74, 54.68, "flush D2, A & B closed", "E2"], [17.61, 17.47, "morning peak, all open", "J2"], [28.29, 28.13, "morning peak, all open", "J4"], [25.38, 25.32, "morning peak, all open", "A2"], [28.91, 28.71, "morning peak, all open", "A3"], [13.32, 31.53, "morning peak, all open", "B2"], [35.97, 35.93, "morning peak, all open", "C2"], [20.87, 20.8, "morning peak, all open", "D2"], [39.27, 39.28, "morning peak, all open", "E2"]]}, "final": {"C": [124.5, 104.8], "pts": [[19.85, 19.89, "flush E2, sectors A/B/D closed", "J2"], [34.38, 34.34, "flush E2, sectors A/B/D closed", "J4"], [42.99, 42.92, "flush E2, sectors A/B/D closed", "C2"], [6.26, 6.1, "flush E2, sectors A/B/D closed", "E2"], [19.69, 19.73, "flush A3, B & D closed", "J2"], [34.72, 34.71, "flush A3, B & D closed", "J4"], [20.89, 20.87, "flush A3, B & D closed", "A2"], [11.37, 11.23, "flush A3, B & D closed", "A3"], [43.68, 43.69, "flush A3, B & D closed", "C2"], [54.62, 54.58, "flush A3, B & D closed", "E2"], [19.33, 19.32, "flush B3, A & D closed", "J2"], [32.44, 32.38, "flush B3, A & D closed", "J4"], [7.12, 7.37, "flush B3, A & D closed", "B2"], [41.4, 41.36, "flush B3, A & D closed", "C2"], [52.26, 52.25, "flush B3, A & D closed", "E2"], [19.93, 19.91, "flush D2, A & B closed", "J2"], [34.95, 34.89, "flush D2, A & B closed", "J4"], [43.9, 43.88, "flush D2, A & B closed", "C2"], [7.07, 7.1, "flush D2, A & B closed", "D2"], [54.74, 54.77, "flush D2, A & B closed", "E2"], [17.61, 17.64, "morning peak, all open", "J2"], [28.29, 28.16, "morning peak, all open", "J4"], [25.38, 25.46, "morning peak, all open", "A2"], [28.91, 28.84, "morning peak, all open", "A3"], [13.32, 13.63, "morning peak, all open", "B2"], [35.97, 35.95, "morning peak, all open", "C2"], [20.87, 20.92, "morning peak, all open", "D2"], [39.27, 39.19, "morning peak, all open", "E2"]]}}, "trueC": [125, 105], "rounds": [{"label": "Starting guess", "C": [140, 140], "top": null}, {"label": "First fit (leak unknown)", "C": [89.8, 105.6], "top": "B3"}, {"label": "Round 1 (leak added)", "C": [121.1, 104.8], "top": "B3"}, {"label": "Round 2 (leak added)", "C": [124.5, 104.8], "top": "B3"}], "deficit": [{"s": "J2", "v": 0.25}, {"s": "J4", "v": 0.87}, {"s": "A2", "v": 0.33}, {"s": "A3", "v": 0.29}, {"s": "B2", "v": 11.47}, {"s": "C2", "v": 0.94}, {"s": "D2", "v": 0.24}, {"s": "E2", "v": 1.01}], "q_meter": 0.82, "score": [{"n": "B3", "rmse": 0.08, "q": 0.99}, {"n": "B2", "rmse": 0.08, "q": 0.99}, {"n": "B1", "rmse": 0.928, "q": 1.15}, {"n": "J3", "rmse": 3.626, "q": 1.15}, {"n": "J4", "rmse": 3.668, "q": 1.15}, {"n": "C1", "rmse": 3.844, "q": 0.91}, {"n": "C2", "rmse": 3.918, "q": 0.74}, {"n": "J5", "rmse": 3.92, "q": 0.74}, {"n": "J2", "rmse": 3.964, "q": 1.15}, {"n": "J1", "rmse": 4.048, "q": 1.15}, {"n": "A1", "rmse": 4.115, "q": 0.49}, {"n": "D1", "rmse": 4.146, "q": 0.49}, {"n": "A2", "rmse": 4.239, "q": 0.49}, {"n": "E1", "rmse": 4.481, "q": 0.49}, {"n": "A3", "rmse": 4.698, "q": 0.49}, {"n": "D2", "rmse": 4.767, "q": 0.49}, {"n": "E2", "rmse": 12.485, "q": 0.49}], "likelihood": {"B3": 1.0, "B2": 1.0, "B1": 0.087, "J3": 0.022, "J4": 0.022, "C1": 0.021, "C2": 0.021, "J5": 0.021, "J2": 0.02, "J1": 0.02, "A1": 0.02, "D1": 0.019, "A2": 0.019, "E1": 0.018, "A3": 0.017, "D2": 0.017, "E2": 0.006}, "placement": [{"k": 1, "n": "E2", "pct": 80.1}, {"k": 2, "n": "A3", "pct": 91.2}, {"k": 3, "n": "B3", "pct": 95.6}, {"k": 4, "n": "D2", "pct": 99.3}, {"k": 5, "n": "E1", "pct": 100.0}, {"k": 6, "n": "B2", "pct": 100.0}, {"k": 7, "n": "A2", "pct": 100.0}, {"k": 8, "n": "B1", "pct": 100.0}, {"k": 9, "n": "D1", "pct": 100.0}, {"k": 10, "n": "C2", "pct": 100.0}], "placement_first": 99.3};
+const NS="http://www.w3.org/2000/svg";
+function el(tag, attrs, parent, text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+const css=v=>`var(--${v})`;
+
+/* ---------- Map ---------- */
+(function(){
+  const svg=document.getElementById('map'); const W=760,H=520,pad=50;
+  const xs=D.nodes.map(n=>n.x), ys=D.nodes.map(n=>n.y);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const s=Math.min((W-2*pad)/(x1-x0),(H-2*pad)/(y1-y0));
+  const ox=(W-(x1-x0)*s)/2, oy=(H-(y1-y0)*s)/2;
+  const P=id=>{const n=D.nodes.find(n=>n.id===id);return [ox+(n.x-x0)*s, H-(oy+(n.y-y0)*s)];};
+  const zone=new Set(['PB2','PB3']);
+  for(const p of D.pipes){const a=P(p.a),b=P(p.b);
+    el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:zone.has(p.id)?css('leak'):css('pipe'),'stroke-width':1+p.d*1.6,'stroke-linecap':'round','stroke-opacity':zone.has(p.id)?0.55:1},svg);}
+  // tank
+  const t=P('TANK'); el('rect',{x:t[0]-11,y:t[1]-11,width:22,height:22,rx:3,fill:css('water')},svg);
+  el('text',{x:t[0],y:t[1]-18,'text-anchor':'middle'},svg,'TANK');
+  for(const n of D.nodes){ if(n.id==='TANK')continue; const [x,y]=P(n.id); const L=D.likelihood[n.id]??0;
+    if(D.sensors.includes(n.id)) el('circle',{cx:x,cy:y,r:15,fill:'none',stroke:css('water'),'stroke-width':2.5},svg);
+    if(n.id===D.leak) el('circle',{cx:x,cy:y,r:21,fill:'none',stroke:css('fg'),'stroke-width':1.5,'stroke-dasharray':'4 3'},svg);
+    const c=el('circle',{cx:x,cy:y,r:8,fill:css('leak'),stroke:css('fg'),'stroke-opacity':0.35},svg);
+    // mix soft→leak by likelihood via two stacked circles
+    c.setAttribute('fill',css('leak-soft'));
+    el('circle',{cx:x,cy:y,r:8,fill:css('leak'),'fill-opacity':Math.max(0,Math.min(1,L))},svg);
+    el('text',{x:x+12,y:y-10},svg,n.id);
+  }
+})();
+
+/* ---------- Offsets ---------- */
+(function(){const tb=document.querySelector('#offsets tbody');
+  for(const o of D.offsets){const tr=document.createElement('tr');
+    tr.innerHTML=`<td class="mono">${o.s}</td><td>${o.est.toFixed(2)}</td><td>${o.true.toFixed(2)}</td><td>${(o.est-o.true).toFixed(2)}</td>`;tb.appendChild(tr);}})();
+
+/* ---------- Rounds table ---------- */
+(function(){const tb=document.querySelector('#rounds tbody');
+  const rows=[...D.rounds,{label:'True (hidden)',C:D.trueC,top:D.leak}];
+  for(const r of rows){const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${r.label}</td><td>${r.C[0].toFixed(0)}</td><td>${r.C[1].toFixed(0)}</td><td class="mono">${r.top??'–'}</td>`;tb.appendChild(tr);}})();
+
+/* ---------- Calibration scatter ---------- */
+function drawCalib(key){
+  const svg=document.getElementById('calib'); svg.innerHTML='';
+  const W=760,H=420,l=60,r=20,t=16,b=48, lo=0, hi=60;
+  const X=v=>l+(v-lo)/(hi-lo)*(W-l-r), Y=v=>H-b-(v-lo)/(hi-lo)*(H-t-b);
+  for(let v=0;v<=60;v+=10){
+    el('line',{x1:X(v),x2:X(v),y1:t,y2:H-b,stroke:css('line')},svg); el('line',{x1:l,x2:W-r,y1:Y(v),y2:Y(v),stroke:css('line')},svg);
+    el('text',{x:X(v),y:H-b+18,'text-anchor':'middle',class:'muted'},svg,v); el('text',{x:l-8,y:Y(v)+4,'text-anchor':'end',class:'muted'},svg,v);}
+  el('text',{x:(l+W-r)/2,y:H-8,'text-anchor':'middle',class:'muted'},svg,'Measured pressure (m of water)');
+  const yl=el('text',{x:16,y:(t+H-b)/2,'text-anchor':'middle',class:'muted',transform:`rotate(-90 16 ${(t+H-b)/2})`},svg,'Model pressure (m)');
+  el('line',{x1:X(0),y1:Y(0),x2:X(60),y2:Y(60),stroke:css('muted'),'stroke-dasharray':'5 4'},svg);
+  const pts=D.calib[key].pts; let se=0;
+  for(const [m,mod,test,s] of pts){ se+=(m-mod)**2; const bad=Math.abs(m-mod)>1;
+    const c=el('circle',{cx:X(m),cy:Y(mod),r:5.5,fill:bad?css('leak'):css('water'),'fill-opacity':0.85},svg);
+    el('title',{},c,`${s}, ${test}: measured ${m} m, model ${mod} m`);}
+  const rms=Math.sqrt(se/pts.length); const C=D.calib[key].C;
+  document.getElementById('calib-note').textContent=`Roughness C = ${C[0].toFixed(0)} (trunk) and ${C[1].toFixed(0)} (distribution). RMS error over ${pts.length} readings: ${rms.toFixed(2)} m. Red dots are more than 1 m off.`;
+  for(const k of ['guess','first','final']) document.getElementById('b-'+k).setAttribute('aria-pressed',k===key);
+}
+for(const k of ['guess','first','final']) document.getElementById('b-'+k).addEventListener('click',()=>drawCalib(k));
+drawCalib('final');
+
+/* ---------- Horizontal/vertical bars helper ---------- */
+function bars(id,data,{max,fmt,unit,hl,W=760,H=300,label}){
+  const svg=document.getElementById(id); const l=56,r=16,t=16,b=40;
+  const bw=(W-l-r)/data.length;
+  const Y=v=>H-b-v/max*(H-t-b);
+  const step=max>8?2:max>3?1:0.5;
+  for(let v=0;v<=max+1e-9;v+=step){el('line',{x1:l,x2:W-r,y1:Y(v),y2:Y(v),stroke:css('line')},svg);el('text',{x:l-8,y:Y(v)+4,'text-anchor':'end',class:'muted'},svg,+v.toFixed(1));}
+  el('text',{x:14,y:(t+H-b)/2,'text-anchor':'middle',class:'muted',transform:`rotate(-90 14 ${(t+H-b)/2})`},svg,label);
+  data.forEach((d,i)=>{const x=l+i*bw+bw*0.18, w=bw*0.64, h=H-b-Y(Math.min(d.v,max));
+    const rect=el('rect',{x,y:Y(Math.min(d.v,max)),width:w,height:Math.max(h,0.5),rx:2,fill:hl(d)?css('leak'):css('water')},svg);
+    el('title',{},rect,`${d.k}: ${fmt(d.v)} ${unit}`);
+    el('text',{x:x+w/2,y:H-b+16,'text-anchor':'middle'},svg,d.k);
+    el('text',{x:x+w/2,y:Y(Math.min(d.v,max))-5,'text-anchor':'middle',class:'muted'},svg,fmt(d.v));});
+}
+bars('deficit',D.deficit.map(d=>({k:d.s,v:d.v})),{max:12,fmt:v=>v.toFixed(1),unit:'m',hl:d=>d.v>3,label:'Deficit (m)'});
+bars('rank',D.score.map(d=>({k:d.n,v:d.rmse})),{max:13,fmt:v=>v<1?v.toFixed(2):v.toFixed(1),unit:'m',hl:d=>d.v<0.5,H:360,label:'Mismatch, RMS (m)'});
+
+/* ---------- Placement curve ---------- */
+(function(){const svg=document.getElementById('place');const W=760,H=300,l=56,r=20,t=16,b=44;
+  const n=D.placement.length; const X=k=>l+(k-1)/(n-1)*(W-l-r); const Y=v=>H-b-(v-50)/50*(H-t-b);
+  for(let v=50;v<=100;v+=10){el('line',{x1:l,x2:W-r,y1:Y(v),y2:Y(v),stroke:css('line')},svg);el('text',{x:l-8,y:Y(v)+4,'text-anchor':'end',class:'muted'},svg,v+'%');}
+  el('text',{x:(l+W-r)/2,y:H-6,'text-anchor':'middle',class:'muted'},svg,'Number of sensors (site added at each step)');
+  el('path',{d:D.placement.map((p,i)=>(i?'L':'M')+X(p.k)+' '+Y(p.pct)).join(' '),fill:'none',stroke:css('water'),'stroke-width':2.5},svg);
+  D.placement.forEach(p=>{el('circle',{cx:X(p.k),cy:Y(p.pct),r:4.5,fill:css('water')},svg);
+    el('text',{x:X(p.k),y:H-b+16,'text-anchor':'middle'},svg,p.k);
+    el('text',{x:X(p.k),y:Y(p.pct)-9,'text-anchor':'middle',class:'muted'},svg,p.n);});
+})();
+document.getElementById('q2').textContent=D.q_meter.toFixed(2)+' L/s';
+</script>
+
+</body></html>

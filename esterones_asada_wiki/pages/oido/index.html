@@ -1,0 +1,230 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Oído leak detector</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single reading column like an instrument data sheet; wide blocks (chart, tables) scroll inside their own frames. */
+:root{
+  --bg:#f3f5f4; --surface:#ffffff; --fg:#17211f; --muted:#56635f; --line:#d5dcd9;
+  --accent:#b4561f;      /* copper coil */
+  --accent-soft:#f3e2d6;
+  --band:#d9ebe6;        /* PVC leak band shading */
+  --band-ink:#1f6b5c;
+  --alt:#5a6fa8;         /* accelerometer trace */
+  --display:"Archivo",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121816; --surface:#1a2220; --fg:#e4ebe8; --muted:#9aa8a3; --line:#2e3a37;
+  --accent:#e08a52; --accent-soft:#3a2a20; --band:#1d3631; --band-ink:#7fc9b6; --alt:#94a7e0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121816; --surface:#1a2220; --fg:#e4ebe8; --muted:#9aa8a3; --line:#2e3a37;
+  --accent:#e08a52; --accent-soft:#3a2a20; --band:#1d3631; --band-ink:#7fc9b6; --alt:#94a7e0; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+main{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:48px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);font-weight:800;letter-spacing:-0.01em}
+h2{font-size:1.5rem;font-weight:700}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0;max-width:68ch}
+section{display:flex;flex-direction:column;gap:16px;min-width:0}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.15rem;color:var(--fg)}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+header{display:flex;flex-direction:column;gap:14px;border-bottom:2px solid var(--fg);padding-bottom:28px}
+.stamp{display:flex;flex-wrap:wrap;gap:8px 20px;font-family:var(--mono);font-size:.82rem;color:var(--muted)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.fig{background:var(--surface);padding:16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.fig .v{font-family:var(--mono);font-size:1.45rem;font-weight:500;color:var(--fg);font-variant-numeric:tabular-nums}
+.fig .v small{font-size:.8rem;color:var(--muted)}
+.fig .k{font-size:.85rem;color:var(--muted);line-height:1.4}
+.frame{background:var(--surface);border:1px solid var(--line);overflow-x:auto}
+.chart{padding:12px 8px 4px}
+.chart svg{display:block;width:100%;min-width:560px;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:0 16px 14px;font-size:.85rem;color:var(--muted)}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.92rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--bg)}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.ours td{background:var(--accent-soft)}
+tr.ours td:first-child{font-weight:600}
+.flow{font-family:var(--mono);font-size:.8rem;line-height:1.45;padding:16px;margin:0;white-space:pre;color:var(--fg)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.two > div{display:flex;flex-direction:column;gap:8px;min-width:0}
+ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+li{max-width:66ch}
+ol.steps{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:8px}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.file{border:1px solid var(--line);background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.file code{font-family:var(--mono);font-size:.85rem;color:var(--accent);word-break:break-all}
+.file span{font-size:.88rem;color:var(--muted);line-height:1.45}
+.note{border-left:3px solid var(--accent);padding:4px 0 4px 14px;color:var(--muted);font-size:.92rem}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+footer a{color:var(--accent)}
+</style>
+
+<main>
+<header>
+  <div class="eyebrow">Open hardware · Esterones ASADA · design v0.1</div>
+  <h1>Oído</h1>
+  <p class="lede">An open-source acoustic leak detector with the functions of a professional ground-microphone unit, tuned for buried PVC pipe, where leaks sound low: about 30 to 300 Hz.</p>
+  <div class="stamp"><span>3 Dec 2026</span><span>Design only, not yet built</span><span>Licence proposal: CERN-OHL-W 2.0 · MIT · CC BY 4.0</span></div>
+</header>
+
+<section aria-labelledby="k">
+  <h2 id="k">Key numbers</h2>
+  <div class="figs">
+    <div class="fig"><span class="v">$519–627</span><span class="k">Parts for one kit, US retail, before import costs</span></div>
+    <div class="fig"><span class="v">20.9 <small>V/(m/s)</small></span><span class="k">Geophone sensitivity with 1 kΩ damping shunt</span></div>
+    <div class="fig"><span class="v">≈6 <small>nm/s</small></span><span class="k">Electronic noise, input-referred, 30–300 Hz</span></div>
+    <div class="fig"><span class="v">&gt;50 <small>h</small></span><span class="k">Estimated battery life on 2 × 18650</span></div>
+  </div>
+</section>
+
+<section aria-labelledby="why">
+  <h2 id="why">Why a geophone</h2>
+  <p>A PVC leak shakes the ground at low frequency. A geophone measures ground <em>velocity</em> and is flat from its 10 Hz natural frequency upward. A piezo accelerometer, the usual sensor in commercial ground mics, gives less output for the same velocity as frequency drops, falling 6 dB per octave. The chart shows both responses to the same ground velocity, computed from the SM-24 datasheet values.</p>
+  <div class="frame">
+    <div class="chart"><svg id="resp" viewBox="0 0 760 330" role="img" aria-label="Relative response to constant ground velocity, 5 Hz to 2 kHz: geophone with 1 kilohm shunt flat above 10 Hz; open-circuit geophone peaks near 10 Hz; accelerometer rises 6 dB per octave and is about 30 dB lower at 30 Hz than at 1 kHz."></svg></div>
+    <div class="legend">
+      <span><i style="background:var(--accent)"></i>SM-24, 1 kΩ shunt (ζ = 0.69)</span>
+      <span><i style="background:var(--accent);opacity:.45"></i>SM-24, open circuit (ζ = 0.25)</span>
+      <span><i style="background:var(--alt)"></i>Accelerometer, same velocity (normalised at 1 kHz)</span>
+      <span><i style="background:var(--band);height:10px"></i>PVC leak band</span>
+    </div>
+  </div>
+  <p class="muted">Above about 240 Hz the SM-24 also responds to sideways motion, so levels there are for listening rather than measurement. A second input takes an IEPE accelerometer for metal fittings and higher frequencies.</p>
+</section>
+
+<section aria-labelledby="cmp">
+  <h2 id="cmp">How it compares</h2>
+  <div class="frame"><table>
+    <thead><tr><th>Unit</th><th>Ground sensor</th><th>Filter</th><th>Display</th><th>Logging</th><th>Price</th></tr></thead>
+    <tbody>
+      <tr class="ours"><td>Oído (this design)</td><td>SM-24 geophone, 3 kg head, feet or spikes</td><td>Two limits, 10 Hz steps below 500 Hz; 60 Hz notches; auto-suggest</td><td>Sunlit LCD: live and steady spectrum, level bar with MIN, last 12 points</td><td>GPS, levels, spectrum and 5 s audio per point; CSV, GeoJSON, LoRaWAN</td><td class="num">$519–627 parts</td></tr>
+      <tr><td>Sewerin AQUAPHON A 200</td><td>Piezo ground mics, 2.8–3 kg; touch and universal mics</td><td>Two limits, 0–12 kHz, 50 Hz steps below 1 kHz; auto scan</td><td>5.7" colour touch: spectrum, level with MIN/MAX, last 7 values</td><td>Over 70 measurements with audio; GNSS variant</td><td class="num">Dealer quote</td></tr>
+      <tr><td>SubSurface LD-15</td><td>Magnet sensor 10 V/g, resonance 950 Hz</td><td>30–5000, 30–800 Hz, notch 150/180 Hz</td><td>Analog meter</td><td>None</td><td class="num">$4,500</td></tr>
+      <tr><td>General Gen-Ear LE</td><td>Ground sensor with rods or magnet</td><td>Presets, unspecified</td><td>Battery light</td><td>None</td><td class="num">$3,059</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted">Competitor prices are US retail read on 3 Dec 2026. A 200 features are from Sewerin's published brochure and manual. Oído is a functional equivalent and uses no Sewerin firmware, design or branding.</p>
+</section>
+
+<section aria-labelledby="arch">
+  <h2 id="arch">Architecture</h2>
+  <div class="frame"><pre class="flow">GROUND MIC HEAD                   RECEIVER (handheld, chest harness)
+SM-24 + 1 kΩ shunt ──M12──► INA828 (G≈32) ─┐
+CONTACT PROBE                                ├─► WM8960 codec ◄─I²S 16 kHz─► ESP32-S3 (Heltec V3)
+geophone on rod/magnet, or IEPE ──M12──► ────┘        │                      ├─ Sharp LCD 2.7" 400×240
+                                               headphone out                ├─ microSD: points, WAV
+                                          (limiter + impulse gate)          ├─ GNSS with PPS
+                                                    │                       ├─ encoder + 4 keys
+                                          earmuff headphones                └─ LoRa 915 MHz uplink (optional)
+                                                                   2 × 18650 · USB-C · low-noise 5 V analog rail</pre></div>
+  <div class="two">
+    <div><h3>Measurement</h3><p>Each 5 s measurement returns L<sub>min</sub>, L10, mean and max of the band level in dB re 1 nm/s. Calibrated units mean two units, or two years of surveys, can be compared directly.</p></div>
+    <div><h3>Steady spectrum</h3><p>During a measurement the spectrum shows the 10th-percentile level in each frequency bin. The leak's continuous hiss stays; footsteps, cars and voices drop out.</p></div>
+    <div><h3>Point comparison</h3><p>The last 12 points appear as bars. Mark a quiet spot as the reference and the bars show dB above it. A route profile plots level against distance walked.</p></div>
+    <div><h3>Hearing protection</h3><p>Earmuff headphones, a fast impulse gate, mute while the sensor moves, a firmware limiter at 85 dB SPL, and series resistors that cap the output even if firmware fails.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="cost">
+  <h2 id="cost">Cost by assembly</h2>
+  <div class="frame"><table>
+    <thead><tr><th>Assembly</th><th>Main parts</th><th>USD</th></tr></thead>
+    <tbody>
+      <tr><td>Receiver</td><td>Heltec V3, WM8960, Sharp LCD, GNSS, microSD, front-end PCB, IP67 box, cells</td><td class="num">$280</td></tr>
+      <tr><td>Ground mic head</td><td>SM-24, machined steel mass, feet and spikes, hood, cable, rod</td><td class="num">$179</td></tr>
+      <tr><td>Contact probe</td><td>Second SM-24, steel body, probe rods, magnet, cable</td><td class="num">$133</td></tr>
+      <tr><td>Headphones</td><td>Earmuffs with wired audio input</td><td class="num">$35</td></tr>
+      <tr><td>IEPE probe (option)</td><td>500–1000 mV/g accelerometer, magnet base, cable</td><td class="num">$280</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Two lines were checked on vendor pages on 3 Dec 2026 (Heltec V3 $24.95, SM-24 $69.95); the rest are estimates to confirm when ordering. Shipping, duty and 13% IVA into Costa Rica typically add 20 to 35%.</p>
+</section>
+
+<section aria-labelledby="build">
+  <h2 id="build">Build and test</h2>
+  <div class="two">
+    <div>
+      <h3>Build order</h3>
+      <ol class="steps">
+        <li>Bench listener: Heltec, codec, INA828 on perfboard, SM-24.</li>
+        <li>Measurement core and spectra, checked against Python.</li>
+        <li>Display pages, encoder, presets, point comparison.</li>
+        <li>Logging, GNSS, GeoJSON export, Wi-Fi download page.</li>
+        <li>Hearing protection, tested before field use.</li>
+        <li>Custom PCB, enclosure, field trials.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Proving it works</h3>
+      <ul>
+        <li>Geophone coil step test gives natural frequency, damping and sensitivity without a shaker.</li>
+        <li>Noise floor with a 270 Ω dummy load, target under 10 nV/√Hz.</li>
+        <li>A buried 3 m length of 2" PVC with swappable 1, 2 and 3 mm orifice plugs.</li>
+        <li>Targets: 6 dB contrast over a 2 mm leak, peak within ±0.5 m, ±2 dB between operators.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="files">
+  <h2 id="files">Design package</h2>
+  <p class="muted">Folder <span class="mono">acoustic-leak-detector/</span> in the project files.</p>
+  <div class="files">
+    <div class="file"><code>01-requirements.md</code><span>Reference specs, site conditions, requirements R1–R24</span></div>
+    <div class="file"><code>02-architecture-and-electronics.md</code><span>Sensors, analog front end, power, pin map</span></div>
+    <div class="file"><code>03-firmware-and-dsp.md</code><span>Signal chain, spectra, measurement, data format</span></div>
+    <div class="file"><code>04-mechanical.md</code><span>Sensor head, probe, receiver, cables</span></div>
+    <div class="file"><code>05-bill-of-materials.md</code><span>Parts and prices, with CSV</span></div>
+    <div class="file"><code>06-test-plan.md</code><span>Bench, safety, environmental and field tests</span></div>
+  </div>
+</section>
+
+<footer>Sources: <a href="https://www.sewerin.com/fileadmin/Sewerin/Website/documents/brochures/en/Brochure_AQUAPHON_A200-A150_en.pdf">Sewerin A 200/A 150 brochure</a> · <a href="https://media.coreandmain.com/mdm/Original/10013/LD-15_Specs%20Sheet.pdf">LD-15 spec sheet</a> · <a href="https://drainbrain.com/app/uploads/2024/06/2024-Gen-EarLE.pdf">Gen-Ear LE catalogue</a> · <a href="https://proto-pic.co.uk/content/SM-24.pdf">SM-24 datasheet</a></footer>
+</main>
+
+<script>
+(function(){
+  var svg=document.getElementById('resp'); if(!svg) return;
+  var NS='http://www.w3.org/2000/svg';
+  var W=760,H=330,L=56,R=16,T=14,B=40, pw=W-L-R, ph=H-T-B;
+  var fmin=5,fmax=2000,dmin=-40,dmax=15;
+  function x(f){return L+pw*Math.log(f/fmin)/Math.log(fmax/fmin)}
+  function y(d){return T+ph*(dmax-d)/(dmax-dmin)}
+  function el(n,a,txt){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e}
+  // PVC band
+  el('rect',{x:x(30),y:T,width:x(300)-x(30),height:ph,fill:'var(--band)'});
+  el('text',{x:(x(30)+x(300))/2,y:T+16,'text-anchor':'middle','font-size':12,fill:'var(--band-ink)','font-family':'IBM Plex Mono, monospace'},'PVC leak band 30–300 Hz');
+  // grid
+  [5,10,20,50,100,200,500,1000,2000].forEach(function(f){
+    el('line',{x1:x(f),x2:x(f),y1:T,y2:T+ph,stroke:'var(--line)','stroke-width':1});
+    el('text',{x:x(f),y:H-B+16,'text-anchor':'middle','font-size':11,fill:'var(--muted)','font-family':'IBM Plex Mono, monospace'},f>=1000?(f/1000)+'k':f);
+  });
+  for(var d=-40;d<=10;d+=10){
+    el('line',{x1:L,x2:L+pw,y1:y(d),y2:y(d),stroke:'var(--line)','stroke-width':1});
+    el('text',{x:L-8,y:y(d)+4,'text-anchor':'end','font-size':11,fill:'var(--muted)','font-family':'IBM Plex Mono, monospace'},(d>0?'+':'')+d);
+  }
+  el('text',{x:L+pw/2,y:H-6,'text-anchor':'middle','font-size':12,fill:'var(--muted)','font-family':'IBM Plex Sans, sans-serif'},'Frequency, Hz');
+  el('text',{x:14,y:T+ph/2,'text-anchor':'middle','font-size':12,fill:'var(--muted)','font-family':'IBM Plex Sans, sans-serif',transform:'rotate(-90 14 '+(T+ph/2)+')'},'Relative output, dB');
+  // spurious marker
+  el('line',{x1:x(240),x2:x(240),y1:T+24,y2:T+ph,stroke:'var(--muted)','stroke-width':1,'stroke-dasharray':'4 4'});
+  el('text',{x:x(240)+6,y:y(-34),'font-size':11,fill:'var(--muted)','font-family':'IBM Plex Mono, monospace'},'SM-24 spurious >240 Hz');
+  function path(fn){var p='';for(var i=0;i<=300;i++){var f=fmin*Math.pow(fmax/fmin,i/300);var v=Math.max(dmin,Math.min(dmax,fn(f)));p+=(i?'L':'M')+x(f).toFixed(1)+' '+y(v).toFixed(1)}return p}
+  function geo(z){return function(f){var r=f/10;var m=r*r/Math.sqrt(Math.pow(1-r*r,2)+Math.pow(2*z*r,2));return 20*Math.log10(m)}}
+  el('path',{d:path(geo(0.25)),fill:'none',stroke:'var(--accent)','stroke-width':2,opacity:.45});
+  el('path',{d:path(geo(0.69)),fill:'none',stroke:'var(--accent)','stroke-width':2.5});
+  el('path',{d:path(function(f){return 20*Math.log10(f/1000)}),fill:'none',stroke:'var(--alt)','stroke-width':2.5});
+  el('rect',{x:L,y:T,width:pw,height:ph,fill:'none',stroke:'var(--line)'});
+})();
+</script>
+
+</body></html>
