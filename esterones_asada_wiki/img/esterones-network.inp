@@ -1,0 +1,168 @@
+[TITLE]
+ASADA Esterones network model, 10 Dec 2026. Pipe sizes ASSUMED, elevations SRTM +-5 m, demands = 9 Dec night tests (m3/h). Not calibrated for pressure.
+
+[JUNCTIONS]
+;ID                      Elevation       Demand Pattern                 
+ J1                              37.4               0                            ;
+ J5                              19.4            1.08                            ;
+ J6                              11.9            1.08                            ;
+ EST                               60            3.24                            ;
+ J2                              28.1               0                            ;
+ LC                              21.8               1                            ;
+ J3                              16.1               0                            ;
+ PAN                             42.7            2.16                            ;
+ BQ                              29.3            2.16                            ;
+ BVa                               18               0                            ;
+ J5a                             18.4               0                            ;
+ B1                              15.2               0                            ;
+ B2                              15.1               0                            ;
+ B3                              12.2               0                            ;
+ B4                              10.2               0                            ;
+ B5                              18.4               0                            ;
+ B6                              18.7            7.56                            ;
+ PH                                13               0                            ;
+
+[RESERVOIRS]
+;ID                                   Head                  Pattern
+ W                                  5                            ;
+
+[TANKS]
+;ID                              Elevation           Init Level            Min Level            Max Level             Diameter           Min Volume Volume Curve         Overflow            
+ T                               69.6             1.5               0            2.25    8.2918595873               0                                             ;
+
+[PIPES]
+;ID                   Node1                Node2                              Length             Diameter            Roughness           Minor Loss               Status
+ P1                   T                    J1                               329           102.3             140               0                 Open   ;
+ P2                   J1                   J5                               332            77.9             140               0                 Open   ;
+ P3                   J5                   J6                               684            77.9             140               0                 Open   ;
+ P4                   J6                   EST                             1299            52.5             140               0                 Open   ;
+ P5                   J1                   J2                               561            77.9             140               0                 Open   ;
+ P6                   J2                   LC                               388            52.5             140               0                 Open   ;
+ P7                   J2                   J3                               312            77.9             140               0                 Open   ;
+ P8                   J3                   PAN                             1170            52.5             140               0                 Open   ;
+ P9                   J3                   BQ                              1750            52.5             140               0                 Open   ;
+ P10                  J5                   BVa                              382            52.5             140               0                 Open   ;
+ P11                  BVa                  J5a                              360            52.5             140               0                 Open   ;
+ P12                  J5a                  B1                               119            52.5             140               0                 Open   ;
+ P13                  B1                   B2                               119            52.5             140               0                 Open   ;
+ P14                  B2                   B3                               109            52.5             140               0                 Open   ;
+ P15                  B3                   B4                               127            52.5             140               0                 Open   ;
+ P16                  B4                   B5                               128            52.5             140               0                 Open   ;
+ P17                  B5                   B6                               101            52.5             140               0                 Open   ;
+ P0                   PH                   T                                700            77.9             140               0                 Open   ;
+
+[PUMPS]
+;ID                   Node1                Node2                Properties          
+ PUMP                 W                    PH                   HEAD     PC                     ;
+
+[VALVES]
+;ID                   Node1                Node2                            Diameter Type              Setting           Minor Loss
+
+[TAGS]
+;type      name       tag       
+
+[DEMANDS]
+;ID        Demand     Pattern   
+
+[STATUS]
+;ID        Setting   
+
+[PATTERNS]
+;ID        Multipliers
+
+[CURVES]
+;ID         X-Value      Y-Value     
+;PUMP: PC
+ PC            10.400000    67.000000   ;
+
+
+[CONTROLS]
+
+[RULES]
+
+[ENERGY]
+GLOBAL PRICE           0.0000
+
+[EMITTERS]
+;ID        Flow coefficient
+
+[QUALITY]
+
+[SOURCES]
+;Node      Type       Quality    Pattern   
+
+[REACTIONS]
+;Type           Pipe/Tank               Coefficient
+
+ ORDER BULK 1
+ ORDER TANK 1
+ ORDER WALL 1
+ GLOBAL BULK 0.0000    
+ GLOBAL WALL 0.0000    
+
+[MIXING]
+;Tank ID             Model Fraction
+
+[TIMES]
+DURATION             00:00:00
+HYDRAULIC TIMESTEP   01:00:00
+QUALITY TIMESTEP     00:06:00
+PATTERN TIMESTEP     01:00:00
+PATTERN START        00:00:00
+REPORT TIMESTEP      01:00:00
+REPORT START         00:00:00
+START CLOCKTIME      00:00:00 AM
+RULE TIMESTEP        00:06:00
+STATISTIC            NONE      
+
+[REPORT]
+
+[OPTIONS]
+UNITS                CMH                 
+HEADLOSS             H-W                 
+SPECIFIC GRAVITY     1
+VISCOSITY            1
+TRIALS               200
+ACCURACY             0.001
+CHECKFREQ            2
+MAXCHECK             10
+UNBALANCED           STOP                
+PATTERN              1                   
+DEMAND MULTIPLIER    1
+EMITTER EXPONENT     0.5
+QUALITY              NONE                
+DIFFUSIVITY          1
+TOLERANCE            0.01
+
+[COORDINATES]
+;Node      X-Coord    Y-Coord   
+T                 -85.567831000          9.891017000
+W                 -85.562861000          9.892301000
+J1                -85.566567000          9.892922000
+J5                -85.563823000          9.892688000
+J6                -85.558606000          9.894867000
+EST               -85.555596000          9.898838000
+J2                -85.571596000          9.892952000
+LC                -85.572703000          9.889696000
+J3                -85.574391000          9.892449000
+PAN               -85.584021000          9.896321000
+BQ                -85.589075000          9.891519000
+BVa               -85.563173000          9.889414000
+J5a               -85.565439000          9.887294000
+B1                -85.566091000          9.886443000
+B2                -85.566686000          9.885563000
+B3                -85.566933000          9.884616000
+B4                -85.567141000          9.883492000
+B5                -85.567279000          9.882353000
+B6                -85.567741000          9.881600000
+PH                -85.562761000          9.892301000
+
+[VERTICES]
+;Link      X-Coord    Y-Coord   
+
+[LABELS]
+
+[BACKDROP]
+UNITS    NONE
+
+[END]
