@@ -1,0 +1,45 @@
+# What the raw LOGO tags mean. Edit freely; the server re-reads this file on change.
+# Stored data is raw, so relabelling or rescaling is retroactive. If you change pump.tag,
+# run:  curl -X POST -H "Authorization: Bearer $INGEST_TOKEN" https://<host>/api/admin/recompute
+site: esterones-pump-house
+timezone: America/Costa_Rica
+
+pump:
+  tag: Q1            # ASSUMPTION until install day: the LOGO output that drives the pump contactor
+  on_above: 0.5      # for an analog tag (e.g. a current clamp in amps) set a threshold like 3
+  flow_m3h: 12       # team figure: 135 m3 tank fills in ~11 h. Replace with Octave meter data.
+  power_kw: 5.5      # Pearl 5 HP single-phase motor, estimated input power
+
+baseline_kwh_day: 131   # ICE meter average May-Sep 2026 (old 55G50 pump end)
+
+# Raw tag -> label/unit/scale. value = raw * scale + offset.
+# LOGO analog inputs read 0..1000 for 0..10 V. A 0-10 V, 0-16 bar transducer is scale 0.016.
+tags:
+  Q1:  {label: "Output Q1 (pump? confirm)"}
+  Q2:  {label: "Output Q2"}
+  Q3:  {label: "Output Q3"}
+  Q4:  {label: "Output Q4"}
+  I1:  {label: "Input I1"}
+  I2:  {label: "Input I2"}
+  I3:  {label: "Input I3"}
+  I4:  {label: "Input I4"}
+  I5:  {label: "Input I5"}
+  I6:  {label: "Input I6"}
+  I7:  {label: "Input I7"}
+  I8:  {label: "Input I8"}
+  AI1: {label: "Analog AI1 (I7 terminal)", unit: "raw"}
+  AI2: {label: "Analog AI2 (I8 terminal)", unit: "raw"}
+  AI3: {label: "Analog AI3 (I1 terminal)", unit: "raw"}
+  AI4: {label: "Analog AI4 (I2 terminal)", unit: "raw"}
+  _ok: {label: "LOGO answered the poll"}
+  _poll_ms: {label: "Poll time", unit: "ms"}
+
+# Which tags the dashboard charts. Digital charts are drawn as steps.
+charts:
+  digital: [Q1, Q2, I1, I2, I3, I4]
+  analog: [AI1, AI2]
+
+alerts:
+  ntfy_topic: ""       # e.g. a long random topic on ntfy.sh, or a full URL to your own ntfy
+  stale_minutes: 15
+  max_run_hours: 20

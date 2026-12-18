@@ -17,7 +17,8 @@
 #     bunker's :8080) BYPASS the INPUT chain via DNAT/FORWARD, so INPUT can't
 #     filter them. Docker's `DOCKER-USER` chain is the sanctioned hook that runs
 #     BEFORE Docker's own rules. We seal all published ports to the world EXCEPT
-#     80/443. DOCKER-USER is wiped when the daemon restarts, so we make it durable
+#     80/443 and 8883 (MQTT over TLS for the Esterones pump controller, the
+#     mosquitto service: password-only, no anonymous access). DOCKER-USER is wiped when the daemon restarts, so we make it durable
 #     with a systemd unit (After=docker.service) + a docker.service drop-in
 #     (ExecStartPost) that re-applies it on every daemon start.
 #
@@ -81,10 +82,10 @@ systemctl enable --now nave-fw.service >/dev/null 2>&1 && echo "  nave-fw.servic
 
 # ---- Layer 2: DOCKER-USER (published ports) — docker hosts only ----------
 if command -v docker >/dev/null 2>&1; then
-  echo "-- DOCKER-USER seal (published ports except 80/443) --"
+  echo "-- DOCKER-USER seal (published ports except 80/443, 8883) --"
   cat > /usr/local/sbin/nave-docker-fw.sh <<'DFW'
 #!/bin/sh
-# Seal Docker-PUBLISHED ports to the world except 80/443. Runs on every docker
+# Seal Docker-PUBLISHED ports to the world except 80/443 and 8883 (pump MQTT/TLS). Runs on every docker
 # start (DOCKER-USER is recreated empty each time). Never touches host INPUT, so
 # it cannot affect SSH.
 set -u
@@ -94,6 +95,8 @@ EXT=$(ip route show default 2>/dev/null | awk '{print $5; exit}')
 iptables -n -L DOCKER-USER >/dev/null 2>&1 || exit 1      # chain must exist (docker up)
 iptables -F DOCKER-USER 2>/dev/null || exit 1
 iptables -A DOCKER-USER -i "$EXT" -p tcp -m conntrack --ctstate NEW -m multiport --dports 80,443 -j RETURN
+# 8883: MQTT over TLS for the Esterones pump controller (mosquitto service; password + TLS, no anonymous).
+iptables -A DOCKER-USER -i "$EXT" -p tcp -m conntrack --ctstate NEW --dport 8883 -j RETURN
 iptables -A DOCKER-USER -i "$EXT" -p tcp -m conntrack --ctstate NEW -j DROP
 iptables -A DOCKER-USER -j RETURN
 echo "  DOCKER-USER rules on $EXT: $(iptables -S DOCKER-USER | grep -c '^-A')"
@@ -119,7 +122,7 @@ DROP
   systemctl daemon-reload >/dev/null 2>&1 || true
   systemctl enable nave-docker-fw.service >/dev/null 2>&1 || true
   if /usr/local/sbin/nave-docker-fw.sh; then
-    echo "  DOCKER-USER: world reaches only 80/443; other published ports (e.g. :8080) sealed"
+    echo "  DOCKER-USER: world reaches only 80/443 and 8883 (pump MQTT/TLS); other published ports (e.g. :8080) sealed"
   else
     echo "  (DOCKER-USER not applied — is docker up? re-run after 'systemctl start docker')"
   fi

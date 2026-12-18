@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esterones pump house</title>
+<link rel="stylesheet" href="/static/uPlot.min.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="viz-root">
+<header>
+  <div>
+    <h1>Esterones pump house</h1>
+    <p class="sub" id="sub">Loading…</p>
+  </div>
+  <nav class="range" role="group" aria-label="Time range">
+    <button data-h="24" class="on">24 h</button>
+    <button data-h="168">7 days</button>
+    <button data-h="720">30 days</button>
+    <a id="csv" class="btn" href="/api/export.csv">CSV</a>
+  </nav>
+</header>
+
+<section class="tiles">
+  <div class="tile"><span class="k">Pump</span><span class="v" id="t-pump">–</span><span class="s" id="t-pump-s"></span></div>
+  <div class="tile"><span class="k">Data link</span><span class="v" id="t-link">–</span><span class="s" id="t-link-s"></span></div>
+  <div class="tile"><span class="k">Pump hours today</span><span class="v" id="t-hours">–</span><span class="s" id="t-hours-s"></span></div>
+  <div class="tile"><span class="k">Starts today</span><span class="v" id="t-starts">–</span><span class="s" id="t-starts-s"></span></div>
+  <div class="tile"><span class="k">Est. kWh today</span><span class="v" id="t-kwh">–</span><span class="s" id="t-kwh-s"></span></div>
+</section>
+
+<h2>Raw trends</h2>
+<p class="note">Straight from the controller, before any interpretation. Pump state is the fraction of each interval the pump was on.</p>
+<div class="card"><h3 id="pump-title">Pump state</h3><div id="c-pump"></div></div>
+<div class="card"><h3>Digital inputs and outputs</h3><div id="c-digital"></div></div>
+<div class="card"><h3>Analog values</h3><div id="c-analog"></div></div>
+
+<h2>Daily totals</h2>
+<p class="note" id="daily-note">Volume and energy are estimates: pump hours × assumed flow and power (set in tags.yaml). Days with incomplete data are marked in the table.</p>
+<div class="grid2">
+  <div class="card"><h3>Pump hours per day</h3><div id="c-hours"></div></div>
+  <div class="card"><h3>Estimated kWh per day</h3><div id="c-kwh"></div></div>
+  <div class="card"><h3>Pump starts per day</h3><div id="c-starts"></div></div>
+  <div class="card"><h3>Estimated m³ pumped per day</h3><div id="c-m3"></div></div>
+</div>
+<details class="card"><summary>Daily table</summary><table id="tbl-daily"></table></details>
+
+<h2>Pump runs</h2>
+<div class="card"><table id="tbl-runs"></table></div>
+
+<h2>Every tag, latest value</h2>
+<p class="note">Use this on install day: switch something at the panel and watch which tag changes.</p>
+<div class="card"><table id="tbl-tags"></table></div>
+
+<footer>Data refreshes every 30 s. Times are Costa Rica time.</footer>
+<script src="/static/uPlot.iife.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
