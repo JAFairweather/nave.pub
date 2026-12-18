@@ -24,6 +24,14 @@ ok "mosh UDP range accepted on tailscale0 only" 'grep -qE "^ *iifname \"tailscal
 ok "no other iifname rule" '[ "$(grep -c iifname <<<"$nft")" = 2 ]'
 ok "the success message names the media ports" 'grep -q "tailnet-only 3689,4533,8420,13378" "$here/firewall.sh"'
 
+# Layer 2 (Docker-published ports): only 80/443 and the pump broker's 8883 get through DOCKER-USER.
+dfw=$(awk "/^  cat > \/usr\/local\/sbin\/nave-docker-fw.sh <<'DFW'\$/{f=1;next} /^DFW\$/{f=0} f" "$here/firewall.sh")
+ok "the docker seal is extracted" '[ -n "$dfw" ]'
+ok "docker seal lets 80 and 443 through" 'grep -qE -- "--dports 80,443 -j RETURN" <<<"$dfw"'
+ok "docker seal lets 8883 (pump MQTT/TLS) through" 'grep -qE -- "--dport 8883 -j RETURN" <<<"$dfw"'
+ok "docker seal opens nothing else" '[ "$(grep -c -- "-j RETURN" <<<"$dfw")" = 3 ]'
+ok "docker seal then drops new connections" 'grep -qE -- "--ctstate NEW -j DROP" <<<"$dfw"'
+
 # nft's own parser, when this host lets an unprivileged user make a network namespace (CI runners do; skip otherwise).
 if command -v nft >/dev/null 2>&1 && unshare -rn true 2>/dev/null; then
   ok "nft -c accepts the table" 'unshare -rn nft -c -f - <<<"$nft" 2>/dev/null'

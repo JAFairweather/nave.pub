@@ -1,0 +1,16 @@
+# The pump controller may only publish its own data.
+user esterones-logo
+topic write esterones/logo/#
+
+# A Shelly meter (later) may publish and receive its own RPC on its prefix.
+user esterones-shelly
+topic readwrite esterones/shelly/#
+
+# Installer test login (MQTT Explorer at home): may read everything and write a test topic.
+user esterones-test
+topic read esterones/#
+topic write esterones/test/#
+
+# The bridge reads everything under esterones/.
+user pump-bridge
+topic read esterones/#
