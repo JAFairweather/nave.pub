@@ -507,7 +507,7 @@ bunker.nave.pub {
 # pump-api (deploy/pump). Samples come in from pump-bridge on the internal network, so the
 # write endpoints are closed to the internet here. The same name's certificate is what the
 # mosquitto service serves on :8883, so keep this block even if the dashboard moves.
-pump.nave.pub {
+pump.esterones.caudal.earth {
 	encode gzip zstd
 	header X-Robots-Tag "noindex, nofollow"
 	@internal path /api/ingest /api/admin/*

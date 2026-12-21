@@ -265,7 +265,7 @@ services:
   # Esterones pump house (ASADA water system). The LOGO! controller at the pump house
   # publishes its own status over MQTT/TLS to `mosquitto` (port 8883, the only new port
   # this box publishes; see ops/firewall.sh). `pump-bridge` turns those messages into
-  # samples for `pump-api`, the dashboard at pump.nave.pub. Code and config: ./pump.
+  # samples for `pump-api`, the dashboard at pump.esterones.caudal.earth. Code and config: ./pump.
   # Box-local secrets: ./pump.env and ./pump/mosquitto/passwd, both made by
   # ops/pump-setup.sh. Without them these three restart-loop; nothing else is affected.
   pump-api:
@@ -305,14 +305,14 @@ services:
     restart: unless-stopped
     entrypoint: ["/bin/sh", "/src/entrypoint.sh"]
     environment:
-      - MQTT_DOMAIN=pump.nave.pub
+      - MQTT_DOMAIN=pump.esterones.caudal.earth
     ports:
       - "8883:8883"               # MQTT over TLS for the pump controller (DOCKER-USER allows it)
     expose:
       - "1883"                    # plain MQTT, nave network only (the bridge)
     volumes:
       - ./pump/mosquitto:/src:ro
-      - caddy_data:/caddy:ro      # Caddy's Let's Encrypt cert for pump.nave.pub
+      - caddy_data:/caddy:ro      # Caddy's Let's Encrypt cert for pump.esterones.caudal.earth
     networks: [nave]
 
   caddy:
