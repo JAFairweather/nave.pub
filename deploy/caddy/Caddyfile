@@ -510,7 +510,10 @@ bunker.nave.pub {
 pump.esterones.caudal.earth {
 	# Let's Encrypt only (no ZeroSSL fallback): the pump controller trusts one root certificate,
 	# ISRG Root X1, imported by hand, and mosquitto serves this same certificate on :8883.
+	# RSA key: Let's Encrypt's default ECDSA chain (YE intermediates) ends at ISRG Root YE / X2,
+	# not X1, and the controller's ECDSA support is unknown. RSA chains via YR / R-series to X1.
 	tls {
+		key_type rsa2048
 		issuer acme {
 			dir https://acme-v02.api.letsencrypt.org/directory
 		}
