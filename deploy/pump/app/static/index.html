@@ -4,22 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Esterones pump house</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M46.1 14.6A22 22 0 1 0 46.1 49.4' fill='none' stroke='%230f7f93' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M26 32h30' stroke='%230c4a57' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='26' cy='32' r='5.5' fill='%230c4a57'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/static/uPlot.min.css">
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body class="viz-root">
-<header>
-  <div>
-    <h1>Esterones pump house</h1>
-    <p class="sub" id="sub">Loading…</p>
+<header class="hero">
+  <div class="hero-in">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+        <path d="M46.1 14.6A22 22 0 1 0 46.1 49.4" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" class="ring"/>
+        <path d="M26 32h30" fill="none" stroke-width="7" stroke-linecap="round" class="flow"/>
+        <circle cx="26" cy="32" r="5.5" class="node"/>
+      </svg>
+      <div>
+        <p class="eyebrow">Caudal · Argos pump monitor</p>
+        <h1>Esterones pump house</h1>
+        <p class="sub" id="sub">Loading…</p>
+      </div>
+    </div>
+    <nav class="range" role="group" aria-label="Time range">
+      <button data-h="24" class="on">24 h</button>
+      <button data-h="168">7 days</button>
+      <button data-h="720">30 days</button>
+      <a id="csv" class="btn" href="/api/export.csv">CSV</a>
+    </nav>
   </div>
-  <nav class="range" role="group" aria-label="Time range">
-    <button data-h="24" class="on">24 h</button>
-    <button data-h="168">7 days</button>
-    <button data-h="720">30 days</button>
-    <a id="csv" class="btn" href="/api/export.csv">CSV</a>
-  </nav>
+  <svg class="pipe" viewBox="0 0 1200 60" preserveAspectRatio="none" width="100%" height="60" aria-hidden="true">
+    <path class="pipe-wall" d="M0 34H1200"/>
+    <path class="pipe-flow" d="M0 34H1200"/>
+  </svg>
 </header>
+<main>
 
 <section class="tiles">
   <div class="tile"><span class="k">Pump</span><span class="v" id="t-pump">–</span><span class="s" id="t-pump-s"></span></div>
@@ -52,7 +71,8 @@
 <p class="note">Use this on install day: switch something at the panel and watch which tag changes.</p>
 <div class="card"><table id="tbl-tags"></table></div>
 
-<footer>Data refreshes every 30 s. Times are Costa Rica time.</footer>
+</main>
+<footer>Data refreshes every 30 s. Times are Costa Rica time. Part of <a href="https://caudal.earth/">Caudal</a>.</footer>
 <script src="/static/uPlot.iife.min.js"></script>
 <script src="/static/app.js"></script>
 </body>

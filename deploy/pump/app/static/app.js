@@ -16,7 +16,7 @@ const width = (el) => Math.max(280, el.clientWidth || el.parentElement.clientWid
 
 function baseOpts(el, height, yRange, yLabel) {
   const grid = { stroke: css("--grid"), width: 1 };
-  const axis = { stroke: css("--ink-2"), grid, ticks: { stroke: css("--axis"), width: 1 }, font: "11px system-ui" };
+  const axis = { stroke: css("--ink-2"), grid, ticks: { stroke: css("--axis"), width: 1 }, font: "11px 'Bricolage Grotesque', system-ui" };
   return {
     width: width(el), height,
     tzDate: (ts) => uPlot.tzDate(new Date(ts * 1000), TZ),
@@ -150,6 +150,7 @@ async function drawStatus() {
   const on = s.pump_on;
   $("t-pump").innerHTML = stale ? `<span class="badge"><span class="dot off"></span>Unknown</span>`
     : `<span class="badge"><span class="dot ${on ? "good" : "off"}"></span>${on ? "Running" : "Stopped"}</span>`;
+  document.body.dataset.pump = stale ? "unknown" : on ? "on" : "off";  // drives the header pipe animation
   $("t-pump-s").textContent = s.pump_since ? `since ${fmtTime(s.pump_since, true)} (${fmtDur((now - s.pump_since) / 3600)})` : "";
 
   $("tbl-tags").innerHTML = `<tr><th>Tag</th><th>Meaning (tags.yaml)</th><th class="num">Raw</th><th class="num">Value</th><th>Unit</th></tr>` +
