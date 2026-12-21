@@ -56,3 +56,8 @@ secrets/*.tmp
 secrets/*.plain*
 !secrets/*.enc.env
 waggle-wake.env
+# Esterones pump house: INGEST_TOKEN + the bridge's MQTT password (ops/pump-setup.sh)
+pump.env
+# Mosquitto users and the installer credentials sheet (ops/pump-setup.sh), box-local
+pump/mosquitto/passwd
+pump-credentials.txt

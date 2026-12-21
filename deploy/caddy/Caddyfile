@@ -502,3 +502,15 @@ transport.nave.pub {
 bunker.nave.pub {
 	reverse_proxy bunker46-web:8080
 }
+
+# Esterones pump house (the ASADA water system's pump controller): dashboard + read API from
+# pump-api (deploy/pump). Samples come in from pump-bridge on the internal network, so the
+# write endpoints are closed to the internet here. The same name's certificate is what the
+# mosquitto service serves on :8883, so keep this block even if the dashboard moves.
+pump.esterones.caudal.earth {
+	encode gzip zstd
+	header X-Robots-Tag "noindex, nofollow"
+	@internal path /api/ingest /api/admin/*
+	respond @internal 404
+	reverse_proxy pump-api:8080
+}

@@ -262,6 +262,59 @@ services:
       retries: 3
       start_period: 20s
 
+  # Esterones pump house (ASADA water system). The LOGO! controller at the pump house
+  # publishes its own status over MQTT/TLS to `mosquitto` (port 8883, the only new port
+  # this box publishes; see ops/firewall.sh). `pump-bridge` turns those messages into
+  # samples for `pump-api`, the dashboard at pump.esterones.caudal.earth. Code and config: ./pump.
+  # Box-local secrets: ./pump.env and ./pump/mosquitto/passwd, both made by
+  # ops/pump-setup.sh. Without them these three restart-loop; nothing else is affected.
+  pump-api:
+    build:
+      context: ./pump
+    image: pump-telemetry:latest
+    restart: unless-stopped
+    env_file:
+      - path: ./pump.env
+        required: false
+    volumes:
+      - pump_data:/data
+      - ./pump/tags.yaml:/srv/tags.yaml:ro
+    expose:
+      - "8080"
+    networks: [nave]
+
+  pump-bridge:
+    build:
+      context: ./pump
+    image: pump-telemetry:latest
+    restart: unless-stopped
+    command: ["python", "-m", "app.bridge"]
+    env_file:
+      - path: ./pump.env
+        required: false
+    environment:
+      - MQTT_HOST=mosquitto
+      - MQTT_PORT=1883
+      - MQTT_USER=pump-bridge
+      - INGEST_URL=http://pump-api:8080/api/ingest
+    depends_on: [pump-api, mosquitto]
+    networks: [nave]
+
+  mosquitto:
+    image: eclipse-mosquitto:2.0.20
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "/src/entrypoint.sh"]
+    environment:
+      - MQTT_DOMAIN=pump.esterones.caudal.earth
+    ports:
+      - "8883:8883"               # MQTT over TLS for the pump controller (DOCKER-USER allows it)
+    expose:
+      - "1883"                    # plain MQTT, nave network only (the bridge)
+    volumes:
+      - ./pump/mosquitto:/src:ro
+      - caddy_data:/caddy:ro      # Caddy's Let's Encrypt cert for pump.esterones.caudal.earth
+    networks: [nave]
+
   caddy:
     image: caddy:2-alpine
     restart: unless-stopped
@@ -305,3 +358,4 @@ volumes:
   caddy_data:
   caddy_config:
   nact_data:
+  pump_data:
