@@ -22,8 +22,10 @@ chown -R mosquitto:mosquitto /mosquitto/config; chmod 700 /mosquitto/config/pass
 SUM=$(md5sum "$CRT" | cut -d' ' -f1)
 mosquitto -c /mosquitto/config/mosquitto.conf &
 PID=$!
+# Check every minute, so a broker that dies (e.g. bad config) takes the container down
+# with it and Docker restarts it, instead of sitting "Up" with no broker for an hour.
 while kill -0 $PID 2>/dev/null; do
-  sleep 3600
+  sleep 60
   NEW=$(find_cert)
   if [ -n "$NEW" ] && [ "$(md5sum "$NEW" | cut -d' ' -f1)" != "$SUM" ]; then
     echo "certificate renewed; restarting to load it"; kill $PID; wait $PID || true; exit 0
