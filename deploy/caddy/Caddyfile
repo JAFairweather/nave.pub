@@ -184,6 +184,22 @@ nscribe.nave.pub {
 	header Cache-Control "no-cache"
 	file_server
 }
+seawall.nave.pub {
+	# The seawall riskometer: one static page that lives INSIDE the nave.pub repo (seawall/), so it
+	# serves that subdirectory of the hub clone, same shape as nscribe. The visitor's browser reads
+	# the public NWS and NOAA tide APIs itself; nothing here holds a key or proxies them, and the
+	# CSP allows exactly those two hosts plus Google Fonts. Not for search engines.
+	root * /srv/apps/nave/seawall
+	encode gzip zstd
+	header {
+		Cache-Control "no-cache"
+		X-Robots-Tag "noindex, nofollow"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		Content-Security-Policy "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://api.weather.gov https://api.tidesandcurrents.noaa.gov; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+	}
+	file_server
+}
 waggle.nave.pub {
 	encode gzip zstd
 	@mjs path *.mjs

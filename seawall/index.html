@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seawall riskometer</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="A storm risk gauge for one waterfront seawall in Milford, Connecticut. It combines wind direction against the beach, wind speed and tide level into a score, hour by hour, with a lot map, a forecast chart, official warnings and what-if sliders. Also: coastal flood dashboard, storm surge tracker.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#06191d);--ink:light-dark(#0b2a31,#e6f2f3);--soft:light-dark(#4a636a,#a3bcc1);--line:light-dark(#c9d8da,#24444b);--sea:#0d3a43;--sea2:#0a2d35;--foam:#eaf6f6;--mist:#a9cdd1;--red:#d3302a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,"Segoe UI",sans-serif;overflow-x:clip}
+section,header{padding:clamp(20px,4vw,44px) max(16px,calc((100vw - 1080px)/2))}
+h1,h2,p{margin:0}h1{font-size:clamp(30px,6vw,46px);line-height:1.05;font-weight:800}h2{font-size:24px;line-height:1.15;font-weight:800;margin-bottom:6px}
+p{max-width:68ch}.soft{color:var(--soft)}a{color:inherit}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 14px;border-radius:6px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #f0a020;outline-offset:2px}
+input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0}input[type=number]{font:inherit;font-size:16px;width:100%;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#alerts{background:var(--red);color:#fff;padding-block:14px}#alerts p{max-width:none}#alerts[hidden]{display:none}#alerts b{font-weight:800;font-size:18px}#alerts div+div{margin-top:8px}
+#stale{background:#f0b429;color:#221700;padding-block:12px;font-weight:600}#stale[hidden]{display:none}
+header{background:var(--sea);color:var(--foam)}header .soft{color:var(--mist)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 36px;align-items:center;margin-top:16px}
+#gauge,#map{display:block;width:100%;height:auto}#map{border-radius:8px;max-height:430px}
+#word{font-size:34px;font-weight:800;line-height:1.1}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 0}dt{font-size:14px;color:var(--mist)}dd{margin:0;font-size:22px;font-weight:800;line-height:1.2}dd small{display:block;font-size:14px;font-weight:400;color:var(--mist)}
+.wind path{stroke-dasharray:9 7;animation:blow .9s linear infinite}@keyframes blow{to{stroke-dashoffset:-16}}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="alerts" hidden></section>
+<section id="stale" hidden role="status"></section>
+<header>
+<h1>Seawall riskometer</h1>
+<p class="soft" id="status">Milford, Connecticut</p>
+<div class="hero">
+<div>
+<svg id="gauge" viewBox="0 0 320 182" role="img" aria-label="Risk gauge"></svg>
+<p id="word" aria-live="polite"></p><p id="why"></p>
+<dl id="facts"></dl>
+</div>
+<svg id="map" viewBox="0 118 380 300" role="img" aria-label="Map of the lot with wind direction and the seawall"></svg>
+</div>
+</header>
+<style>
+#chart{display:block;width:100%;height:270px;margin-top:10px;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+</style>
+<section>
+<h2 id="chartTitle">The next 36 hours</h2>
+<p class="soft">Bars are risk. The line is the expected water level at Bridgeport, and the dashed line is the footing of the wall. Slide, or tap a bar, to move the gauge and map to that hour.</p>
+<svg id="chart" role="img" aria-label="Hourly risk and water level"></svg>
+<label for="hour" id="hourLabel">Hour</label>
+<input type="range" id="hour" min="0" max="36" step="1" value="0">
+<div class="row"><button id="nowBtn">Now</button><button id="peakBtn">Worst hour</button></div>
+</section>
+<style>
+#whatif{background:var(--sea2);color:var(--foam)}#whatif .soft{color:var(--mist)}#whatif button{border-color:#4d7e86}
+.try{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 40px;margin-top:14px}.try label{display:flex;justify-content:space-between;font-weight:600}
+#wScore{font-size:76px;font-weight:800;line-height:1}#wBar{height:14px;background:#24505a;border-radius:3px;overflow:hidden;margin:10px 0}#wBar i{display:block;height:100%}
+@media(max-width:640px){.try{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="whatif">
+<h2>Try a storm</h2>
+<p class="soft">Same wind, different direction, very different day for the wall.</p>
+<div class="row" id="presets"></div>
+<div class="try"><div>
+<label for="wDir"><span>Wind from</span><output id="oDir"></output></label><input type="range" id="wDir" min="0" max="350" step="10" value="150">
+<label for="wSpd"><span>Sustained wind</span><output id="oSpd"></output></label><input type="range" id="wSpd" min="0" max="70" step="1" value="30">
+<label for="wLvl"><span>Water level, Bridgeport</span><output id="oLvl"></output></label><input type="range" id="wLvl" min="0" max="15" step="0.1" value="10.1">
+</div><div><div id="wScore"></div><div id="wBar"><i></i></div><p id="wText"></p></div></div>
+</section>
+<style>
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px 40px;margin-top:14px}.how b{font-weight:800}.how p+p{margin-top:10px}
+.set{display:grid;gap:10px;max-width:340px}
+</style>
+<section>
+<h2>What the number means</h2>
+<p><b>100 is the worst of December 24, 2026:</b> 30 mph from the south-southeast at a 10.1 ft tide. It is a rule of thumb set on that one storm, not an engineering estimate or an official forecast.</p>
+<div class="how">
+<div><p><b>Water comes first.</b> A normal high tide just touches the footing, at about 7.0 ft on the Bridgeport gauge, and rarely gets a foot up the wall. The score climbs as water rises past that.</p>
+<p><b>Then onshore wind.</b> Only the part of the wind blowing at the beach counts, and its effect grows with the square of the speed. Waves are assumed to reach up to 2 ft above still water in a December 24 wind. The score assumes the wind could be 20° worse than forecast, because gusts swing.</p></div>
+<div><p><b>Official warnings raise it.</b> During a Coastal Flood Warning the score never shows below 60. During an advisory, never below 35.</p>
+<p><b>Water level ahead</b> is the predicted tide plus today's extra water, held for 6 hours and then faded out by hour 24. It is a guess, and a new storm can break it.</p>
+<p><b>Not included:</b> wave height, the wall's condition, and anything measured at the house. Bridgeport is about 9 miles away.</p></div>
+<div class="set"><label for="sFace">Beach faces, degrees<input type="number" id="sFace" min="0" max="359" value="122"></label>
+<label for="sBase">Water touches the footing at, ft on the Bridgeport gauge<input type="number" id="sBase" min="0" max="9" step="0.1" value="7"></label>
+<p class="soft">Set from what a normal high tide does here. To sharpen it, note the gauge reading at the moment water first touches the footing.</p><button id="reset">Reset both</button></div>
+</div>
+<p class="soft" style="margin-top:20px">Sources: <a href="https://www.weather.gov/okx/">National Weather Service</a> forecast and warnings, <a href="https://tidesandcurrents.noaa.gov/stationhome.html?id=8467150">NOAA Bridgeport tide gauge</a>, lot outlines from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Levels are feet above mean lower low water.</p>
+</section>
+<script>
+{
+const $=i=>document.getElementById(i),H=36e5,TZ='America/New_York';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fmt=(t,o)=>new Date(t).toLocaleString('en-US',{timeZone:TZ,...o});
+const clock=t=>fmt(t,{hour:'numeric',minute:'2-digit'}).replace(':00',''),day=t=>fmt(t,{weekday:'short'});
+const PTS=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'],comp=d=>PTS[Math.round(d/22.5)%16];
+
+/* ---- saved copy, used when live data cannot be reached ---- */
+const T0=Date.parse('2026-12-28T00:00:00-05:00');
+const seg=(s,v)=>v.map(([a,x])=>[Date.parse(s)+a*H,x]);
+const SAVED={live:false,at:Date.parse('2026-12-28T13:36:00-05:00'),
+ level:{t:Date.parse('2026-12-28T13:36:00-05:00'),v:9.285},
+ pred:[4.81,6.243,6.895,6.563,5.404,3.797,2.139,.747,-.059,.045,1.086,2.696,4.44,5.965,6.883,6.887,5.994,4.506,2.81,1.229,.05,-.376,.17,1.505,3.215,4.935,6.286,6.863,6.5,5.375,3.851,2.279,.939,.149,.224,1.164,2.62,4.218,5.633,6.472,6.451,5.612,4.253,2.719,1.287,.23,-.103,.478,1.768,3.391,5.025,6.293,6.805,6.431,5.364,3.932,2.435,1.125,.327,.353,1.183,2.492,3.964,5.29,6.075,6.059,5.304,4.087,2.705,1.397,.434,.171].map((v,i)=>({t:T0+i*H,v})).concat([{t:T0+13.5*H,v:6.525},{t:T0+14.5*H,v:7.007}]).sort((a,b)=>a.t-b.t),
+ highs:[['2026-12-28T14:30:00-05:00',7.007],['2026-12-29T03:06:00-05:00',6.869],['2026-12-29T15:28:00-05:00',6.575],['2026-12-30T04:04:00-05:00',6.807]].map(([t,v])=>({t:Date.parse(t),v})),
+ dir:seg('2026-12-28T12:00:00-05:00',[[0,30],[4,20],[6,10],[8,0],[9,350],[11,340],[12,330],[13,310],[14,330],[15,320],[17,310],[18,300],[19,290],[21,280],[23,270],[29,280],[35,290],[36,300]]),
+ spd:seg('2026-12-28T12:00:00-05:00',[[0,28.8],[3,27.6],[4,26.5],[5,27.6],[6,26.5],[8,25.3],[9,24.2],[10,21.9],[11,20.7],[12,18.4],[13,17.3],[14,15],[18,13.8],[22,12.7],[24,13.8],[26,12.7],[27,11.5],[28,10.4],[29,8.1],[30,6.9],[31,5.8],[33,4.6],[34,3.5]]),
+ gust:seg('2026-12-28T12:00:00-05:00',[[0,50.6],[1,52.9],[2,49.5],[3,47.2],[4,44.9],[5,43.7],[7,41.4],[8,39.1],[9,38],[10,36.8],[11,35.7],[12,34.5],[13,29.9],[14,25.3],[17,24.2],[19,23],[20,21.9],[22,20.7],[26,19.6],[27,18.4],[28,16.1],[29,12.7],[30,11.5],[31,10.4],[32,9.2],[33,8.1]]),
+ alerts:[{event:'Coastal Flood Warning',on:'2026-12-28T13:00:00-05:00',ends:'2026-12-28T17:00:00-05:00',note:'1.5 to 2 ft of water above ground in vulnerable shoreline areas, 2.5 ft in spots. Breaking waves of 1 to 3 ft, worst on east-facing shorelines.'},
+ {event:'High Wind Warning',on:'2026-12-28T04:00:00-05:00',ends:'2026-12-28T19:00:00-05:00',note:'Northeast winds 25 to 35 mph, gusts up to 60 mph.'},
+ {event:'Flood Watch',on:'2026-12-28T02:35:00-05:00',ends:'2026-12-29T07:00:00-05:00',note:'Heavy rain could flood streams, streets and low spots.'}].map(a=>({...a,on:Date.parse(a.on),ends:Date.parse(a.ends)}))};
+
+/* ---- live data: works where the page may call the two public services ---- */
+const get=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error(r.status);return r.json()};
+const steps=(p,k)=>p.values.filter(x=>x.value!=null).map(x=>[Date.parse(x.validTime.split('/')[0]),x.value*k]);
+async function live(){
+ const now=Date.now(),z=s=>Date.parse(s.replace(' ','T')+'Z'),d=new Date(now-H).toISOString();
+ const b='https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8467150&datum=MLLW&units=english&time_zone=gmt&format=json&application=seawall_riskometer';
+ const r='&begin_date='+d.slice(0,10).replace(/-/g,'')+'%20'+d.slice(11,13)+':00&range=60';
+ const [w,p,h,g,a]=await Promise.all([get(b+'&product=water_level&date=latest'),get(b+'&product=predictions&interval=30'+r),get(b+'&product=predictions&interval=hilo'+r),get('https://api.weather.gov/gridpoints/OKX/63,70'),get('https://api.weather.gov/alerts/active?zone=CTZ010')]);
+ const q=g.properties,L=w.data[0],v=+L.v;if(L.v===''||!isFinite(v))throw Error('no level');
+ return{live:true,at:now,level:{t:z(L.t),v},pred:p.predictions.map(x=>({t:z(x.t),v:+x.v})),highs:h.predictions.filter(x=>x.type=='H').map(x=>({t:z(x.t),v:+x.v})),
+  dir:steps(q.windDirection,1),spd:steps(q.windSpeed,.621371),gust:steps(q.windGust,.621371),
+  alerts:a.features.map(f=>f.properties).filter(x=>/flood|wind|storm|surf|hurricane|tropical/i.test(x.event)).map(x=>({event:x.event,on:Date.parse(x.onset||x.effective),ends:Date.parse(x.ends||x.expires),note:(x.description||'').replace(/\s+/g,' ').replace(/^\* WHAT\.\.\./,'').split('* WHERE')[0].slice(0,260)}))};
+}
+
+/* ---- the score ---- */
+/* base 7.0 ft: footing touched at a normal high tide (Bridgeport mean high water is 7.0 ft) */
+const cfg={face:122,base:7};try{Object.assign(cfg,JSON.parse(localStorage.getItem('riskometer')||'{}'))}catch{}if(cfg.base==5)cfg.base=7;
+const REF={level:10.1,wind:30},WAVE=2; /* ft that waves reach above still water at the reference wind */
+const off=d=>Math.abs((d-cfg.face+540)%360-180);
+const onshore=(d,s)=>s*Math.cos(off(d)*Math.PI/180);
+function score(d,s,l){const o=Math.max(0,s*Math.cos(Math.max(0,off(d)-20)*Math.PI/180))/REF.wind,w=Math.max(0,Math.min(1.8,(l+WAVE*o-cfg.base)/(REF.level+WAVE-cfg.base)));return Math.round(100*w*(.45+.55*o*o))}
+const up=l=>l-cfg.base,wall=l=>up(l)>=.05?`${up(l).toFixed(1)} ft up the wall`:'below the footing';
+const BANDS=[[75,'Severe','#d3302a'],[45,'High','#ee7a1a'],[20,'Watch','#f0b429'],[0,'Low','#4fb3a5']],band=s=>BANDS.find(b=>s>=b[0]);
+const floorOf=(t,A)=>A.reduce((m,a)=>t+H>a.on&&t<a.ends?Math.max(m,/storm surge warning/i.test(a.event)?85:/coastal flood warning/i.test(a.event)?60:/coastal flood advisory/i.test(a.event)?35:0):m,0);
+const at=(a,t)=>{let v=a[0][1];for(const[x,y]of a)if(x<=t)v=y;return v};
+const lerp=(P,t)=>{for(let i=1;i<P.length;i++)if(P[i].t>=t){const a=P[i-1],b=P[i];return a.v+(b.v-a.v)*Math.max(0,Math.min(1,(t-a.t)/(b.t-a.t)))}return P[P.length-1].v};
+let D=SAVED,R=[],sel=0,surge=0,touched=false;
+function build(){
+ surge=D.level.v-lerp(D.pred,D.level.t);const s0=Math.floor(D.at/H)*H;
+ const water=t=>lerp(D.pred,t)+surge*Math.max(0,1-Math.max(0,(t-D.level.t)/H-6)/18);
+ R=Array.from({length:37},(_,i)=>{const t=s0+i*H,x=i?t:Math.max(t,D.level.t),d=at(D.dir,t),s=at(D.spd,t),l=water(x),m=score(d,s,l),f=floorOf(t,D.alerts);return{t,d,s,g:at(D.gust,t),l,m,f,r:Math.max(m,f)}});
+ D.nextHigh=D.highs.filter(h=>h.t>D.at).map(h=>({t:h.t,v:water(h.t)}))[0];
+}
+const worst=()=>R.reduce((b,x,i)=>x.r>R[b].r||(x.r==R[b].r&&x.l>R[b].l)?i:b,0);
+const beach=(d)=>{const o=off(d);return o<45?'straight at the beach':o<80?'angled onto the beach':o<=100?'along the beach':'off the beach'};
+
+/* ---- drawing ---- */
+function gauge(r){const X=(s,k)=>{const a=Math.PI*(1-Math.min(s,130)/130);return(160+k*Math.cos(a)).toFixed(1)+' '+(162-k*Math.sin(a)).toFixed(1)};
+ const arc=(a,b,c)=>`<path d="M${X(a,122)}A122 122 0 0 1 ${X(b,122)}" fill="none" stroke="${c}" stroke-width="30"/>`;
+ $('gauge').innerHTML=arc(0,19.4,'#4fb3a5')+arc(20.6,44.4,'#f0b429')+arc(45.6,74.4,'#ee7a1a')+arc(75.6,130,'#d3302a')+
+ `<path d="M${X(100,104)}L${X(100,142)}" stroke="#eaf6f6" stroke-width="3"/><path d="M160 162L${X(r,94)}" stroke="#eaf6f6" stroke-width="6" stroke-linecap="round"/><circle cx="160" cy="162" r="9" fill="#eaf6f6"/>
+ <text x="${X(100,84).split(' ')[0]}" y="${+X(100,84).split(' ')[1]+4}" text-anchor="middle" fill="#a9cdd1" font-size="13">Dec 24</text>`}
+function map(x){const c=band(x.r)[2],p=[[40,190],[55,300],[120,150],[205,175],[285,150],[225,235],[305,235],[185,315],[265,310],[340,310],[110,345],[215,385],[310,385],[40,385]];
+ const len=16+Math.min(26,x.s*.8);
+ $('map').innerHTML=`<rect y="118" width="380" height="300" fill="#dcd3bd"/><path d="M380 74L150 442V460H380Z" fill="#3f8a97"/><path d="M380 100L190 404V460H380Z" fill="#2f7483"/>
+ <path d="M78 118L2 230L118 313" fill="none" stroke="#f4efe2" stroke-width="18"/>
+ <g fill="#b9ad93"><path d="M214 100L257 100L260 118L230 118L255 130L245 145L161 93Z"/><path d="M165 116L206 144L202 152L217 172L173 233L127 200L136 185L130 175Z"/><path d="M37 313L90 358L70 387L12 348Z"/></g>
+ <path d="M93 200L165 248L143 281L118 267L113 272L92 257L95 250L76 226Z" fill="#fff" stroke="#0b2a31" stroke-width="2"/>
+ <path d="M204 355L258 269" stroke="#0b2a31" stroke-width="15" stroke-linecap="round"/><path d="M204 355L258 269" stroke="${c}" stroke-width="9" stroke-linecap="round"/>
+ <g class="wind" fill="none" stroke="#0b2a31" stroke-width="3">${p.map(([a,b])=>`<g transform="translate(${a} ${b}) rotate(${x.d})"><path d="M0 ${-len/2}V${len/2-5}"/><polygon points="-6,${len/2-6} 6,${len/2-6} 0,${len/2+5}" fill="#0b2a31" stroke="none"/></g>`).join('')}</g>
+ <g font-weight="800" font-size="15" text-anchor="middle"><text x="118" y="244" font-size="13" fill="#0b2a31">House</text><text x="290" y="350" fill="#eaf6f6">Seawall</text><text x="24" y="140" fill="#0b2a31">N</text></g><path d="M262 344L238 318" stroke="#eaf6f6" stroke-width="1.5"/><path d="M24 172V148M18 155L24 147L30 155" fill="none" stroke="#0b2a31" stroke-width="2"/>`}
+function chart(){const e=$('chart'),W=e.clientWidth||340,Ht=270,L=30,Rr=8,T=16,B=30,n=R.length,bw=(W-L-Rr)/n,y=v=>T+(Ht-T-B)*(1-v/120),yl=v=>T+(Ht-T-B)*(1-(v+1)/13),x=i=>L+i*bw;
+ let s='';for(const v of[0,50,100])s+=`<line x1="${L}" x2="${W-Rr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="13" fill="var(--soft)">${v}</text>`;
+ R.forEach((r,i)=>{s+=`<rect x="${x(i)+1}" width="${Math.max(2,bw-2)}" y="${y(Math.min(120,r.r))}" height="${Math.max(2,y(0)-y(Math.min(120,r.r)))}" fill="${band(r.r)[2]}" opacity="${i==sel?1:.72}"${i==sel?' stroke="var(--ink)" stroke-width="2"':''}/>`;
+  const h=+fmt(r.t,{hour:'numeric',hourCycle:'h23'});if(h%(W<520?12:6)==0&&i<n-2)s+=`<text x="${x(i)}" y="${Ht-10}" font-size="13" fill="var(--soft)">${h==0?day(r.t):clock(r.t)}</text>`});
+ s+=`<path d="M${R.map((r,i)=>(x(i)+bw/2).toFixed(1)+' '+yl(r.l).toFixed(1)).join('L')}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+ s+=`<line x1="${L}" x2="${W-Rr}" y1="${yl(cfg.base)}" y2="${yl(cfg.base)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 5"/><text x="${W-Rr}" y="${yl(cfg.base)-6}" text-anchor="end" font-size="13" fill="var(--ink)">Footing</text>`;
+ const m=R.slice(0,18).reduce((b,r,i)=>r.l>R[b].l?i:b,0);s+=`<text x="${x(m)+bw/2+8}" y="${yl(R[m].l)-6}" font-size="13" font-weight="600" fill="var(--ink)">${R[m].l.toFixed(1)} ft</text>`;
+ e.setAttribute('viewBox',`0 0 ${W} ${Ht}`);e.innerHTML=s;
+ e.onclick=v=>{touched=true;sel=Math.max(0,Math.min(n-1,Math.floor((v.clientX-e.getBoundingClientRect().left-L)/bw)));show()}}
+function show(){const x=R[sel],b=band(x.r),o=onshore(x.d,x.s),when=sel?day(x.t)+' '+clock(x.t):(D.live?'Now':fmt(D.at,{month:'short',day:'numeric'})+', '+clock(D.at));
+ gauge(x.r);map(x);chart();
+ $('word').textContent=`${when}: ${x.r}, ${b[1].toLowerCase()}`;
+ $('why').textContent=(x.f>x.m?`Raised from ${x.m} by the Coastal Flood alert. `:'')+`Wind is blowing ${beach(x.d)}`+`. Water is ${wall(x.l)}`+(x.l>=8.92?', above the minor flood level.':'.');
+ $('facts').innerHTML=[['Wind',`${Math.round(x.s)} mph`,`${comp(x.d)}, gusts ${Math.round(x.g)}`],[o>=0?'Onshore part':'Offshore part',`${Math.abs(Math.round(o))} mph`,`beach faces ${cfg.face}°`],['Water',`${x.l.toFixed(1)} ft`,sel?'gauge estimate':'gauge reading']].map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}<small>${f[2]}</small></dd></div>`).join('');
+ $('hour').value=sel;$('hourLabel').textContent=`${day(x.t)} ${clock(x.t)}`;$('hour').setAttribute('aria-valuetext',day(x.t)+' '+clock(x.t));
+}
+function frame(){const age=(Date.now()-D.at)/H,A=D.alerts.filter(a=>a.ends>Date.now()).sort((a,b)=>/coastal/i.test(b.event)-/coastal/i.test(a.event));
+ $('status').textContent=`Milford, Connecticut. ${D.live?'Live data, checked':'Saved data from'} ${fmt(D.at,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}. Tide gauge read ${D.level.v.toFixed(1)} ft, ${Math.abs(surge).toFixed(1)} ft ${surge<0?'below':'above'} prediction.`;
+ $('stale').hidden=D.live||age<1;$('stale').textContent=`Not live. This reading is ${age<48?Math.round(age)+' hours':Math.round(age/24)+' days'} old, and warnings have not been checked since. Use weather.gov for current conditions.`;
+ $('alerts').hidden=!A.length;$('alerts').innerHTML=A.map(a=>`<div><b>${esc(a.event)}</b> ${a.on>Date.now()?'from '+day(a.on)+' '+clock(a.on)+' ':''}until ${day(a.ends)} ${clock(a.ends)}<p>${esc(a.note)}</p></div>`).join('');
+ const w=R[worst()],h=D.nextHigh;$('chartTitle').textContent=w.r<20?'Quiet for the next 36 hours':`Worst hour: ${day(w.t)} ${clock(w.t)}`+(h?`. High tide ${clock(h.t)}, about ${h.v.toFixed(1)} ft`:'')}
+const PRE=[['December 24',150,30,10.1],['December 28 high tide',30,29,9.7],['Same water, wind from ESE',120,29,9.7],['December 24 at low tide',150,30,2]];
+function what(){const d=+$('wDir').value,s=+$('wSpd').value,l=+$('wLvl').value,r=score(d,s,l),b=band(r),o=Math.round(onshore(d,s));
+ $('oDir').textContent=`${d}° ${comp(d)}`;$('oSpd').textContent=s+' mph';$('oLvl').textContent=l.toFixed(1)+' ft';
+ $('wScore').textContent=r;$('wBar').firstChild.style.cssText=`width:${Math.min(100,r/1.3)}%;background:${b[2]}`;
+ $('wText').textContent=`${b[1]}. Wind ${beach(d)}, ${Math.abs(o)} mph of it ${o>=0?'onshore':'offshore'}. Water ${wall(l)}.`}
+/* until the viewer picks an hour, open on the worst one if it is High or above within 12 hours */
+function all(){build();if(!touched){const w=worst();sel=w<=12&&R[w].r>=45?w:0}frame();show();what()}
+$('presets').innerHTML=PRE.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join('');
+$('presets').onclick=e=>{const p=PRE[e.target.dataset.i];if(!p)return;$('wDir').value=p[1];$('wSpd').value=p[2];$('wLvl').value=p[3];what()};
+for(const i of['wDir','wSpd','wLvl'])$(i).oninput=what;
+$('hour').oninput=e=>{touched=true;sel=+e.target.value;show()};$('nowBtn').onclick=()=>{touched=true;sel=0;show()};$('peakBtn').onclick=()=>{touched=true;sel=worst();show()};
+const save=()=>{try{localStorage.setItem('riskometer',JSON.stringify(cfg))}catch{}all()};
+const set=(i,k,a,b)=>{$(i).value=cfg[k];$(i).onchange=e=>{const v=+e.target.value;if(e.target.value!==''&&v>=a&&v<=b)cfg[k]=v;e.target.value=cfg[k];save()}};
+set('sFace','face',0,359);set('sBase','base',0,9);
+$('reset').onclick=()=>{cfg.face=122;cfg.base=7;$('sFace').value=122;$('sBase').value=7;save()};
+const refresh=()=>live().then(x=>{D=x;all()}).catch(()=>{if(D.live)D={...D,live:false};all()});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({sel,w:['wDir','wSpd','wLvl'].map(i=>$(i).value)}));
+const boot=s=>{if(s?.w){sel=s.sel|0;touched=true;['wDir','wSpd','wLvl'].forEach((i,k)=>$(i).value=s.w[k])}all();refresh();setInterval(refresh,6e5)};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+const ro=new ResizeObserver(()=>R.length&&chart());ro.observe($('chart').parentNode);
+}
+</script></body></html>
